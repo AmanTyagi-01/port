@@ -74,10 +74,10 @@ export function ContactSection() {
                 <div>
                   <p className="text-[10px] text-zinc-500 uppercase">Direct Email</p>
                   <a
-                    href="mailto:tyagiaman874@gmail.com"
+                    href="mailto:tyagiaman202@gmail.com"
                     className="text-white hover:text-[#00ff88] transition-colors"
                   >
-                    tyagiaman874@gmail.com
+                    tyagiaman202@gmail.com
                   </a>
                 </div>
               </div>

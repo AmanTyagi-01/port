@@ -77,7 +77,7 @@ export function ResumeSection() {
                   Software Developer &amp; AI Engineer
                 </p>
                 <p className="text-[8px] text-zinc-500">
-                  tyagiaman874@gmail.com • github.com/AmanTyagi-01
+                  tyagiaman202@gmail.com • github.com/AmanTyagi-01
                 </p>
               </div>
 
