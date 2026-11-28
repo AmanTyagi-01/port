@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-os-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/portfolio-os
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - portfolio-os-net
+
+  mongo:
+    image: mongo:7
+    container_name: portfolio-os-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - portfolio-os-net
+
+  # Optional: a lightweight web UI for inspecting the database during development.
+  mongo-express:
+    image: mongo-express:1
+    container_name: portfolio-os-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - portfolio-os-net
+    profiles:
+      - tools
+
+networks:
+  portfolio-os-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

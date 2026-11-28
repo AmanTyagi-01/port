@@ -1,0 +1,87 @@
+version: "3.9"
+
+# Full-stack Portfolio OS — web frontend + Express API + MongoDB.
+# Usage:
+#   docker compose up --build               # web + api + mongo
+#   docker compose --profile tools up       # also starts mongo-express
+
+services:
+  # ── MongoDB ────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: portfolio-os-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - portfolio-net
+
+  # ── Express API ─────────────────────────────────────────────────
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: portfolio-os-api
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../backend/.env
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/portfolio-os
+      - NODE_ENV=production
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - portfolio-net
+
+  # ── Next.js Frontend ────────────────────────────────────────────
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+    container_name: portfolio-os-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://api:5000/api/v1
+      - NEXT_PUBLIC_SITE_URL=http://localhost:3000
+    depends_on:
+      - api
+    networks:
+      - portfolio-net
+
+  # ── Optional: MongoDB UI (start with --profile tools) ──────────
+  mongo-express:
+    image: mongo-express:1
+    container_name: portfolio-os-mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=admin
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - portfolio-net
+    profiles:
+      - tools
+
+networks:
+  portfolio-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

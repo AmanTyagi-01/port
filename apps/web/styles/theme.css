@@ -1,0 +1,82 @@
+/* ============================================================
+   THEME ENGINE — section 8. Each data-theme value overrides the
+   --theme-* custom properties consumed throughout the app. Base
+   tokens in globals.css stay constant; only accent/glow/mode vary.
+   ============================================================ */
+
+:root,
+[data-theme="emeraldMatrix"] {
+  --theme-accent: #00ff88;
+  --theme-accent-2: #06b6d4;
+  --theme-glow: rgba(0, 255, 136, 0.35);
+  --theme-bg: #050606;
+  --theme-surface: #0a0e0c;
+  --theme-border: rgba(0, 255, 136, 0.15);
+  --theme-mode: "matrix";
+}
+
+[data-theme="cyberRed"] {
+  --theme-accent: var(--color-accent-red);
+  --theme-accent-2: #ff6b6b;
+  --theme-glow: rgba(255, 59, 59, 0.45);
+  --theme-bg: #050505;
+  --theme-surface: #101010;
+  --theme-border: rgba(255, 59, 59, 0.15);
+  --theme-mode: "binary";
+}
+
+[data-theme="auroraPurple"] {
+  --theme-accent: var(--color-accent-purple);
+  --theme-accent-2: var(--color-accent-cyan);
+  --theme-glow: rgba(139, 92, 246, 0.45);
+  --theme-bg: #050505;
+  --theme-surface: #101010;
+  --theme-border: rgba(139, 92, 246, 0.15);
+  --theme-mode: "aurora";
+}
+
+[data-theme="oceanBlue"] {
+  --theme-accent: var(--color-accent-blue);
+  --theme-accent-2: var(--color-accent-cyan);
+  --theme-glow: rgba(59, 130, 246, 0.45);
+  --theme-bg: #050608;
+  --theme-mode: "ocean";
+}
+
+[data-theme="midnightGold"] {
+  --theme-accent: var(--color-accent-gold);
+  --theme-accent-2: var(--color-accent-orange);
+  --theme-glow: rgba(250, 204, 21, 0.4);
+  --theme-bg: #070604;
+  --theme-mode: "gold";
+}
+
+[data-theme="minimalWhite"] {
+  --theme-accent: var(--color-accent-blue);
+  --theme-accent-2: var(--color-accent-purple);
+  --theme-glow: rgba(59, 130, 246, 0.18);
+  --theme-bg: #fafafa;
+  --theme-mode: "minimal";
+}
+
+/* Light-mode text overrides — only minimalWhite flips to a light surface. */
+[data-theme="minimalWhite"] body {
+  background-color: var(--theme-bg);
+  color: #0a0a0a;
+}
+
+[data-theme="minimalWhite"] .text-secondary {
+  color: #52525b;
+}
+
+body:not([data-theme="minimalWhite"]) .text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Smooth cross-theme transition for the properties that change on switch,
+   per section 60: "Background morphs, accent colors interpolate... no
+   page refresh." */
+body,
+.theme-transition {
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
