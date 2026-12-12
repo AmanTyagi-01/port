@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 import { useThemeStore, THEMES } from "@/providers/theme-store";
 
 const THEME_GLOW: Record<string, string> = {
-  cyberRed: "rgba(255,59,59,0.45)",
-  auroraPurple: "rgba(139,92,246,0.45)",
-  emeraldMatrix: "rgba(34,197,94,0.45)",
-  oceanBlue: "rgba(59,130,246,0.45)",
-  midnightGold: "rgba(250,204,21,0.4)",
-  minimalWhite: "rgba(59,130,246,0.18)",
+  cyberRed: "rgba(201, 123, 106,0.45)",
+  auroraPurple: "rgba(182, 169, 154,0.45)",
+  emeraldMatrix: "rgba(198,167,121,0.45)",
+  oceanBlue: "rgba(154, 168, 184,0.45)",
+  midnightGold: "rgba(216, 190, 150,0.4)",
+  minimalWhite: "rgba(154, 168, 184,0.18)",
 };
 
 export function CursorGlow() {

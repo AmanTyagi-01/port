@@ -13,7 +13,7 @@ export function AboutContent() {
           </h1>
         </Reveal>
         <div className="grid gap-8 md:grid-cols-3">
-          <Reveal delay={80} className="space-y-4 text-sm leading-relaxed text-zinc-400 sm:text-base md:col-span-2">
+          <Reveal delay={80} className="space-y-4 text-sm leading-relaxed text-stone-400 sm:text-base md:col-span-2">
             <p>
               Most student projects stop at &quot;it works on my machine.&quot; I kept hitting the gap between a
               working prototype and something you&apos;d actually trust in production — proper auth, real data
@@ -43,7 +43,7 @@ export function AboutContent() {
                 <p className="mb-1 font-mono text-[11px] uppercase tracking-wide" style={{ color: "var(--theme-accent)" }}>
                   {f.label}
                 </p>
-                <p className="text-sm font-medium text-zinc-200">{f.value}</p>
+                <p className="text-sm font-medium text-stone-200">{f.value}</p>
               </div>
             ))}
           </Reveal>

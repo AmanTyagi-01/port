@@ -194,22 +194,22 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
           style={{ borderColor: "rgba(255,255,255,0.08)" }}
         >
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#C97B6A]/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
-            <span className="ml-2 font-mono text-xs text-zinc-500">aman@portfolio-os — zsh</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#C6A779]/70" />
+            <span className="ml-2 font-mono text-xs text-stone-500">aman@portfolio-os — zsh</span>
           </div>
-          <button onClick={onClose} className="text-xs text-zinc-500 hover:text-zinc-300" aria-label="Close terminal">
+          <button onClick={onClose} className="text-xs text-stone-500 hover:text-stone-300" aria-label="Close terminal">
             esc
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-3 font-mono text-sm" style={{ color: "#d4d4d8", fontFamily: "var(--font-terminal)" }}>
+        <div className="flex-1 overflow-y-auto px-4 py-3 font-mono text-sm" style={{ color: "#D8D2C6", fontFamily: "var(--font-terminal)" }}>
           {lines.map((line, i) => (
             <div
               key={i}
               className="whitespace-pre-wrap"
-              style={{ color: line.type === "input" ? accent : line.type === "error" ? "#f87171" : "#d4d4d8" }}
+              style={{ color: line.type === "input" ? accent : line.type === "error" ? "#E0A294" : "#D8D2C6" }}
             >
               {line.type === "input" ? `$ ${line.text}` : line.text}
             </div>
@@ -226,7 +226,7 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent font-mono text-sm text-zinc-200 outline-none"
+            className="flex-1 bg-transparent font-mono text-sm text-stone-200 outline-none"
             placeholder="type a command..."
             aria-label="Terminal input"
           />
@@ -237,10 +237,10 @@ export function Terminal({ open, onClose }: { open: boolean; onClose: () => void
 }
 
 const THEME_ACCENT: Record<ThemeId, string> = {
-  cyberRed: "#FF3B3B",
-  auroraPurple: "#8B5CF6",
-  emeraldMatrix: "#22C55E",
-  oceanBlue: "#3B82F6",
-  midnightGold: "#FACC15",
-  minimalWhite: "#3B82F6",
+  cyberRed: "#C97B6A",
+  auroraPurple: "#B6A99A",
+  emeraldMatrix: "#C6A779",
+  oceanBlue: "#9AA8B8",
+  midnightGold: "#D8BE96",
+  minimalWhite: "#9AA8B8",
 };

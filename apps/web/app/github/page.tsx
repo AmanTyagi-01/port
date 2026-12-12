@@ -21,7 +21,7 @@ export default async function GitHubDashboardPage() {
         </h1>
 
         {!profile ? (
-          <p className="mt-8 max-w-md text-sm text-zinc-500">
+          <p className="mt-8 max-w-md text-sm text-stone-500">
             Couldn&apos;t reach the GitHub API right now (it may be rate-limited or temporarily unavailable).
             Visit{" "}
             <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="underline">
@@ -41,17 +41,17 @@ export default async function GitHubDashboardPage() {
                   <p className="font-mono text-3xl font-bold" style={{ color: "var(--theme-accent)", fontFamily: "var(--font-numbers)" }}>
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs uppercase tracking-wide text-zinc-500">{stat.label}</p>
+                  <p className="mt-1 text-xs uppercase tracking-wide text-stone-500">{stat.label}</p>
                 </div>
               ))}
             </Reveal>
 
             {languages.length > 0 && (
               <Reveal delay={100} className="mt-10">
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">Languages</h2>
+                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-stone-500">Languages</h2>
                 <div className="flex flex-wrap gap-2">
                   {languages.map((lang) => (
-                    <span key={lang} className="rounded-md bg-white/[0.06] px-3 py-1 text-xs font-mono text-zinc-300">
+                    <span key={lang} className="rounded-md bg-white/[0.06] px-3 py-1 text-xs font-mono text-stone-300">
                       {lang}
                     </span>
                   ))}
@@ -60,7 +60,7 @@ export default async function GitHubDashboardPage() {
             )}
 
             <Reveal delay={150} className="mt-10">
-              <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-500">Repositories</h2>
+              <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-stone-500">Repositories</h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {ownRepos.map((repo) => (
                   <a
@@ -70,9 +70,9 @@ export default async function GitHubDashboardPage() {
                     rel="noopener noreferrer"
                     className="rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-transform hover:-translate-y-1"
                   >
-                    <h3 className="mb-1 font-mono text-sm font-semibold text-zinc-200">{repo.name}</h3>
-                    {repo.description && <p className="mb-3 line-clamp-2 text-xs text-zinc-500">{repo.description}</p>}
-                    <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-600">
+                    <h3 className="mb-1 font-mono text-sm font-semibold text-stone-200">{repo.name}</h3>
+                    {repo.description && <p className="mb-3 line-clamp-2 text-xs text-stone-500">{repo.description}</p>}
+                    <div className="flex items-center gap-3 font-mono text-[11px] text-stone-600">
                       {repo.language && <span>{repo.language}</span>}
                       <span>★ {repo.stargazersCount}</span>
                       <span>⑂ {repo.forksCount}</span>

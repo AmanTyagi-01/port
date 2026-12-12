@@ -81,20 +81,20 @@ export function BlogSection({ posts }: BlogSectionProps) {
           <Reveal delay={120}>
             <div
               onClick={() => setModalOpen(true)}
-              className="group relative rounded-2xl border border-white/[0.08] bg-[#0c120e]/80 p-6 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:bg-[#111913] hover:shadow-[0_0_30px_rgba(0,255,136,0.12)] cursor-pointer"
+              className="group relative rounded-2xl border border-white/[0.08] bg-[#1E1913]/80 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#211B14] hover:shadow-[0_0_30px_rgba(198, 167, 121,0.12)] cursor-pointer"
             >
               {/* Abstract Tech Graphic Thumbnail (NO HUMAN IMAGERY) */}
-              <div className="relative mb-5 h-48 w-full overflow-hidden rounded-xl border border-emerald-500/20 bg-[#070d0a] p-5 flex flex-col justify-between">
+              <div className="relative mb-5 h-48 w-full overflow-hidden rounded-xl border border-[#C6A779]/20 bg-[#070d0a] p-5 flex flex-col justify-between">
                 <div
                   className="absolute inset-0 opacity-25"
                   style={{
                     backgroundImage:
-                      "radial-gradient(circle at 70% 30%, rgba(0, 255, 136, 0.35) 0%, transparent 60%)",
+                      "radial-gradient(circle at 70% 30%, rgba(198, 167, 121, 0.35) 0%, transparent 60%)",
                   }}
                 />
-                <div className="relative z-10 flex justify-between items-center font-mono text-[10px] text-zinc-400">
-                  <span className="flex items-center gap-1.5 text-[#00ff88]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#00ff88] animate-pulse" />
+                <div className="relative z-10 flex justify-between items-center font-mono text-[10px] text-stone-400">
+                  <span className="flex items-center gap-1.5 text-[#C6A779]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C6A779] animate-pulse" />
                     FEATURED PUBLICATION
                   </span>
                   <span>{featuredArticles[0].date}</span>
@@ -103,26 +103,26 @@ export function BlogSection({ posts }: BlogSectionProps) {
                 {/* Abstract Neural Grid Graphic */}
                 <div className="relative z-10 flex items-center justify-center py-4">
                   <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl border border-emerald-400/40 bg-emerald-950/40 flex items-center justify-center text-[#00ff88]">
+                    <div className="h-10 w-10 rounded-xl border border-[#D8BE96]/40 bg-[#2A2118]/40 flex items-center justify-center text-[#C6A779]">
                       AI
                     </div>
-                    <div className="h-0.5 w-12 bg-gradient-to-r from-emerald-400 to-cyan-400" />
-                    <div className="h-10 w-10 rounded-xl border border-cyan-400/40 bg-cyan-950/40 flex items-center justify-center text-cyan-300">
+                    <div className="h-0.5 w-12 bg-gradient-to-r from-[#D8BE96] to-[#BCCBC2]" />
+                    <div className="h-10 w-10 rounded-xl border border-[#BCCBC2]/40 bg-[#1E2422]/40 flex items-center justify-center text-[#D2DED6]">
                       OS
                     </div>
                   </div>
                 </div>
 
-                <div className="relative z-10 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+                <div className="relative z-10 flex items-center justify-between font-mono text-[11px] text-stone-400">
                   <div className="flex gap-2">
                     {featuredArticles[0].tags.map((tag) => (
-                      <span key={tag} className="text-[#00ff88]">
+                      <span key={tag} className="text-[#C6A779]">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <span className="flex items-center gap-1 text-zinc-400">
-                    <Clock className="h-3 w-3 text-emerald-400" />
+                  <span className="flex items-center gap-1 text-stone-400">
+                    <Clock className="h-3 w-3 text-[#D8BE96]" />
                     {featuredArticles[0].readTime}
                   </span>
                 </div>
@@ -131,19 +131,19 @@ export function BlogSection({ posts }: BlogSectionProps) {
               {/* Title & Excerpt */}
               <div className="space-y-2">
                 <h3
-                  className="text-xl font-bold text-white tracking-tight group-hover:text-[#00ff88] transition-colors"
+                  className="text-xl font-bold text-white tracking-tight group-hover:text-[#C6A779] transition-colors"
                   style={{ fontFamily: "var(--font-heading)" }}
                 >
                   {featuredArticles[0].title}
                 </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
                   {featuredArticles[0].excerpt}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-zinc-400">
-                <span className="text-zinc-500">Read Article</span>
-                <div className="flex items-center gap-1 text-[#00ff88] group-hover:translate-x-1 transition-transform">
+              <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono text-stone-400">
+                <span className="text-stone-500">Read Article</span>
+                <div className="flex items-center gap-1 text-[#C6A779] group-hover:translate-x-1 transition-transform">
                   <span>Explore</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </div>
@@ -160,14 +160,14 @@ export function BlogSection({ posts }: BlogSectionProps) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-2xl rounded-2xl border border-emerald-500/30 bg-[#0a0e0c] p-6 shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
                 {"// ARTICLES & WRITING"}
               </span>
               <button
                 onClick={() => setModalOpen(false)}
-                className="text-zinc-400 hover:text-white text-xs font-mono"
+                className="text-stone-400 hover:text-white text-xs font-mono"
               >
                 ✕ CLOSE
               </button>
@@ -177,23 +177,23 @@ export function BlogSection({ posts }: BlogSectionProps) {
               {featuredArticles.map((article) => (
                 <div
                   key={article.slug}
-                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2 hover:border-emerald-500/40 transition-colors"
+                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2 hover:border-[#C6A779]/40 transition-colors"
                 >
-                  <div className="flex justify-between items-center text-xs font-mono text-zinc-500">
-                    <span className="text-[#00ff88]">{article.category}</span>
+                  <div className="flex justify-between items-center text-xs font-mono text-stone-500">
+                    <span className="text-[#C6A779]">{article.category}</span>
                     <span>{article.readTime}</span>
                   </div>
                   <h4 className="text-base font-bold text-white">{article.title}</h4>
-                  <p className="text-xs text-zinc-400">{article.excerpt}</p>
+                  <p className="text-xs text-stone-400">{article.excerpt}</p>
                   <div className="pt-2 flex justify-between items-center text-[11px] font-mono">
                     <div className="flex gap-2">
                       {article.tags.map((t) => (
-                        <span key={t} className="text-emerald-400">{t}</span>
+                        <span key={t} className="text-[#D8BE96]">{t}</span>
                       ))}
                     </div>
                     <Link
                       href={`/blog`}
-                      className="text-white hover:text-[#00ff88] flex items-center gap-1"
+                      className="text-white hover:text-[#C6A779] flex items-center gap-1"
                     >
                       Read full post →
                     </Link>

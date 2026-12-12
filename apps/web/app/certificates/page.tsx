@@ -18,7 +18,7 @@ export default async function CertificatesPage() {
         </h1>
 
         {certificates.length === 0 ? (
-          <p className="text-sm text-zinc-500">No certificates published yet.</p>
+          <p className="text-sm text-stone-500">No certificates published yet.</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certificates.map((c, i) => (
@@ -30,14 +30,14 @@ export default async function CertificatesPage() {
                 <h3 className="mb-1 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                   {c.title}
                 </h3>
-                <p className="mb-3 text-sm text-zinc-400">{c.organization}</p>
-                <p className="mb-4 font-mono text-xs text-zinc-600">
+                <p className="mb-3 text-sm text-stone-400">{c.organization}</p>
+                <p className="mb-4 font-mono text-xs text-stone-600">
                   {new Date(c.issueDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
                 </p>
                 {c.skills.length > 0 && (
                   <div className="mb-4 flex flex-wrap gap-2">
                     {c.skills.map((s) => (
-                      <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-zinc-400">
+                      <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-stone-400">
                         {s}
                       </span>
                     ))}

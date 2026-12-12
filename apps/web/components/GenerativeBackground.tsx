@@ -13,12 +13,12 @@ import { DECODE_MAP } from "@/lib/binary-decode";
 // to duplicate these six small color pairs once, here, with a
 // comment pointing at the CSS file they must stay in sync with.
 const THEME_COLORS: Record<string, { accent: string; accent2: string }> = {
-  cyberRed: { accent: "#FF3B3B", accent2: "#FF6B6B" },
-  auroraPurple: { accent: "#8B5CF6", accent2: "#06B6D4" },
-  emeraldMatrix: { accent: "#22C55E", accent2: "#4ADE80" },
-  oceanBlue: { accent: "#3B82F6", accent2: "#06B6D4" },
-  midnightGold: { accent: "#FACC15", accent2: "#F97316" },
-  minimalWhite: { accent: "#3B82F6", accent2: "#8B5CF6" },
+  cyberRed: { accent: "#C97B6A", accent2: "#E0A294" },
+  auroraPurple: { accent: "#B6A99A", accent2: "#A8B8B0" },
+  emeraldMatrix: { accent: "#C6A779", accent2: "#D8BE96" },
+  oceanBlue: { accent: "#9AA8B8", accent2: "#A8B8B0" },
+  midnightGold: { accent: "#D8BE96", accent2: "#C98F6A" },
+  minimalWhite: { accent: "#9AA8B8", accent2: "#B6A99A" },
 };
 
 function hexToRgb(hex: string) {

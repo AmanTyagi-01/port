@@ -114,14 +114,14 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
           <Reveal delay={120} className="w-full max-w-sm flex justify-center">
             <div
               onClick={() => setModalOpen(true)}
-              className="relative w-64 sm:w-72 h-80 rounded-2xl border border-emerald-500/40 bg-[#0d1611]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:scale-105 hover:border-emerald-400 hover:shadow-[0_0_35px_rgba(0,255,136,0.2)] cursor-pointer flex flex-col justify-between"
+              className="relative w-64 sm:w-72 h-80 rounded-2xl border border-[#C6A779]/40 bg-[#0d1611]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:scale-105 hover:border-[#D8BE96] hover:shadow-[0_0_35px_rgba(198, 167, 121,0.2)] cursor-pointer flex flex-col justify-between"
             >
               <div className="text-center space-y-2 border-b border-white/[0.08] pb-3">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-950/50 text-[#00ff88]">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#D8BE96]/40 bg-[#2A2118]/50 text-[#C6A779]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#00ff88]">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#C6A779]">
                     VERIFIED CREDENTIAL PORTFOLIO
                   </span>
                   <h4 className="text-xs font-bold text-white tracking-tight">
@@ -131,14 +131,14 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
               </div>
 
               <div className="py-2 text-center space-y-1">
-                <p className="text-[10px] text-zinc-500">Issued to</p>
+                <p className="text-[10px] text-stone-500">Issued to</p>
                 <p className="text-sm font-bold text-white font-mono tracking-wide">Aman Tyagi</p>
-                <p className="text-[10px] text-zinc-400">6 Verified Technical Certifications</p>
+                <p className="text-[10px] text-stone-400">6 Verified Technical Certifications</p>
               </div>
 
-              <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-zinc-500">
+              <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-stone-500">
                 <span>AWS • DOCKER • PYTHON</span>
-                <span className="text-emerald-400 flex items-center gap-1">
+                <span className="text-[#D8BE96] flex items-center gap-1">
                   <CheckCircle className="h-3 w-3" /> VERIFIED
                 </span>
               </div>
@@ -146,21 +146,21 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
           </Reveal>
 
           <Reveal delay={200} className="md:max-w-xs">
-            <div className="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-emerald-500/40 pl-4 md:pl-0 md:pr-4 space-y-2">
-              <p className="font-serif italic text-2xl sm:text-3xl text-zinc-300 leading-tight">
+            <div className="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-[#C6A779]/40 pl-4 md:pl-0 md:pr-4 space-y-2">
+              <p className="font-serif italic text-2xl sm:text-3xl text-stone-300 leading-tight">
                 &ldquo;Continuous <br />
                 <span className="text-white">Learning</span> <br />
                 <span
                   style={{
-                    color: "var(--theme-accent, #00ff88)",
-                    textShadow: "0 0 20px rgba(0, 255, 136, 0.4)",
+                    color: "var(--theme-accent, #C6A779)",
+                    textShadow: "0 0 20px rgba(198, 167, 121, 0.4)",
                   }}
                 >
                   Continuous
                 </span> <br />
                 Growth&rdquo;
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 pt-2">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 pt-2">
                 {"// LIFELONG PRACTICE"}
               </p>
             </div>
@@ -175,12 +175,12 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-3xl rounded-2xl border border-emerald-500/30 bg-[#0a0e0c] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-3xl rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
                 {`// CERTIFICATIONS & CREDENTIALS (${filteredCerts.length})`}
               </span>
-              <button onClick={() => setModalOpen(false)} className="text-zinc-400 hover:text-white text-xs font-mono">
+              <button onClick={() => setModalOpen(false)} className="text-stone-400 hover:text-white text-xs font-mono">
                 ✕ CLOSE
               </button>
             </div>
@@ -192,7 +192,7 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
                 placeholder="Search certificates..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 min-w-[200px] rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-[#00ff88] focus:outline-none font-mono"
+                className="flex-1 min-w-[200px] rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white placeholder-stone-500 focus:border-[#C6A779] focus:outline-none font-mono"
               />
 
               <div className="flex flex-wrap gap-1.5">
@@ -202,8 +202,8 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`rounded-lg px-2.5 py-1 text-[10px] font-mono transition-colors ${
                       selectedCategory === cat.id
-                        ? "bg-[#00ff88] text-black font-bold"
-                        : "bg-white/[0.05] text-zinc-400 hover:text-white"
+                        ? "bg-[#C6A779] text-black font-bold"
+                        : "bg-white/[0.05] text-stone-400 hover:text-white"
                     }`}
                   >
                     {cat.label}
@@ -216,19 +216,19 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
               {filteredCerts.map((cert) => (
                 <div
                   key={cert.credentialId}
-                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emerald-500/40 transition-colors"
+                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#C6A779]/40 transition-colors"
                 >
                   <div className="space-y-1 max-w-lg">
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="text-sm font-bold text-white">{cert.title}</h4>
                     </div>
-                    <p className="text-xs text-zinc-400">{cert.issuer}</p>
-                    <p className="text-[10px] text-zinc-500 font-mono">
+                    <p className="text-xs text-stone-400">{cert.issuer}</p>
+                    <p className="text-[10px] text-stone-500 font-mono">
                       Issued: {cert.date} · Credential ID: {cert.credentialId.slice(0, 24)}...
                     </p>
                     <div className="flex flex-wrap gap-1 pt-1">
                       {cert.skills.map((s) => (
-                        <span key={s} className="rounded bg-emerald-950/60 px-2 py-0.5 text-[9px] font-mono text-[#00ff88] border border-emerald-500/30">
+                        <span key={s} className="rounded bg-[#2A2118]/60 px-2 py-0.5 text-[9px] font-mono text-[#C6A779] border border-[#C6A779]/30">
                           {s}
                         </span>
                       ))}
@@ -239,7 +239,7 @@ export function CertificatesSection({ items }: CertificatesSectionProps) {
                     href={cert.assetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-mono text-[#00ff88] hover:bg-[#00ff88] hover:text-black transition-all shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C6A779]/40 bg-[#2A2118]/40 px-3 py-1.5 text-xs font-mono text-[#C6A779] hover:bg-[#C6A779] hover:text-black transition-all shrink-0"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>View Certificate</span>

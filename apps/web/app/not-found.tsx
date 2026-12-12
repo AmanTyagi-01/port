@@ -6,12 +6,12 @@ export default function NotFound() {
       <p className="mb-4 font-mono text-7xl font-bold tracking-tighter sm:text-9xl" style={{ color: "var(--theme-accent)", fontFamily: "var(--font-heading)" }}>
         404
       </p>
-      <p className="mb-2 font-mono text-sm text-zinc-500">$ cd /this-page</p>
-      <p className="mb-8 font-mono text-sm text-red-400">bash: cd: /this-page: No such file or directory</p>
+      <p className="mb-2 font-mono text-sm text-stone-500">$ cd /this-page</p>
+      <p className="mb-8 font-mono text-sm text-[#E0A294]">bash: cd: /this-page: No such file or directory</p>
       <Link
         href="/"
         className="rounded-lg px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-        style={{ background: "var(--theme-accent)", color: "#050505" }}
+        style={{ background: "var(--theme-accent)", color: "#141210" }}
       >
         Return Home
       </Link>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Fira_Code, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono, Fira_Code, IBM_Plex_Mono, Fraunces } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { ThemeInitScript } from "@/providers/theme-init-script";
 import { AppShell } from "@/components/AppShell";
@@ -11,6 +11,14 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
   display: "swap",
   weight: ["500", "700"],
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 const inter = Inter({
@@ -47,7 +55,7 @@ export const metadata: Metadata = {
     default: "Aman Tyagi — Portfolio OS",
     template: "%s · Aman Tyagi",
   },
-  description: "Engineering ideas into intelligent digital products. Full-stack developer and AI engineer.",
+  description: "Aman Tyagi — full-stack & Flutter developer building intelligent products. Jaipur, open to remote.",
   openGraph: {
     title: "Aman Tyagi — Portfolio OS",
     description: "Engineering ideas into intelligent digital products.",
@@ -66,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <ThemeInitScript />
       </head>
-      <body className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${firaCode.variable} ${ibmPlexMono.variable}`}>
+      <body className={`${spaceGrotesk.variable} ${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} ${firaCode.variable} ${ibmPlexMono.variable}`}>
         <ThemeProvider>
           <AppShell>{children}</AppShell>
         </ThemeProvider>

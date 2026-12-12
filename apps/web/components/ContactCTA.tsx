@@ -40,11 +40,11 @@ export function ContactCTA() {
           <Link
             href="/contact"
             className="rounded-lg px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-            style={{ background: "var(--theme-accent)", color: "#050505" }}
+            style={{ background: "var(--theme-accent)", color: "#141210" }}
           >
             Contact Me
           </Link>
-          <Link href="/resume" className="rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-zinc-200">
+          <Link href="/resume" className="rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-stone-200">
             Download Resume
           </Link>
         </div>

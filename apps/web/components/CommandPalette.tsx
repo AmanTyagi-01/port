@@ -193,7 +193,7 @@ export function CommandPalette({
     >
       <div
         className="w-full max-w-lg overflow-hidden rounded-2xl border shadow-2xl"
-        style={{ background: "#101010", borderColor: "rgba(255,255,255,0.1)" }}
+        style={{ background: "#1B1712", borderColor: "rgba(255,255,255,0.1)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center border-b px-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
@@ -204,19 +204,19 @@ export function CommandPalette({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search projects, themes, actions..."
-            className="w-full bg-transparent py-3.5 font-mono text-sm text-zinc-200 outline-none"
+            className="w-full bg-transparent py-3.5 font-mono text-sm text-stone-200 outline-none"
             aria-label="Search or run commands"
           />
           {searching && (
-            <span className="mr-2 font-mono text-[10px] text-zinc-600">searching...</span>
+            <span className="mr-2 font-mono text-[10px] text-stone-600">searching...</span>
           )}
-          <kbd className="rounded border px-1.5 py-0.5 text-[10px] text-zinc-500" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
+          <kbd className="rounded border px-1.5 py-0.5 text-[10px] text-stone-500" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
             esc
           </kbd>
         </div>
         <div className="max-h-80 overflow-y-auto py-2" role="listbox">
           {allCommands.length === 0 && !searching && (
-            <div className="px-4 py-3 text-sm text-zinc-500">No matches.</div>
+            <div className="px-4 py-3 text-sm text-stone-500">No matches.</div>
           )}
           {allCommands.map((cmd, i) => {
             const showGroupLabel = cmd.group !== lastGroup;
@@ -224,14 +224,14 @@ export function CommandPalette({
             return (
               <div key={cmd.id}>
                 {showGroupLabel && (
-                  <div className="px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-zinc-600">
+                  <div className="px-4 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-stone-600">
                     {cmd.group}
                   </div>
                 )}
                 <button
                   onClick={cmd.action}
                   onMouseEnter={() => setActiveIndex(i)}
-                  className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left font-mono text-sm text-zinc-300 transition-colors"
+                  className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left font-mono text-sm text-stone-300 transition-colors"
                   style={{ background: i === activeIndex ? "rgba(255,255,255,0.06)" : "transparent" }}
                   role="option"
                   aria-selected={i === activeIndex}
@@ -241,7 +241,7 @@ export function CommandPalette({
                     {cmd.label}
                   </span>
                   {cmd.excerpt && (
-                    <span className="ml-4 truncate text-[11px] text-zinc-600">{cmd.excerpt}</span>
+                    <span className="ml-4 truncate text-[11px] text-stone-600">{cmd.excerpt}</span>
                   )}
                 </button>
               </div>

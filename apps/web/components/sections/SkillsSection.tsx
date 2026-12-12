@@ -27,7 +27,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
       category: "Frontend",
       level: "Advanced",
       iconSvg: (
-        <svg viewBox="0 0 115.3 100" className="h-7 w-7 text-cyan-400 fill-current">
+        <svg viewBox="0 0 115.3 100" className="h-7 w-7 text-[#BCCBC2] fill-current">
           <ellipse cx="57.65" cy="50" rx="14.3" ry="14.3" />
           <path d="M57.65 0C25.8 0 0 22.4 0 50s25.8 50 57.65 50c31.85 0 57.65-22.4 57.65-50S89.5 0 57.65 0zm0 91.2c-26.65 0-48.4-18.45-48.4-41.2S31 8.8 57.65 8.8s48.4 18.45 48.4 41.2-21.75 41.2-48.4 41.2z" opacity="0.1" />
           <ellipse cx="57.65" cy="50" rx="55" ry="21" fill="none" stroke="currentColor" strokeWidth="4" />
@@ -53,7 +53,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
       category: "Backend",
       level: "Proficient",
       iconSvg: (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-emerald-500 fill-current">
+        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#C6A779] fill-current">
           <path d="M16 2 L30 10 V22 L16 30 L2 22 V10 Z" fill="none" stroke="currentColor" strokeWidth="2.5" />
           <circle cx="16" cy="16" r="5" />
         </svg>
@@ -88,7 +88,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
       category: "Systems & DSA",
       level: "Proficient",
       iconSvg: (
-        <svg viewBox="0 0 24 24" className="h-7 w-7 text-blue-400 fill-current">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#B4C0CC] fill-current">
           <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm-1 14.5c-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5c1.4 0 2.6.6 3.4 1.6l-1.5 1.2c-.5-.6-1.2-.9-1.9-.9-1.4 0-2.5 1.1-2.5 2.5s1.1 2.5 2.5 2.5c.7 0 1.4-.3 1.9-.9l1.5 1.2c-.8 1-2 1.6-3.4 1.6zm7-3.5h-1v1h-1v-1h-1v-1h1v-1h1v1h1v1zm3 0h-1v1h-1v-1h-1v-1h1v-1h1v1h1v1z" />
         </svg>
       ),
@@ -108,7 +108,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
       category: "Database",
       level: "Proficient",
       iconSvg: (
-        <svg viewBox="0 0 24 24" className="h-7 w-7 text-green-500 fill-current">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#C6A779] fill-current">
           <path d="M12 1.5C12 1.5 6 7.5 6 13.5C6 17.5 8.5 21 12 22.5C15.5 21 18 17.5 18 13.5C18 7.5 12 1.5 12 1.5ZM12 20.5V3.5C15 8 16 12 16 13.5C16 16.5 14.5 19 12 20.5Z" />
         </svg>
       ),
@@ -152,7 +152,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
       category: "Styling",
       level: "Advanced",
       iconSvg: (
-        <svg viewBox="0 0 24 24" className="h-7 w-7 text-cyan-400 fill-current">
+        <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#BCCBC2] fill-current">
           <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
         </svg>
       ),
@@ -188,7 +188,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
                     }
                     window.dispatchEvent(new CustomEvent("filter-technology", { detail: tech.name }));
                   }}
-                  className="group relative flex flex-col items-center justify-center rounded-2xl border border-white/[0.07] bg-[#0c120e]/80 p-3.5 sm:p-4 transition-all duration-300 hover:border-emerald-500/40 hover:bg-[#121c15] hover:shadow-[0_0_20px_rgba(0,255,136,0.15)] hover:-translate-y-1.5 cursor-pointer"
+                  className="group relative flex flex-col items-center justify-center rounded-2xl border border-white/[0.07] bg-[#1E1913]/80 p-3.5 sm:p-4 transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#121c15] hover:shadow-[0_0_20px_rgba(198, 167, 121,0.15)] hover:-translate-y-1.5 cursor-pointer"
                   title={`Click to view projects using ${tech.name}`}
                   role="button"
                   tabIndex={0}
@@ -206,7 +206,7 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
                   <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center transition-transform duration-300 group-hover:scale-115">
                     {tech.iconSvg}
                   </div>
-                  <span className="mt-2 text-center text-xs font-mono font-medium text-zinc-300 group-hover:text-white transition-colors">
+                  <span className="mt-2 text-center text-xs font-mono font-medium text-stone-300 group-hover:text-white transition-colors">
                     {tech.name}
                   </span>
                 </div>
@@ -218,21 +218,21 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
         {/* Right Column: Editorial Quote */}
         <div className="lg:col-span-3 flex justify-center lg:justify-end">
           <Reveal delay={240}>
-            <div className="max-w-xs text-right border-r-2 border-emerald-500/40 pr-4 space-y-2">
-              <p className="font-serif italic text-2xl sm:text-3xl text-zinc-300 leading-tight">
+            <div className="max-w-xs text-right border-r-2 border-[#C6A779]/40 pr-4 space-y-2">
+              <p className="font-serif italic text-2xl sm:text-3xl text-stone-300 leading-tight">
                 &ldquo;Better <br />
                 <span className="text-white">Tools</span> <br />
                 <span
                   style={{
-                    color: "var(--theme-accent, #00ff88)",
-                    textShadow: "0 0 20px rgba(0, 255, 136, 0.4)",
+                    color: "var(--theme-accent, #C6A779)",
+                    textShadow: "0 0 20px rgba(198, 167, 121, 0.4)",
                   }}
                 >
                   Better
                 </span> <br />
                 Products&rdquo;
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 pt-2">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 pt-2">
                 {"// ENGINEERING STANDARD"}
               </p>
             </div>
@@ -247,14 +247,14 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-2xl rounded-2xl border border-emerald-500/30 bg-[#0a0e0c] p-6 shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
+          <div className="relative w-full max-w-2xl rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-5 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
                 {"// COMPLETE TECHNOLOGY MATRIX"}
               </span>
               <button
                 onClick={() => setModalOpen(false)}
-                className="text-zinc-400 hover:text-white text-xs font-mono"
+                className="text-stone-400 hover:text-white text-xs font-mono"
               >
                 ✕ CLOSE
               </button>
@@ -262,37 +262,37 @@ export function SkillsSection({ grouped }: SkillsSectionProps) {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-[#00ff88]">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#C6A779]">
                   Frontend &amp; UI Architecture
                 </h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-stone-400 leading-relaxed">
                   React 19, Next.js 15 (App Router, Server Components, SSR/ISR), TypeScript, Tailwind CSS v4, Framer Motion, Three.js / React Three Fiber, Vite.
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-[#00ff88]">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#C6A779]">
                   Backend &amp; API Systems
                 </h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-stone-400 leading-relaxed">
                   FastAPI (Pydantic v2, async handlers), Node.js / Express, Python 3, Java, C++, RESTful APIs, JWT Auth with Refresh Tokens, RBAC.
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-[#00ff88]">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#C6A779]">
                   Data &amp; Cloud Infrastructure
                 </h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-stone-400 leading-relaxed">
                   PostgreSQL (SQLAlchemy 2.0, Alembic migrations), MongoDB (Mongoose), Docker &amp; Docker Compose, GitHub Actions CI/CD, Render, Vercel.
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-2">
-                <h4 className="font-mono text-xs uppercase tracking-wider text-[#00ff88]">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#C6A779]">
                   AI &amp; IoT Telemetry
                 </h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-xs text-stone-400 leading-relaxed">
                   NLP pipelines, OpenAI / Anthropic APIs, Prompt Engineering, ESP32 / Arduino microcontrollers, real-time sensor processing.
                 </p>
               </div>

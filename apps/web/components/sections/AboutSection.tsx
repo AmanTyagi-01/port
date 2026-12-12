@@ -52,17 +52,17 @@ export function AboutSection() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-zinc-500">
+            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-stone-500">
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#00ff88]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C6A779]" />
                 Based in India
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#BCCBC2]" />
                 B.Tech Computer Science
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D8BE96]" />
                 Open for Internships
               </span>
             </div>
@@ -76,9 +76,9 @@ export function AboutSection() {
               const Icon = pillar.icon;
               return (
                 <Reveal key={pillar.title} delay={idx * 80}>
-                  <div className="group relative rounded-2xl border border-white/[0.08] bg-[#0c120e]/80 p-6 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:bg-[#101813] hover:shadow-[0_0_25px_rgba(0,255,136,0.12)] hover:-translate-y-1">
+                  <div className="group relative rounded-2xl border border-white/[0.08] bg-[#1E1913]/80 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#1E1913] hover:shadow-[0_0_25px_rgba(198, 167, 121,0.12)] hover:-translate-y-1">
                     {/* Glowing Icon Container */}
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-950/30 text-[#00ff88] transition-colors group-hover:border-emerald-500/50 group-hover:bg-emerald-900/40">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#C6A779]/20 bg-[#2A2118]/30 text-[#C6A779] transition-colors group-hover:border-[#C6A779]/50 group-hover:bg-[#3A2E1E]/40">
                       <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
                     </div>
 
@@ -88,10 +88,10 @@ export function AboutSection() {
                     >
                       {pillar.title}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-zinc-400">
+                    <p className="mt-1 font-mono text-xs text-stone-400">
                       {pillar.subtitle}
                     </p>
-                    <p className="mt-2 text-xs text-zinc-500 leading-relaxed">
+                    <p className="mt-2 text-xs text-stone-500 leading-relaxed">
                       {pillar.desc}
                     </p>
                   </div>
@@ -109,20 +109,20 @@ export function AboutSection() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-lg rounded-2xl border border-emerald-500/30 bg-[#0a0e0c] p-6 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-lg rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
                 {"// BIO & PHILOSOPHY"}
               </span>
               <button
                 onClick={() => setModalOpen(false)}
-                className="text-zinc-400 hover:text-white p-1"
+                className="text-stone-400 hover:text-white p-1"
                 aria-label="Close bio"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
+            <div className="space-y-3 text-sm text-stone-300 leading-relaxed">
               <p>
                 I am a third-year Computer Science student passionate about the bridge between
                 software engineering principles and intelligent systems.
@@ -140,7 +140,7 @@ export function AboutSection() {
             <div className="pt-2 flex justify-end">
               <button
                 onClick={() => setModalOpen(false)}
-                className="rounded-full px-5 py-2 text-xs font-mono font-semibold text-black bg-[#00ff88]"
+                className="rounded-full px-5 py-2 text-xs font-mono font-semibold text-black bg-[#C6A779]"
               >
                 Close
               </button>

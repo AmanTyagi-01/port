@@ -88,11 +88,11 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
   const getHeatColor = (level: number) => {
     switch (level) {
       case 3:
-        return "#00ff88";
+        return "#C6A779";
       case 2:
-        return "#059669";
+        return "#C6A779";
       case 1:
-        return "#064e3b";
+        return "#2A2118";
       default:
         return "rgba(255, 255, 255, 0.05)";
     }
@@ -137,11 +137,11 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-zinc-400">
-              <span className="rounded-full border border-emerald-500/20 bg-emerald-950/20 px-3 py-1 text-[#00ff88]">
+            <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono text-stone-400">
+              <span className="rounded-full border border-[#C6A779]/20 bg-[#2A2118]/20 px-3 py-1 text-[#C6A779]">
                 Python
               </span>
-              <span className="rounded-full border border-cyan-500/20 bg-cyan-950/20 px-3 py-1 text-cyan-300">
+              <span className="rounded-full border border-[#A8B8B0]/20 bg-[#1E2422]/20 px-3 py-1 text-[#D2DED6]">
                 JavaScript
               </span>
               <span className="rounded-full border border-yellow-500/20 bg-yellow-950/20 px-3 py-1 text-yellow-300">
@@ -158,25 +158,25 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
         <div className="lg:col-span-7 space-y-6">
           {/* Contribution Heat Matrix Card */}
           <Reveal delay={160}>
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0c120e]/80 p-5 sm:p-6 backdrop-blur-xl space-y-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#1E1913]/80 p-5 sm:p-6 backdrop-blur-xl space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
                 <a
                   href={`https://github.com/${GITHUB_USERNAME}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-[#00ff88] transition-colors"
+                  className="flex items-center gap-2 hover:text-[#C6A779] transition-colors"
                 >
-                  <Github className="h-4 w-4 text-[#00ff88]" />
+                  <Github className="h-4 w-4 text-[#C6A779]" />
                   <span className="font-mono text-xs font-semibold text-white">
                     @{GITHUB_USERNAME}
                   </span>
                 </a>
-                <div className="flex items-center gap-1.5 font-mono text-[10px] text-zinc-500">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] text-stone-500">
                   <span>Less</span>
                   <span className="h-2.5 w-2.5 rounded-sm bg-white/5" />
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#064e3b]" />
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#059669]" />
-                  <span className="h-2.5 w-2.5 rounded-sm bg-[#00ff88]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#2A2118]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#C6A779]" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-[#C6A779]" />
                   <span>More</span>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
                           style={{
                             backgroundColor: getHeatColor(level),
                             boxShadow:
-                              level === 3 ? "0 0 6px rgba(0,255,136,0.6)" : "none",
+                              level === 3 ? "0 0 6px rgba(198, 167, 121,0.6)" : "none",
                           }}
                           title={`Activity level: ${level}`}
                         />
@@ -213,7 +213,7 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
                     >
                       {stat.value}
                     </p>
-                    <p className="font-mono text-[10px] uppercase text-zinc-500">
+                    <p className="font-mono text-[10px] uppercase text-stone-500">
                       {stat.label}
                     </p>
                   </div>
@@ -226,10 +226,10 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
           <Reveal delay={220}>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-zinc-400 uppercase">Top Repositories</span>
+                <span className="font-mono text-xs text-stone-400 uppercase">Top Repositories</span>
                 <button
                   onClick={() => setModalOpen(true)}
-                  className="font-mono text-xs text-[#00ff88] hover:underline"
+                  className="font-mono text-xs text-[#C6A779] hover:underline"
                 >
                   View All ({repos.length}) →
                 </button>
@@ -242,21 +242,21 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
                     href={repo.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group rounded-xl border border-white/[0.06] bg-[#0a0e0c]/80 p-4 transition-all duration-300 hover:border-emerald-500/40 hover:bg-[#101813]"
+                    className="group rounded-xl border border-white/[0.06] bg-[#1B1712]/80 p-4 transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#1E1913]"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono text-xs font-bold text-white group-hover:text-[#00ff88] transition-colors">
+                      <span className="font-mono text-xs font-bold text-white group-hover:text-[#C6A779] transition-colors">
                         {repo.name}
                       </span>
-                      <ExternalLink className="h-3 w-3 text-zinc-500 group-hover:text-white" />
+                      <ExternalLink className="h-3 w-3 text-stone-500 group-hover:text-white" />
                     </div>
-                    <p className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed mb-3">
+                    <p className="text-[11px] text-stone-400 line-clamp-2 leading-relaxed mb-3">
                       {repo.description || "Open source repository by Aman Tyagi."}
                     </p>
-                    <div className="flex items-center gap-3 font-mono text-[10px] text-zinc-500">
+                    <div className="flex items-center gap-3 font-mono text-[10px] text-stone-500">
                       {repo.language && (
-                        <span className="flex items-center gap-1 text-emerald-400">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#00ff88]" />
+                        <span className="flex items-center gap-1 text-[#D8BE96]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#C6A779]" />
                           {repo.language}
                         </span>
                       )}
@@ -280,12 +280,12 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
           role="dialog"
           aria-modal="true"
         >
-          <div className="relative w-full max-w-4xl rounded-2xl border border-emerald-500/30 bg-[#0a0e0c] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-4xl rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#00ff88]">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
                 {`// GITHUB / ALL PUBLIC REPOSITORIES (${filteredRepos.length})`}
               </span>
-              <button onClick={() => setModalOpen(false)} className="text-zinc-400 hover:text-white text-xs font-mono">
+              <button onClick={() => setModalOpen(false)} className="text-stone-400 hover:text-white text-xs font-mono">
                 ✕ CLOSE
               </button>
             </div>
@@ -297,15 +297,15 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
                 placeholder="Search repositories..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 min-w-[200px] rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-[#00ff88] focus:outline-none font-mono"
+                className="flex-1 min-w-[200px] rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white placeholder-stone-500 focus:border-[#C6A779] focus:outline-none font-mono"
               />
 
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-zinc-500">Language:</span>
+                <span className="text-[10px] font-mono text-stone-500">Language:</span>
                 <select
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#0a0e0c] px-2.5 py-1 text-xs font-mono text-zinc-300 focus:border-[#00ff88] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#1B1712] px-2.5 py-1 text-xs font-mono text-stone-300 focus:border-[#C6A779] focus:outline-none"
                 >
                   {languagesList.map((lang) => (
                     <option key={lang || "unknown"} value={lang || "all"}>
@@ -316,11 +316,11 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono text-zinc-500">Sort:</span>
+                <span className="text-[10px] font-mono text-stone-500">Sort:</span>
                 <select
                   value={sortBy}
                   onChange={(e: any) => setSortBy(e.target.value)}
-                  className="rounded-lg border border-white/10 bg-[#0a0e0c] px-2.5 py-1 text-xs font-mono text-zinc-300 focus:border-[#00ff88] focus:outline-none"
+                  className="rounded-lg border border-white/10 bg-[#1B1712] px-2.5 py-1 text-xs font-mono text-stone-300 focus:border-[#C6A779] focus:outline-none"
                 >
                   <option value="pushed">Recently Updated</option>
                   <option value="stars">Most Stars</option>
@@ -337,23 +337,23 @@ export function GitHubSection({ profile: initialProfile, repos: initialRepos }: 
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col justify-between hover:border-emerald-500/40 hover:bg-white/[0.05] transition-all space-y-3"
+                  className="group rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col justify-between hover:border-[#C6A779]/40 hover:bg-white/[0.05] transition-all space-y-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-mono text-xs font-bold text-white group-hover:text-[#00ff88] transition-colors truncate">
+                      <h4 className="font-mono text-xs font-bold text-white group-hover:text-[#C6A779] transition-colors truncate">
                         {repo.name}
                       </h4>
-                      <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
+                      <ExternalLink className="h-3 w-3 text-stone-500 shrink-0" />
                     </div>
-                    <p className="text-[11px] text-zinc-400 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] text-stone-400 line-clamp-2 leading-relaxed">
                       {repo.description || "Open source repository."}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 pt-2 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between font-mono text-[10px] text-stone-500 pt-2 border-t border-white/[0.06]">
                     {repo.language ? (
-                      <span className="text-emerald-400">{repo.language}</span>
+                      <span className="text-[#D8BE96]">{repo.language}</span>
                     ) : (
                       <span>Code</span>
                     )}

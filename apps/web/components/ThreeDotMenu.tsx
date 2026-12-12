@@ -101,10 +101,10 @@ export function ThreeDotMenu({
     >
       <div
         ref={menuRef}
-        className="relative w-full max-w-sm sm:max-w-md rounded-2xl border bg-[#0a0e0c]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 max-h-[92vh] flex flex-col justify-between overflow-y-auto"
+        className="relative w-full max-w-sm sm:max-w-md rounded-2xl border bg-[#1B1712]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 max-h-[92vh] flex flex-col justify-between overflow-y-auto"
         style={{
-          borderColor: "rgba(0, 255, 136, 0.2)",
-          boxShadow: "0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 255, 136, 0.08)",
+          borderColor: "rgba(198, 167, 121, 0.2)",
+          boxShadow: "0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(198, 167, 121, 0.08)",
         }}
       >
         {/* Header Row */}
@@ -112,17 +112,17 @@ export function ThreeDotMenu({
           <div className="flex items-center gap-2">
             <span
               className="flex h-6 w-6 items-center justify-center rounded font-mono text-[10px] font-bold text-black"
-              style={{ background: "var(--theme-accent, #00ff88)" }}
+              style={{ background: "var(--theme-accent, #C6A779)" }}
             >
               AT
             </span>
-            <span className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+            <span className="font-mono text-xs uppercase tracking-widest text-stone-400">
               Navigation
             </span>
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-stone-400 transition-colors hover:bg-white/10 hover:text-white"
             aria-label="Close navigation menu"
           >
             <X className="h-4 w-4" />
@@ -144,20 +144,20 @@ export function ThreeDotMenu({
                 className={`group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? "bg-white/[0.07] text-white"
-                    : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-200"
+                    : "text-stone-400 hover:bg-white/[0.03] hover:text-stone-200"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
                     className="h-4 w-4 transition-colors duration-200"
                     style={{
-                      color: isActive ? "var(--theme-accent, #00ff88)" : "inherit",
+                      color: isActive ? "var(--theme-accent, #C6A779)" : "inherit",
                     }}
                   />
                   <span
                     className="tracking-wide"
                     style={{
-                      color: isActive ? "var(--theme-accent, #00ff88)" : undefined,
+                      color: isActive ? "var(--theme-accent, #C6A779)" : undefined,
                     }}
                   >
                     {section.label}
@@ -167,8 +167,8 @@ export function ThreeDotMenu({
                   <span
                     className="h-1.5 w-1.5 rounded-full"
                     style={{
-                      background: "var(--theme-accent, #00ff88)",
-                      boxShadow: "0 0 8px var(--theme-accent, #00ff88)",
+                      background: "var(--theme-accent, #C6A779)",
+                      boxShadow: "0 0 8px var(--theme-accent, #C6A779)",
                     }}
                   />
                 )}
@@ -186,17 +186,17 @@ export function ThreeDotMenu({
           <div className="relative">
             <button
               onClick={() => setThemePickerOpen((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-zinc-300 hover:bg-white/[0.04] transition-colors"
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-stone-300 hover:bg-white/[0.04] transition-colors"
             >
               <div className="flex items-center gap-3">
-                <Moon className="h-4 w-4 text-emerald-400" />
+                <Moon className="h-4 w-4 text-[#D8BE96]" />
                 <span>Theme ({THEMES[themeId].label})</span>
               </div>
-              <span className="text-[10px] text-zinc-500">▼</span>
+              <span className="text-[10px] text-stone-500">▼</span>
             </button>
 
             {themePickerOpen && (
-              <div className="mt-1 mb-2 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-[#050606] p-2">
+              <div className="mt-1 mb-2 grid grid-cols-2 gap-1 rounded-xl border border-white/10 bg-[#141210] p-2">
                 {(Object.values(THEMES) as ThemeConfig[]).map((t) => (
                   <button
                     key={t.id}
@@ -205,11 +205,11 @@ export function ThreeDotMenu({
                       setThemePickerOpen(false);
                     }}
                     className={`flex items-center justify-between rounded-lg px-2 py-1.5 text-[11px] font-mono transition-colors ${
-                      t.id === themeId ? "bg-white/10 text-white" : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                      t.id === themeId ? "bg-white/10 text-white" : "text-stone-400 hover:text-stone-200 hover:bg-white/5"
                     }`}
                   >
                     <span>{t.label}</span>
-                    {t.id === themeId && <Check className="h-3 w-3 text-emerald-400" />}
+                    {t.id === themeId && <Check className="h-3 w-3 text-[#D8BE96]" />}
                   </button>
                 ))}
               </div>
@@ -222,13 +222,13 @@ export function ThreeDotMenu({
               onClose();
               openTerminal();
             }}
-            className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-zinc-300 hover:bg-white/[0.04] transition-colors"
+            className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-stone-300 hover:bg-white/[0.04] transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Terminal className="h-4 w-4 text-emerald-400" />
+              <Terminal className="h-4 w-4 text-[#D8BE96]" />
               <span>Terminal</span>
             </div>
-            <span className="text-[10px] font-mono text-zinc-500">Ctrl+`</span>
+            <span className="text-[10px] font-mono text-stone-500">Ctrl+`</span>
           </button>
 
           {/* Command Palette Trigger */}
@@ -237,20 +237,20 @@ export function ThreeDotMenu({
               onClose();
               openPalette();
             }}
-            className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-zinc-300 hover:bg-white/[0.04] transition-colors"
+            className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-stone-300 hover:bg-white/[0.04] transition-colors"
           >
             <div className="flex items-center gap-3">
-              <Command className="h-4 w-4 text-emerald-400" />
+              <Command className="h-4 w-4 text-[#D8BE96]" />
               <span>Command Palette</span>
             </div>
-            <kbd className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+            <kbd className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[10px] text-stone-400">
               ⌘ K
             </kbd>
           </button>
         </div>
 
         {/* Editorial Subtext shown at bottom */}
-        <div className="mt-4 pt-3 border-t border-white/[0.06] flex justify-between text-[10px] font-mono text-zinc-500 tracking-wider">
+        <div className="mt-4 pt-3 border-t border-white/[0.06] flex justify-between text-[10px] font-mono text-stone-500 tracking-wider">
           <span>SAME NAVIGATION.</span>
           <span>DIFFERENT PERSPECTIVE.</span>
         </div>

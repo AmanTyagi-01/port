@@ -1,82 +1,83 @@
 /* ============================================================
-   THEME ENGINE — section 8. Each data-theme value overrides the
-   --theme-* custom properties consumed throughout the app. Base
-   tokens in globals.css stay constant; only accent/glow/mode vary.
+   PREMIUM THEME ENGINE — warm ivory / obsidian / champagne.
+   Every theme id is a warm editorial variant; no neon, no racing red.
    ============================================================ */
 
 :root,
 [data-theme="emeraldMatrix"] {
-  --theme-accent: #00ff88;
-  --theme-accent-2: #06b6d4;
-  --theme-glow: rgba(0, 255, 136, 0.35);
-  --theme-bg: #050606;
-  --theme-surface: #0a0e0c;
-  --theme-border: rgba(0, 255, 136, 0.15);
-  --theme-mode: "matrix";
+  --theme-accent: #C6A779;
+  --theme-accent-2: #E6D3AE;
+  --theme-glow: rgba(198, 167, 121, 0.32);
+  --theme-bg: #141210;
+  --theme-surface: #1B1712;
+  --theme-border: rgba(198, 167, 121, 0.16);
+  --theme-mode: "champagne";
 }
 
 [data-theme="cyberRed"] {
-  --theme-accent: var(--color-accent-red);
-  --theme-accent-2: #ff6b6b;
-  --theme-glow: rgba(255, 59, 59, 0.45);
-  --theme-bg: #050505;
-  --theme-surface: #101010;
-  --theme-border: rgba(255, 59, 59, 0.15);
-  --theme-mode: "binary";
+  --theme-accent: #C98F6A;
+  --theme-accent-2: #E0A294;
+  --theme-glow: rgba(201, 143, 106, 0.32);
+  --theme-bg: #161210;
+  --theme-surface: #1E1813;
+  --theme-border: rgba(201, 143, 106, 0.16);
+  --theme-mode: "copper";
 }
 
 [data-theme="auroraPurple"] {
-  --theme-accent: var(--color-accent-purple);
-  --theme-accent-2: var(--color-accent-cyan);
-  --theme-glow: rgba(139, 92, 246, 0.45);
-  --theme-bg: #050505;
-  --theme-surface: #101010;
-  --theme-border: rgba(139, 92, 246, 0.15);
-  --theme-mode: "aurora";
+  --theme-accent: #B6A99A;
+  --theme-accent-2: #705665;
+  --theme-glow: rgba(182, 169, 154, 0.30);
+  --theme-bg: #141216;
+  --theme-surface: #1C191F;
+  --theme-border: rgba(182, 169, 154, 0.16);
+  --theme-mode: "plum";
 }
 
 [data-theme="oceanBlue"] {
-  --theme-accent: var(--color-accent-blue);
-  --theme-accent-2: var(--color-accent-cyan);
-  --theme-glow: rgba(59, 130, 246, 0.45);
-  --theme-bg: #050608;
-  --theme-mode: "ocean";
+  --theme-accent: #A8B8B0;
+  --theme-accent-2: #9AA8B8;
+  --theme-glow: rgba(168, 184, 176, 0.28);
+  --theme-bg: #121614;
+  --theme-surface: #1A1E1B;
+  --theme-border: rgba(168, 184, 176, 0.16);
+  --theme-mode: "sage";
 }
 
 [data-theme="midnightGold"] {
-  --theme-accent: var(--color-accent-gold);
-  --theme-accent-2: var(--color-accent-orange);
-  --theme-glow: rgba(250, 204, 21, 0.4);
-  --theme-bg: #070604;
+  --theme-accent: #D8BE96;
+  --theme-accent-2: #C6A779;
+  --theme-glow: rgba(216, 190, 150, 0.34);
+  --theme-bg: #161310;
+  --theme-surface: #201A13;
+  --theme-border: rgba(216, 190, 150, 0.18);
   --theme-mode: "gold";
 }
 
 [data-theme="minimalWhite"] {
-  --theme-accent: var(--color-accent-blue);
-  --theme-accent-2: var(--color-accent-purple);
-  --theme-glow: rgba(59, 130, 246, 0.18);
-  --theme-bg: #fafafa;
-  --theme-mode: "minimal";
+  --theme-accent: #A98B5F;
+  --theme-accent-2: #705665;
+  --theme-glow: rgba(169, 139, 95, 0.20);
+  --theme-bg: #F7F5F0;
+  --theme-mode: "ivory";
 }
 
-/* Light-mode text overrides — only minimalWhite flips to a light surface. */
+/* Light-mode text overrides — only minimalWhite flips to ivory. */
 [data-theme="minimalWhite"] body {
   background-color: var(--theme-bg);
-  color: #0a0a0a;
+  color: #292929;
 }
 
 [data-theme="minimalWhite"] .text-secondary {
-  color: #52525b;
+  color: #6E675C;
 }
 
 body:not([data-theme="minimalWhite"]) .text-secondary {
   color: var(--color-text-secondary);
 }
 
-/* Smooth cross-theme transition for the properties that change on switch,
-   per section 60: "Background morphs, accent colors interpolate... no
-   page refresh." */
+/* Smooth cross-theme colour morph */
 body,
 .theme-transition {
-  transition: background-color 0.6s ease, color 0.6s ease;
+  transition: background-color 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }

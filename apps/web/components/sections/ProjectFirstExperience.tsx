@@ -1,110 +1,161 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Github, Pause, Play } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Pause, Play } from "lucide-react";
 
 /**
- * Racing-inspired immersive hero (original implementation, no copied assets).
- * - Single 100svh near-black tunnel: project poster cards spiral in CSS 3D
- *   toward a glowing vanishing point right-of-center; active card is large
- *   on the left, the rest shrink / rotate / blur as they wind inward.
- * - Signal-red (#E10600) accent, warm off-white type, huge condensed title
- *   with red dot, mono counter, right-edge vertical tick progress rail.
- * - Auto-rotates every 4.5s; swipe/drag, arrows, ticks and keyboard
- *   (←/→ when the section is focused). Pauses on hover/focus/drag/hidden
- *   tab and never auto-plays under prefers-reduced-motion.
- * - Mobile: simplified snap carousel keeping the black/red/condensed look.
- * - Rest of the page (About … Contact) renders below this section as before;
- *   contact stays mail/GitHub/LinkedIn only — no form here.
+ * Premium editorial hero — warm ivory / obsidian / champagne.
+ * Full-page (100svh) auto-swiping project showcase: 3D tilt card stack,
+ * per-letter 3D text flow, rotating role line, aurora + particle background,
+ * marquee text flow, magnetic buttons, spring physics throughout.
+ * Transform/opacity only (60fps); pauses on hover/focus/hidden tab and
+ * never auto-plays under prefers-reduced-motion.
  */
 
 const AUTOPLAY_MS = 4500;
-const RED = "#E10600";
-const OFF_WHITE = "#F2EDE4";
+const EASE = [0.16, 1, 0.3, 1] as const;
+const CHAMPAGNE = "#C6A779";
 
 const projects = [
   {
     id: "styllo",
     number: "01",
-    name: "Styllo",
-    title: "Styllo AI",
-    category: "AI WARDROBE · MOBILE",
-    tagline: "Your wardrobe. Reimagined.",
+    title: "Styllo",
+    category: "AI Wardrobe · Mobile",
+    tagline: "Your wardrobe, reimagined.",
     description:
-      "A personal styling companion that turns your closet into a living wardrobe — swipe outfit ideas built from clothes you already own.",
-    stack: ["Flutter", "Dart", "Local outfit engine"],
+      "Swipe personalised outfit ideas built from clothes you already own — a personal styling companion in your pocket.",
+    stack: ["Flutter", "Dart"],
     image:
       "https://raw.githubusercontent.com/AmanTyagi-01/styllo-ai-wardrobe-stylist/main/docs/screenshots/screen_today.png",
-    alt: "Styllo AI daily outfit recommendation screen",
+    alt: "Styllo daily outfit recommendation screen",
     github: "https://github.com/AmanTyagi-01/styllo-ai-wardrobe-stylist",
-    accent: "#C8B99A",
-    position: "center 18%",
+    accent: "#C6A779",
+    position: "center 16%",
   },
   {
     id: "careerswipe",
     number: "02",
-    name: "CareerSwipe",
     title: "CareerSwipe AI",
-    category: "CAREER INTELLIGENCE · IN PROGRESS",
+    category: "Career Intelligence · In Progress",
     tagline: "The next opportunity is a swipe away.",
     description:
-      "Swipe-based job discovery with explainable ATS resume matching — every match shows exactly why it fits. Currently in progress.",
-    stack: ["Flutter", "Dart", "Firebase"],
+      "Swipe-based job discovery with explainable ATS resume matching — every match shows exactly why it fits.",
+    stack: ["Flutter", "Firebase"],
     image:
       "https://raw.githubusercontent.com/AmanTyagi-01/CareerSwipeAI/main/docs/screenshots/01_discover_jobs_swipe.png",
     alt: "CareerSwipe AI job discovery interface",
     github: "https://github.com/AmanTyagi-01/CareerSwipeAI",
-    accent: "#8B83D8",
-    position: "center 15%",
+    accent: "#B6A99A",
+    position: "center 14%",
   },
   {
     id: "openintel",
     number: "03",
-    name: "OpenIntel",
     title: "OpenIntel",
-    category: "REAL-TIME INTELLIGENCE · GEOSPATIAL",
+    category: "Real-Time Intelligence · Geospatial",
     tagline: "A wider view of a changing world.",
     description:
-      "A live intelligence dashboard layering aviation, wildfire and global event data from public APIs onto one map-led workspace.",
-    stack: ["React", "FastAPI", "MapLibre", "Python"],
+      "A live dashboard layering aviation, wildfire and global event data from public APIs onto one map-led workspace.",
+    stack: ["React", "FastAPI", "MapLibre"],
     image:
       "https://raw.githubusercontent.com/AmanTyagi-01/openintel/master/openintel/frontend/src/assets/hero.png",
     alt: "OpenIntel global intelligence dashboard",
     github: "https://github.com/AmanTyagi-01/openintel",
-    accent: "#76B9B0",
+    accent: "#A8B8B0",
     position: "center",
   },
   {
     id: "retail",
     number: "04",
-    name: "Retail Sales",
     title: "Retail Sales Analysis",
-    category: "DATA ANALYSIS · PYTHON",
+    category: "Data Analysis · Python",
     tagline: "3,000+ records, turned into decisions.",
     description:
-      "Exploratory analysis of 3,000+ retail sales records with Python and Pandas — revenue trends, top products and customer patterns.",
-    stack: ["Python", "Pandas", "NumPy", "Excel"],
+      "Exploratory analysis of 3,000+ retail sales records with Python and Pandas — revenue trends and customer patterns.",
+    stack: ["Python", "Pandas", "NumPy"],
     image: "",
     alt: "Retail sales analysis charts",
     github: "https://github.com/AmanTyagi-01/retail-sales-analysis",
-    accent: "#E0A458",
+    accent: "#D8BE96",
     position: "center",
   },
 ];
 
-/**
- * Helix slots by distance from the active card. Cards wind from the large
- * left position toward the vanishing point (~78% / 42%).
- */
-const SLOTS = [
-  { left: "5%", top: "47%", scale: 1, rotate: -2, rotateY: 6, opacity: 1, blur: 0, z: 40 },
-  { left: "41%", top: "27%", scale: 0.56, rotate: 7, rotateY: -14, opacity: 0.82, blur: 1, z: 30 },
-  { left: "57%", top: "64%", scale: 0.4, rotate: -9, rotateY: -22, opacity: 0.55, blur: 2, z: 20 },
-  { left: "69%", top: "40%", scale: 0.25, rotate: 13, rotateY: -30, opacity: 0.32, blur: 3.5, z: 10 },
+const ROLES = ["Full-Stack Developer", "Flutter Developer", "AI Builder", "Data Analyst"];
+const MARQUEE = ["Flutter", "React", "Python", "FastAPI", "TypeScript", "Next.js", "Firebase", "Pandas", "REST APIs", "SQL"];
+const PARTICLES = [
+  [8, 22, 3, 0], [16, 68, 2, 1.4], [24, 38, 2, 2.6], [34, 82, 3, 0.8], [44, 18, 2, 3.2],
+  [54, 74, 2, 1.9], [62, 30, 3, 0.4], [71, 62, 2, 2.2], [79, 24, 2, 3.7], [87, 70, 3, 1.1],
+  [93, 42, 2, 2.9], [12, 88, 2, 4.1], [48, 52, 2, 0.6], [67, 88, 2, 3.4], [90, 12, 2, 1.7],
 ] as const;
 
-function PosterArt({ project, active }: { project: (typeof projects)[number]; active: boolean }) {
+/* Per-letter 3D flip-in text flow */
+function FlowText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <span className={className} style={{ perspective: 700 }} aria-label={text} role="text">
+      {text.split("").map((ch, i) => (
+        <motion.span
+          key={i}
+          aria-hidden
+          className="inline-block will-change-transform"
+          initial={reduced ? false : { opacity: 0, rotateX: -92, y: "0.35em" }}
+          animate={{ opacity: 1, rotateX: 0, y: 0 }}
+          transition={{ duration: 0.85, delay: delay + i * 0.035, ease: EASE }}
+          style={{ transformOrigin: "50% 100%" }}
+        >
+          {ch === " " ? "\u00A0" : ch}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+/* Magnetic hover button (spring, transform only) */
+function Magnetic({ href, children, primary = false }: {
+  href: string; children: ReactNode; primary?: boolean;
+}) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 180, damping: 16, mass: 0.4 });
+  const y = useSpring(my, { stiffness: 180, damping: 16, mass: 0.4 });
+  const reduced = useReducedMotion();
+  function onMove(e: MouseEvent) {
+    if (reduced || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    mx.set((e.clientX - (r.left + r.width / 2)) * 0.28);
+    my.set((e.clientY - (r.top + r.height / 2)) * 0.34);
+  }
+  return (
+    <motion.a
+      ref={ref}
+      href={href}
+      onMouseMove={onMove}
+      onMouseLeave={() => { mx.set(0); my.set(0); }}
+      whileTap={{ scale: 0.97 }}
+      style={{ x, y }}
+      className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-300 will-change-transform ${
+        primary
+          ? "bg-[#C6A779] text-[#171310] hover:bg-[#D8BE96]"
+          : "border border-white/20 text-[#F7F5F0] hover:border-[#C6A779]/70 hover:text-[#E6D3AE]"
+      }`}
+    >
+      {children}
+    </motion.a>
+  );
+}
+
+function ProjectArt({ project }: { project: (typeof projects)[number] }) {
   if (project.image) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -112,26 +163,25 @@ function PosterArt({ project, active }: { project: (typeof projects)[number]; ac
         src={project.image}
         alt={project.alt}
         draggable={false}
-        loading={active ? "eager" : "lazy"}
-        className="absolute inset-0 h-full w-full select-none object-cover"
+        className="premium-kenburns absolute inset-0 h-full w-full select-none object-cover"
         style={{ objectPosition: project.position }}
       />
     );
   }
   return (
-    <div
-      className="absolute inset-0 flex items-end justify-center gap-2.5 bg-gradient-to-br from-[#1c1710] to-[#0a0a0a] p-8"
-      role="img"
-      aria-label={project.alt}
-    >
+    <div className="absolute inset-0 flex items-end justify-center gap-3 bg-gradient-to-br from-[#26201A] to-[#141210] p-10" role="img" aria-label={project.alt}>
       {[42, 68, 54, 86, 63, 100, 78].map((h, i) => (
-        <span
+        <motion.span
           key={i}
-          className="w-7 rounded-t-md"
+          className="w-8 rounded-t-lg"
           style={{
             height: `${h}%`,
-            background: `linear-gradient(to top, ${project.accent}44, ${project.accent})`,
+            background: `linear-gradient(to top, ${project.accent}33, ${project.accent})`,
+            transformOrigin: "bottom",
           }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.9, delay: 0.15 + i * 0.07, ease: EASE }}
         />
       ))}
     </div>
@@ -140,343 +190,345 @@ function PosterArt({ project, active }: { project: (typeof projects)[number]; ac
 
 export function ProjectFirstExperience() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(0);
-  const reducedMotion = useReducedMotion();
-  const mobileRef = useRef<HTMLDivElement>(null);
-  const mobileScrolling = useRef(false);
+  const [role, setRole] = useState(0);
+  const reduced = useReducedMotion();
+  const project = projects[active];
 
-  const go = useCallback((index: number) => {
+  const go = useCallback((index: number, dir = 1) => {
+    setDirection(dir);
     setActive(((index % projects.length) + projects.length) % projects.length);
     setCycle((c) => c + 1);
   }, []);
-  const next = useCallback(() => go(active + 1), [active, go]);
-  const previous = useCallback(() => go(active - 1), [active, go]);
+  const next = useCallback(() => go(active + 1, 1), [active, go]);
+  const previous = useCallback(() => go(active - 1, -1), [active, go]);
 
-  /* Automatic rotation */
+  /* Auto-swipe every 4.5s */
   useEffect(() => {
-    if (paused || reducedMotion) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) next();
-    }, AUTOPLAY_MS);
+    if (paused || reduced) return;
+    const id = window.setInterval(() => { if (!document.hidden) next(); }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [paused, reducedMotion, next]);
+  }, [paused, reduced, next, cycle]);
 
-  /* Keep the mobile snap carousel aligned with the active project */
+  /* Rotating role line */
   useEffect(() => {
-    const el = mobileRef.current;
-    if (!el || mobileScrolling.current) return;
-    const card = el.children[active] as HTMLElement | undefined;
-    if (card) {
-      el.scrollTo({
-        left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2,
-        behavior: reducedMotion ? "auto" : "smooth",
-      });
-    }
-  }, [active, reducedMotion]);
+    if (reduced) return;
+    const id = window.setInterval(() => { if (!document.hidden) setRole((r) => (r + 1) % ROLES.length); }, 2600);
+    return () => window.clearInterval(id);
+  }, [reduced]);
 
-  const project = projects[active];
+  /* 3D tilt following pointer (spring-smoothed) */
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-7, 7]), { stiffness: 120, damping: 18 });
+  const rotateX = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 120, damping: 18 });
+  const glow = useTransform([px, py], ([gx, gy]: number[]) =>
+    `radial-gradient(420px circle at ${gx * 100}% ${gy * 100}%, ${project.accent}2E, transparent 65%)`);
+  function onTilt(e: MouseEvent<HTMLDivElement>) {
+    if (reduced) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  }
+
+  const fadeUp = (delay: number) => ({
+    initial: reduced ? false : { opacity: 0, y: 28 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay, ease: EASE },
+  });
 
   return (
     <section
       id="home"
-      data-section="home"
-      aria-label="Featured projects showcase"
-      aria-roledescription="carousel"
+      aria-label="Aman Tyagi — featured projects"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") { e.preventDefault(); next(); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); previous(); }
+        if (e.key === "ArrowRight") next();
+        if (e.key === "ArrowLeft") previous();
       }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative h-[100svh] min-h-[600px] overflow-hidden outline-none"
-      style={{ background: "#050505", color: OFF_WHITE }}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#141210] text-[#F7F5F0] outline-none"
     >
-      {/* Tunnel background: vanishing-point glow, rings, vignette, grain */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div
-          className="racing-glow absolute inset-0"
-          style={{
-            background: `radial-gradient(560px circle at 78% 42%, ${project.accent}33, transparent 62%), radial-gradient(340px circle at 78% 42%, ${RED}26, transparent 60%)`,
-          }}
+      {/* ---- Background animation: aurora, particles, grain, watermark ---- */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <motion.div
+          className="aurora absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full blur-3xl"
+          animate={{ background: `radial-gradient(circle, ${project.accent}38, transparent 65%)` }}
+          transition={{ duration: 1.4, ease: "easeOut" }}
         />
-        {[180, 340, 540, 780].map((size, i) => (
-          <span
-            key={size}
-            className="racing-ring absolute rounded-full border border-white/[0.07]"
-            style={{
-              left: "78%",
-              top: "42%",
-              width: size,
-              height: size,
-              animationDelay: `${i * 1.4}s`,
-            }}
-          />
+        <div className="aurora aurora-late absolute bottom-[-20%] left-[-8%] h-[30rem] w-[30rem] rounded-full blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(112,86,102,0.30), transparent 65%)" }} />
+        {PARTICLES.map(([left, top, size, delay], i) => (
+          <span key={i} className="particle absolute rounded-full bg-[#E6D3AE]"
+            style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }} />
         ))}
-        <span
-          className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{ left: "78%", top: "42%", background: RED, boxShadow: `0 0 24px 6px ${RED}88` }}
-        />
-        <div className="racing-vignette absolute inset-0" />
-        <div className="racing-grain absolute inset-0" />
+        <div className="premium-grain absolute inset-0" />
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={project.id}
+            initial={reduced ? false : { opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduced ? undefined : { opacity: 0, x: -60 }}
+            transition={{ duration: 1, ease: EASE }}
+            className="premium-outline-text absolute right-[-2%] top-[8%] select-none font-serif text-[19vw] font-semibold italic leading-none"
+          >
+            {project.title.split(" ")[0]}
+          </motion.span>
+        </AnimatePresence>
       </div>
 
-      {/* Top bar */}
-      <header className="absolute inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-6 sm:px-8 lg:px-12">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.22em]">Aman Tyagi</p>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">
-            Full-stack &amp; AI · Jaipur National University ’28
-          </p>
-        </div>
-        <nav
-          aria-label="Hero"
-          className="flex items-center gap-1 rounded-full border border-white/15 bg-black/40 p-1 backdrop-blur-md"
-        >
-          <a
-            href="#home"
-            className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 transition hover:bg-white/10 hover:text-white"
-          >
-            Index
-          </a>
-          <a
-            href="#contact"
-            className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition hover:opacity-85"
-            style={{ background: RED }}
-          >
+      {/* ---- Top bar ---- */}
+      <motion.header {...fadeUp(0.1)} className="relative z-20 flex items-center justify-between px-6 pt-6 sm:px-10 lg:px-14">
+        <a href="#home" className="leading-tight">
+          <span className="font-serif text-2xl font-semibold tracking-tight">Aman Tyagi</span>
+          <span className="block text-[11px] uppercase tracking-[0.22em] text-[#A6A39D]">Jaipur · Open to Remote</span>
+        </a>
+        <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3">
+          {([["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"]] as const).map(([label, href]) => (
+            <a key={href} href={href}
+              className="hidden rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#EFECE5] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A779]/70 hover:text-[#E6D3AE] md:inline-block">
+              {label}
+            </a>
+          ))}
+          <a href="#contact"
+            className="rounded-full bg-[#C6A779] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#171310] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8BE96]">
             Contact
           </a>
         </nav>
-      </header>
+      </motion.header>
 
-      {/* Desktop helix stage */}
-      <motion.div
-        id="projects"
-        data-section="projects"
-        drag={reducedMotion ? false : "x"}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.12}
-        onDragStart={() => setPaused(true)}
-        onDragEnd={(_, info) => {
-          setPaused(false);
-          if (info.offset.x < -80 || info.velocity.x < -550) next();
-          else if (info.offset.x > 80 || info.velocity.x > 550) previous();
-        }}
-        className="absolute inset-0 z-10 hidden cursor-grab active:cursor-grabbing md:block"
-        style={{ perspective: 1400, touchAction: "pan-y" }}
-      >
-        {projects.map((p, i) => {
-          const distance = (i - active + projects.length) % projects.length;
-          const slot = SLOTS[distance];
-          const isActive = distance === 0;
-          return (
-            <motion.article
-              key={p.id}
-              aria-hidden={!isActive}
-              onClick={() => { if (!isActive) go(i); }}
-              initial={false}
-              animate={{
-                left: slot.left,
-                top: slot.top,
-                y: "-50%",
-                scale: slot.scale,
-                rotate: slot.rotate,
-                rotateY: slot.rotateY,
-                opacity: slot.opacity,
-                filter: `blur(${slot.blur}px) brightness(${isActive ? 1 : 0.72})`,
-              }}
-              transition={
-                reducedMotion
-                  ? { duration: 0 }
-                  : { type: "spring", stiffness: 170, damping: 26, mass: 0.9 }
-              }
-              style={{ zIndex: slot.z, transformStyle: "preserve-3d" }}
-              className={`absolute aspect-[4/5] w-[min(30vw,430px)] overflow-hidden rounded-[4px] border bg-[#0d0d0d] ${
-                isActive
-                  ? "border-white/25 shadow-[0_50px_140px_rgba(0,0,0,0.8)]"
-                  : "border-white/10"
-              }`}
-            >
-              <PosterArt project={p} active={isActive} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
-              <div className="absolute left-4 top-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/85">
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
-                {p.number} — {p.category}
-              </div>
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="text-lg font-semibold uppercase tracking-wide">{p.title}</p>
-                <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/65">{p.tagline}</p>
-                {isActive && (
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    onPointerDown={(e) => e.stopPropagation()}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-black transition hover:scale-[1.03]"
-                  >
-                    <Github size={13} /> View on GitHub
-                  </a>
-                )}
-              </div>
-              <span
-                className="absolute bottom-0 left-0 h-[3px] w-full origin-left"
-                style={{ background: isActive ? RED : p.accent, opacity: isActive ? 1 : 0.5 }}
-              />
-            </motion.article>
-          );
-        })}
-      </motion.div>
+      {/* ---- Main grid ---- */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-6 pb-10 pt-10 sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-14 lg:pt-4">
+        {/* Left: editorial copy */}
+        <div>
+          <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#C6A779]">
+            <span className="h-px w-10 bg-[#C6A779]/70" />
+            B.Tech CSE · Jaipur National University ’28
+          </motion.p>
 
-      {/* Mobile snap carousel */}
-      <div
-        ref={mobileRef}
-        id="projects-mobile"
-        aria-label="Featured projects"
-        onScroll={() => {
-          const el = mobileRef.current;
-          if (!el) return;
-          mobileScrolling.current = true;
-          const index = Math.round(el.scrollLeft / (el.clientWidth * 0.82));
-          if (index !== active && index >= 0 && index < projects.length) {
-            setActive(index);
-            setCycle((c) => c + 1);
-          }
-          window.setTimeout(() => { mobileScrolling.current = false; }, 160);
-        }}
-        className="racing-no-scrollbar absolute inset-x-0 top-[15%] z-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[11vw] md:hidden"
-      >
-        {projects.map((p, i) => (
-          <article
-            key={p.id}
-            className={`relative aspect-[4/5] w-[78vw] shrink-0 snap-center overflow-hidden rounded-[4px] border bg-[#0d0d0d] transition-opacity duration-300 ${
-              i === active ? "border-white/25 opacity-100" : "border-white/10 opacity-55"
-            }`}
-          >
-            <PosterArt project={p} active={i === active} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
-            <div className="absolute left-4 top-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
-              {p.number} — {p.category}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-5">
-              <p className="text-lg font-semibold uppercase tracking-wide">{p.title}</p>
-              <p className="mt-1 text-xs leading-5 text-white/65">{p.tagline}</p>
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-black"
-              >
-                <Github size={13} /> View on GitHub
-              </a>
-            </div>
-            <span
-              className="absolute bottom-0 left-0 h-[3px] w-full"
-              style={{ background: i === active ? RED : p.accent }}
-            />
-          </article>
-        ))}
-      </div>
+          <h1 className="mt-6 font-serif text-[clamp(3rem,7.5vw,6.2rem)] font-medium leading-[1.02] tracking-tight">
+            <FlowText text="Building" delay={0.25} />
+            <br />
+            <span className="text-shine-premium italic"><FlowText text="intelligent" delay={0.55} /></span>
+            <br />
+            <FlowText text="products." delay={0.95} />
+          </h1>
 
-      {/* Bottom-left: counter, meta, huge title */}
-      <div className="pointer-events-none absolute bottom-0 left-0 z-50 px-5 pb-8 sm:px-8 lg:px-12">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={project.id}
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <p className="font-mono text-[11px] tracking-[0.3em] text-white/60">
-              <span style={{ color: RED }}>{project.number}</span>
-              {" / "}
-              {String(projects.length).padStart(2, "0")}
-              <span className="ml-4 uppercase">{project.stack.join(" · ")}</span>
-            </p>
-            <h1 className="racing-title mt-3 text-[clamp(2.6rem,8.5vw,7.5rem)]">
-              {project.name}
-              <span style={{ color: RED }}>.</span>
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-6 text-white/60">{project.description}</p>
+          <motion.div {...fadeUp(1.15)} className="mt-7 flex h-7 items-center gap-3 text-lg text-[#EFECE5]">
+            <span className="text-[#A6A39D]">I’m a</span>
+            <span className="relative inline-block min-w-[13.5rem] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={role}
+                  initial={reduced ? false : { y: "110%", rotateX: -60, opacity: 0 }}
+                  animate={{ y: 0, rotateX: 0, opacity: 1 }}
+                  exit={reduced ? undefined : { y: "-110%", rotateX: 60, opacity: 0 }}
+                  transition={{ duration: 0.55, ease: EASE }}
+                  className="block font-medium text-[#E6D3AE]"
+                >
+                  {ROLES[role]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </motion.div>
-        </AnimatePresence>
 
-        <div className="pointer-events-auto mt-6 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={previous}
-            aria-label="Previous project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
-          >
-            <ArrowLeft size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next project"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
-          >
-            <ArrowRight size={15} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play automatic project rotation" : "Pause automatic project rotation"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
-          <span className="ml-3 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-white/40 sm:block">
-            Swipe · ← → · auto-rotating
-          </span>
+          <motion.p {...fadeUp(1.25)} className="mt-4 max-w-xl leading-relaxed text-[#CFC9BC]">
+            Python Developer Intern at <span className="text-[#F7F5F0]">InternSpark</span> and Web Development
+            Intern at <span className="text-[#F7F5F0]">Thiranex</span> — crafting Flutter apps, full-stack
+            products and AI-powered tools with care for every detail.
+          </motion.p>
+
+          <motion.div {...fadeUp(1.35)} className="mt-9 flex flex-wrap items-center gap-4">
+            <Magnetic href="#projects" primary>
+              View Projects
+              <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </Magnetic>
+            <Magnetic href="mailto:tyagiaman202@gmail.com">
+              <Mail className="h-4 w-4" /> tyagiaman202@gmail.com
+            </Magnetic>
+            <span className="flex items-center gap-2">
+              {([
+                ["GitHub", "https://github.com/AmanTyagi-01", Github],
+                ["LinkedIn", "https://www.linkedin.com/in/aman-tyagi-3b59b5321", Linkedin],
+              ] as const).map(([label, href, Icon]) => (
+                <motion.a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                  whileHover={reduced ? undefined : { y: -3, rotate: -4 }}
+                  whileTap={{ scale: 0.94 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 16 }}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
+                  <Icon className="h-[18px] w-[18px]" />
+                </motion.a>
+              ))}
+            </span>
+          </motion.div>
         </div>
+
+        {/* Right: 3D auto-swiping project stack */}
+        <motion.div {...fadeUp(0.45)} className="relative mx-auto w-full max-w-[580px]" style={{ perspective: 1400 }}>
+          {/* Peek cards behind */}
+          {[2, 1].map((offset) => {
+            const p = projects[(active + offset) % projects.length];
+            return (
+              <motion.div key={p.id} aria-hidden
+                className="absolute inset-0 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1E1913]"
+                animate={{
+                  x: offset * 26, y: offset * 14, rotate: offset * 3.2,
+                  scale: 1 - offset * 0.045, opacity: offset === 1 ? 0.55 : 0.3,
+                }}
+                transition={{ type: "spring", stiffness: 90, damping: 20 }}
+                style={{ zIndex: 10 - offset }}
+              >
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.image} alt="" draggable={false} className="h-full w-full object-cover opacity-70" style={{ objectPosition: p.position }} />
+                ) : null}
+              </motion.div>
+            );
+          })}
+
+          <motion.div
+            onMouseMove={onTilt}
+            onMouseLeave={() => { px.set(0.5); py.set(0.5); }}
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d", zIndex: 20 }}
+            className="relative will-change-transform"
+          >
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+              <motion.article
+                key={project.id}
+                custom={direction}
+                initial={reduced ? false : { opacity: 0, x: direction * 120, rotateY: direction * -14, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0, x: direction * -120, rotateY: direction * 14, scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 110, damping: 20, mass: 0.9 }}
+                drag={reduced ? false : "x"}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.16}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -70 || info.velocity.x < -450) next();
+                  else if (info.offset.x > 70 || info.velocity.x > 450) previous();
+                }}
+                className="relative aspect-[4/3.35] cursor-grab overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1E1913] shadow-[0_50px_110px_-30px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:aspect-[4/3]"
+                aria-live="polite"
+              >
+                <ProjectArt project={project} />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#100D0A]/95 via-[#100D0A]/25 to-transparent" />
+                <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: glow }} />
+
+                <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6" style={{ transform: "translateZ(45px)" }}>
+                  <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#EFECE5] backdrop-blur">
+                    {project.category}
+                  </span>
+                  <span className="font-serif text-lg italic" style={{ color: project.accent }}>{project.number}</span>
+                </div>
+
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7" style={{ transform: "translateZ(60px)" }}>
+                  <motion.h2
+                    initial={reduced ? false : { opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.12, ease: EASE }}
+                    className="font-serif text-4xl font-medium tracking-tight sm:text-5xl"
+                  >
+                    {project.title}
+                  </motion.h2>
+                  <motion.p
+                    initial={reduced ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
+                    className="mt-1 font-serif text-lg italic" style={{ color: project.accent }}
+                  >
+                    {project.tagline}
+                  </motion.p>
+                  <motion.p
+                    initial={reduced ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.28, ease: EASE }}
+                    className="mt-3 hidden max-w-md text-sm leading-relaxed text-[#D8D2C6] sm:block"
+                  >
+                    {project.description}
+                  </motion.p>
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {project.stack.map((s, i) => (
+                      <motion.span key={s}
+                        initial={reduced ? false : { opacity: 0, y: 10, scale: 0.92 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.5, delay: 0.34 + i * 0.07, ease: EASE }}
+                        className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs text-[#EFECE5] backdrop-blur">
+                        {s}
+                      </motion.span>
+                    ))}
+                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                      className="group ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#E6D3AE] transition-colors hover:text-white">
+                      <Github className="h-4 w-4" /> View code
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </div>
+                </div>
+              </motion.article>
+            </AnimatePresence>
+          </motion.div>
+
+          {/* Controls: counter, progress bars, arrows, play/pause */}
+          <div className="relative z-20 mt-7 flex items-center gap-5">
+            <span className="font-serif text-lg italic text-[#A6A39D]">
+              <span className="text-[#F7F5F0]">{project.number}</span> / 04
+            </span>
+            <div className="flex flex-1 items-center gap-2" role="tablist" aria-label="Projects">
+              {projects.map((p, i) => (
+                <button key={p.id} role="tab" aria-selected={i === active} aria-label={`Show ${p.title}`}
+                  onClick={() => go(i, i > active ? 1 : -1)}
+                  className="group relative h-6 flex-1">
+                  <span className={`absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full transition-colors duration-300 ${
+                    i === active ? "bg-white/20" : "bg-white/10 group-hover:bg-white/30"}`}>
+                    {i === active && !reduced && (
+                      <span key={cycle} className="premium-progress block h-full origin-left rounded-full"
+                        style={{ background: CHAMPAGNE, animationPlayState: paused ? "paused" : "running" }} />
+                    )}
+                    {i === active && reduced && <span className="block h-full" style={{ background: CHAMPAGNE }} />}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              {([
+                ["Previous project", previous, ArrowLeft],
+                ["Next project", next, ArrowRight],
+              ] as const).map(([label, fn, Icon]) => (
+                <motion.button key={label} onClick={fn} aria-label={label}
+                  whileHover={reduced ? undefined : { scale: 1.08 }}
+                  whileTap={{ scale: 0.92 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
+                  <Icon className="h-4 w-4" />
+                </motion.button>
+              ))}
+              <motion.button onClick={() => setPaused((v) => !v)}
+                aria-label={paused ? "Resume auto-play" : "Pause auto-play"}
+                whileHover={reduced ? undefined : { scale: 1.08 }} whileTap={{ scale: 0.92 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
+                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </motion.button>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Right-edge vertical tick progress rail */}
-      <div
-        className="absolute right-4 top-1/2 z-50 flex -translate-y-1/2 flex-col items-end gap-3 sm:right-6"
-        role="tablist"
-        aria-label="Projects"
-      >
-        {projects.map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            aria-label={`Show ${p.title}`}
-            onClick={() => go(i)}
-            className="group flex items-center gap-2 py-1"
-          >
-            <span
-              className={`font-mono text-[9px] tracking-[0.2em] transition ${
-                i === active ? "text-white" : "text-white/35 group-hover:text-white/70"
-              }`}
-            >
-              {p.number}
+      {/* ---- Marquee text flow ---- */}
+      <motion.div {...fadeUp(1.5)} aria-hidden className="relative z-10 overflow-hidden border-t border-white/10 py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+        <div className="premium-marquee flex w-max items-center gap-8 pr-8">
+          {[...MARQUEE, ...MARQUEE].map((item, i) => (
+            <span key={i} className="flex items-center gap-8 whitespace-nowrap font-serif text-xl italic text-[#8A857C]">
+              {item}
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#C6A779]/80" />
             </span>
-            <span className="relative block h-[2px] w-7 overflow-hidden bg-white/20">
-              {i === active &&
-                (paused || reducedMotion ? (
-                  <span className="absolute inset-0" style={{ background: RED }} />
-                ) : (
-                  <motion.span
-                    key={cycle}
-                    className="absolute inset-y-0 left-0"
-                    style={{ background: RED }}
-                    initial={{ width: "0%" }}
-                    animate={{ width: "100%" }}
-                    transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-                  />
-                ))}
-            </span>
-          </button>
-        ))}
-      </div>
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }

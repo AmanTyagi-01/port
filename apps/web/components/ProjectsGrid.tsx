@@ -26,7 +26,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
   const filtered = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   if (projects.length === 0) {
-    return <p className="text-sm text-zinc-500">No projects published yet.</p>;
+    return <p className="text-sm text-stone-500">No projects published yet.</p>;
   }
 
   return (
@@ -37,7 +37,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           className="rounded-full px-3 py-1.5 text-xs font-mono transition-colors"
           style={{
             background: filter === "all" ? "var(--theme-accent)" : "rgba(255,255,255,0.06)",
-            color: filter === "all" ? "#050505" : "#a1a1aa",
+            color: filter === "all" ? "#141210" : "#A6A39D",
           }}
         >
           All
@@ -49,7 +49,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
             className="rounded-full px-3 py-1.5 text-xs font-mono transition-colors"
             style={{
               background: filter === c ? "var(--theme-accent)" : "rgba(255,255,255,0.06)",
-              color: filter === c ? "#050505" : "#a1a1aa",
+              color: filter === c ? "#141210" : "#A6A39D",
             }}
           >
             {CATEGORY_LABELS[c]}
@@ -71,7 +71,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
               {p.isFeatured && (
                 <div
                   className="absolute -right-px -top-px rounded-bl-lg px-3 py-1 text-[10px] font-mono"
-                  style={{ background: "var(--theme-accent)", color: "#050505" }}
+                  style={{ background: "var(--theme-accent)", color: "#141210" }}
                 >
                   FLAGSHIP
                 </div>
@@ -79,10 +79,10 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
               <h3 className="mb-1 text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                 {p.title}
               </h3>
-              <p className="mb-3 line-clamp-2 text-sm text-zinc-400">{p.description}</p>
+              <p className="mb-3 line-clamp-2 text-sm text-stone-400">{p.description}</p>
               <div className="flex flex-wrap gap-2">
                 {p.techStack.slice(0, 3).map((s) => (
-                  <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-zinc-400">
+                  <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-stone-400">
                     {s}
                   </span>
                 ))}

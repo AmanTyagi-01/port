@@ -57,20 +57,20 @@ export function EducationSection({ items }: EducationSectionProps) {
           </Reveal>
 
           {/* Vertical Timeline with Emerald Rail & Glowing Nodes */}
-          <div className="relative pl-6 sm:pl-8 space-y-10 border-l border-emerald-500/30 ml-3">
+          <div className="relative pl-6 sm:pl-8 space-y-10 border-l border-[#C6A779]/30 ml-3">
             {displayList.map((edu, idx) => (
               <Reveal key={edu.degree + idx} delay={idx * 100}>
                 <div className="relative group">
                   {/* Glowing Timeline Node */}
                   <span
-                    className="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-emerald-400 bg-[#050606] transition-all duration-300 group-hover:bg-[#00ff88] group-hover:scale-125"
+                    className="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#D8BE96] bg-[#050606] transition-all duration-300 group-hover:bg-[#C6A779] group-hover:scale-125"
                     style={{
-                      boxShadow: "0 0 10px rgba(0, 255, 136, 0.5)",
+                      boxShadow: "0 0 10px rgba(198, 167, 121, 0.5)",
                     }}
                   />
 
-                  <div className="space-y-1.5 rounded-xl border border-white/[0.05] bg-[#0c120e]/60 p-5 backdrop-blur-md transition-all duration-300 hover:border-emerald-500/30 hover:bg-[#101813]">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-[#00ff88]">
+                  <div className="space-y-1.5 rounded-xl border border-white/[0.05] bg-[#1E1913]/60 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#C6A779]/30 hover:bg-[#101813]">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-[#C6A779]">
                       {edu.period}
                     </span>
                     <h3
@@ -79,11 +79,11 @@ export function EducationSection({ items }: EducationSectionProps) {
                     >
                       {edu.degree}
                     </h3>
-                    <p className="text-sm font-medium text-zinc-300">
+                    <p className="text-sm font-medium text-stone-300">
                       {edu.institution}
                     </p>
                     {edu.note && (
-                      <p className="text-xs text-zinc-500 pt-1 leading-relaxed">
+                      <p className="text-xs text-stone-500 pt-1 leading-relaxed">
                         {edu.note}
                       </p>
                     )}
@@ -102,33 +102,33 @@ export function EducationSection({ items }: EducationSectionProps) {
               <div
                 className="absolute inset-0 rounded-3xl opacity-20 blur-2xl"
                 style={{
-                  background: "radial-gradient(circle, rgba(0, 255, 136, 0.4) 0%, transparent 70%)",
+                  background: "radial-gradient(circle, rgba(198, 167, 121, 0.4) 0%, transparent 70%)",
                 }}
               />
               <div className="relative w-48 h-48 flex items-center justify-center">
                 {/* Layer 3 */}
                 <div
-                  className="absolute w-40 h-28 rounded-2xl border border-emerald-500/30 bg-[#08120c]/70 shadow-lg transform -rotate-12 translate-y-6"
+                  className="absolute w-40 h-28 rounded-2xl border border-[#C6A779]/30 bg-[#08120c]/70 shadow-lg transform -rotate-12 translate-y-6"
                   style={{ backdropFilter: "blur(8px)" }}
                 />
                 {/* Layer 2 */}
                 <div
-                  className="absolute w-40 h-28 rounded-2xl border border-cyan-500/30 bg-[#06100e]/80 shadow-lg transform rotate-6 translate-y-0"
+                  className="absolute w-40 h-28 rounded-2xl border border-[#A8B8B0]/30 bg-[#1A1E1B]/80 shadow-lg transform rotate-6 translate-y-0"
                   style={{ backdropFilter: "blur(10px)" }}
                 />
                 {/* Layer 1 (Top) */}
                 <div
-                  className="relative w-44 h-32 rounded-2xl border border-emerald-400/50 bg-[#0b1812]/90 shadow-2xl p-4 flex flex-col justify-between"
+                  className="relative w-44 h-32 rounded-2xl border border-[#D8BE96]/50 bg-[#0b1812]/90 shadow-2xl p-4 flex flex-col justify-between"
                   style={{
-                    boxShadow: "0 10px 30px rgba(0, 255, 136, 0.2)",
+                    boxShadow: "0 10px 30px rgba(198, 167, 121, 0.2)",
                   }}
                 >
                   <div className="flex items-center justify-between">
-                    <GraduationCap className="h-6 w-6 text-[#00ff88]" />
-                    <span className="font-mono text-[10px] text-emerald-400">CS CORE</span>
+                    <GraduationCap className="h-6 w-6 text-[#C6A779]" />
+                    <span className="font-mono text-[10px] text-[#D8BE96]">CS CORE</span>
                   </div>
                   <div className="space-y-1">
-                    <div className="h-1.5 w-16 rounded-full bg-emerald-500/40" />
+                    <div className="h-1.5 w-16 rounded-full bg-[#C6A779]/40" />
                     <div className="h-1.5 w-24 rounded-full bg-white/20" />
                   </div>
                 </div>
@@ -138,21 +138,21 @@ export function EducationSection({ items }: EducationSectionProps) {
 
           {/* Inspirational Editorial Quote */}
           <Reveal delay={280}>
-            <div className="max-w-xs text-right border-r-2 border-emerald-500/40 pr-4 space-y-1">
-              <p className="font-serif italic text-2xl sm:text-3xl text-zinc-300 leading-tight">
+            <div className="max-w-xs text-right border-r-2 border-[#C6A779]/40 pr-4 space-y-1">
+              <p className="font-serif italic text-2xl sm:text-3xl text-stone-300 leading-tight">
                 &ldquo;Learning <br />
                 <span className="text-white">Today</span> <br />
                 <span
                   style={{
-                    color: "var(--theme-accent, #00ff88)",
-                    textShadow: "0 0 20px rgba(0, 255, 136, 0.4)",
+                    color: "var(--theme-accent, #C6A779)",
+                    textShadow: "0 0 20px rgba(198, 167, 121, 0.4)",
                   }}
                 >
                   Building
                 </span> <br />
                 Tomorrow&rdquo;
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 pt-2">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 pt-2">
                 {"// CONSTANT EVOLUTION"}
               </p>
             </div>

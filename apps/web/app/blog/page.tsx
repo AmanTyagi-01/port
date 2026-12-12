@@ -19,7 +19,7 @@ export default async function BlogPage() {
         </h1>
 
         {items.length === 0 ? (
-          <p className="text-sm text-zinc-500">No posts published yet.</p>
+          <p className="text-sm text-stone-500">No posts published yet.</p>
         ) : (
           <div className="space-y-6">
             {items.map((post, i) => (
@@ -28,7 +28,7 @@ export default async function BlogPage() {
                   href={`/blog/${post.slug}`}
                   className="block rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-transform hover:-translate-y-1"
                 >
-                  <div className="mb-2 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500">
+                  <div className="mb-2 flex flex-wrap items-center gap-3 font-mono text-xs text-stone-500">
                     <span>{post.readTimeMinutes} min read</span>
                     <span>·</span>
                     <span>{post.views} views</span>
@@ -36,7 +36,7 @@ export default async function BlogPage() {
                   <h2 className="mb-2 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                     {post.title}
                   </h2>
-                  <p className="text-sm text-zinc-400">{post.excerpt}</p>
+                  <p className="text-sm text-stone-400">{post.excerpt}</p>
                 </Link>
               </Reveal>
             ))}

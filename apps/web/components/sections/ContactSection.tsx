@@ -26,33 +26,33 @@ export function ContactSection() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="space-y-4 font-mono text-xs text-zinc-300">
+            <div className="space-y-4 font-mono text-xs text-stone-300">
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-950/30 text-[#00ff88]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C6A779]/20 bg-[#2A2118]/30 text-[#C6A779]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Direct Email</p>
-                  <a href="mailto:tyagiaman202@gmail.com" className="text-white hover:text-[#00ff88] transition-colors">
+                  <p className="text-[10px] text-stone-500 uppercase">Direct Email</p>
+                  <a href="mailto:tyagiaman202@gmail.com" className="text-white hover:text-[#C6A779] transition-colors">
                     tyagiaman202@gmail.com
                   </a>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-950/30 text-[#00ff88]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C6A779]/20 bg-[#2A2118]/30 text-[#C6A779]">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Location</p>
+                  <p className="text-[10px] text-stone-500 uppercase">Location</p>
                   <p className="text-white">Jaipur, India (Open to Remote)</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-950/30 text-[#00ff88]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C6A779]/20 bg-[#2A2118]/30 text-[#C6A779]">
                   <Clock className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Response Time</p>
+                  <p className="text-[10px] text-stone-500 uppercase">Response Time</p>
                   <p className="text-white">Within 24 Hours</p>
                 </div>
               </div>
@@ -69,7 +69,7 @@ export function ContactSection() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] text-zinc-400 transition-all duration-300 hover:border-emerald-500/40 hover:bg-emerald-950/30 hover:text-[#00ff88]"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] text-stone-400 transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#2A2118]/30 hover:text-[#C6A779]"
                     aria-label={social.name}
                   >
                     <Icon className="h-4 w-4" />

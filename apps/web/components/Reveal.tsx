@@ -21,16 +21,13 @@ type RevealProps<T extends ElementType> = RevealOwnProps<T> &
   Omit<ComponentPropsWithoutRef<T>, keyof RevealOwnProps<T>>;
 
 /**
- * Generic fade-up scroll reveal, used across About/Skills/Projects/
- * GitHubDashboard. Polymorphic via `as` so it can render as an <a>,
- * <li>, etc. with full prop type-checking (href, target, rel, ...)
- * for whichever element is chosen.
+ * Premium scroll reveal: fade + rise + gentle 3D tilt + de-blur,
+ * ease-out-expo cubic-bezier(0.16,1,0.3,1), transform/opacity/filter
+ * only for 60fps. Stagger via `delay`.
  *
  * `style` is destructured out before spreading `...rest` so a
  * caller-provided style can't silently overwrite the computed
- * animation style — this exact bug was caught and fixed during the
- * original artifact build; preserved as a comment here so it isn't
- * reintroduced.
+ * animation style.
  */
 export function Reveal<T extends ElementType = "div">({
   children,
@@ -42,16 +39,23 @@ export function Reveal<T extends ElementType = "div">({
   const reducedMotion = useReducedMotion();
   const [ref, inView] = useInView();
   const Component = (as ?? "div") as ElementType;
+  const shown = reducedMotion || inView;
 
   return (
     <Component
       ref={ref}
       data-reveal=""
       style={{
-        opacity: reducedMotion ? 1 : inView ? 1 : 0,
-        transform: reducedMotion ? "none" : inView ? "perspective(900px) translateY(0) rotateX(0deg)" : "perspective(900px) translateY(36px) rotateX(7deg)",
-        transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
-        willChange: "opacity, transform",
+        opacity: shown ? 1 : 0,
+        transform: shown
+          ? "perspective(1000px) translateY(0) rotateX(0deg) scale(1)"
+          : "perspective(1000px) translateY(42px) rotateX(8deg) scale(0.985)",
+        filter: shown ? "blur(0px)" : "blur(6px)",
+        transformOrigin: "50% 100%",
+        transition: reducedMotion
+          ? "none"
+          : `opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms, filter 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
+        willChange: "opacity, transform, filter",
         ...(callerStyle as object),
       }}
       {...rest}

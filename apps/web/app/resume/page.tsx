@@ -23,12 +23,12 @@ export default async function ResumePage() {
           rel="noopener noreferrer"
           download
           className="rounded-lg px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
-          style={{ background: "var(--theme-accent)", color: "#050505" }}
+          style={{ background: "var(--theme-accent)", color: "#141210" }}
         >
           Download PDF
         </a>
       ) : (
-        <p className="max-w-md text-sm text-zinc-500">
+        <p className="max-w-md text-sm text-stone-500">
           No résumé file has been uploaded yet. Once a PDF is attached via Settings (admin), it will appear here
           for download, with an ATS-friendly version available alongside the formatted one.
         </p>

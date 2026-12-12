@@ -40,7 +40,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="flex flex-col w-full selection:bg-[#00ff88] selection:text-black">
+    <div className="flex flex-col w-full selection:bg-[#C6A779] selection:text-black">
       {/* 01 — HOME / HERO */}
       <ProjectFirstExperience />
 

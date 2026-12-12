@@ -87,8 +87,8 @@ export function SiteHeader() {
             <span
               className="flex h-7 w-7 items-center justify-center rounded font-mono text-xs font-bold text-black shadow-sm transition-all duration-300 group-hover:scale-105"
               style={{
-                background: "var(--theme-accent, #00ff88)",
-                boxShadow: "0 0 12px var(--theme-glow, rgba(0, 255, 136, 0.35))",
+                background: "var(--theme-accent, #C6A779)",
+                boxShadow: "0 0 12px var(--theme-glow, rgba(198, 167, 121, 0.35))",
               }}
             >
               AT
@@ -105,9 +105,9 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen(true)}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-300 backdrop-blur-md transition-all duration-200 hover:border-emerald-500/40 hover:bg-white/[0.08] hover:text-white"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-stone-300 backdrop-blur-md transition-all duration-200 hover:border-[#C6A779]/40 hover:bg-white/[0.08] hover:text-white"
               style={{
-                borderColor: menuOpen ? "var(--theme-accent, #00ff88)" : undefined,
+                borderColor: menuOpen ? "var(--theme-accent, #C6A779)" : undefined,
               }}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
