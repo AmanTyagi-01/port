@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { motion, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
 import { useThemeStore, THEMES } from "@/providers/theme-store";
 
 const THEME_GLOW: Record<string, string> = {
@@ -15,27 +16,31 @@ const THEME_GLOW: Record<string, string> = {
 export function CursorGlow() {
   const themeId = useThemeStore((s) => s.themeId);
   const isLight = THEMES[themeId].mode === "minimal";
-  const ref = useRef<HTMLDivElement>(null);
+  const mx = useMotionValue(-400);
+  const my = useMotionValue(-400);
+  // Soft spring lag = glow trails the cursor like silk, never snaps.
+  const x = useSpring(mx, { stiffness: 55, damping: 18, mass: 0.9 });
+  const y = useSpring(my, { stiffness: 55, damping: 18, mass: 0.9 });
+  const vx = useVelocity(x);
+  const stretch = useTransform(vx, [-900, 0, 900], [1.25, 1, 1.25]);
+  const scaleX = useSpring(stretch, { stiffness: 90, damping: 20 });
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const move = (e: PointerEvent) => {
-      el.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
-    };
-    window.addEventListener("pointermove", move);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const move = (e: PointerEvent) => { mx.set(e.clientX - 200); my.set(e.clientY - 200); };
+    window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
-  }, []);
+  }, [mx, my]);
 
   if (isLight) return null;
 
   return (
-    <div
-      ref={ref}
-      className="fixed top-0 left-0 z-[1] hidden h-[400px] w-[400px] rounded-full pointer-events-none md:block"
+    <motion.div
+      aria-hidden
+      className="fixed top-0 left-0 z-[1] hidden h-[400px] w-[400px] rounded-full pointer-events-none will-change-transform md:block"
       style={{
+        x, y, scaleX,
         background: `radial-gradient(circle, ${THEME_GLOW[themeId]} 0%, transparent 70%)`,
-        transition: "transform 0.15s ease-out",
         mixBlendMode: "screen",
       }}
     />

@@ -6,6 +6,7 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
+  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -233,6 +234,16 @@ export function ProjectFirstExperience() {
     py.set((e.clientY - r.top) / r.height);
   }
 
+  /* Scroll-out parallax: hero content drifts up, scales down and
+     fades as the next band glides over — no hard page edge. */
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const heroSmooth = useSpring(heroProgress, { stiffness: 70, damping: 26, mass: 0.6 });
+  const heroY = useTransform(heroSmooth, [0, 1], reduced ? [0, 0] : [0, 110]);
+  const heroScale = useTransform(heroSmooth, [0, 1], reduced ? [1, 1] : [1, 0.96]);
+  const heroOpacity = useTransform(heroSmooth, [0, 0.75, 1], reduced ? [1, 1, 1] : [1, 0.55, 0.15]);
+  const bgY = useTransform(heroSmooth, [0, 1], reduced ? [0, 0] : [0, 160]);
+
   const fadeUp = (delay: number) => ({
     initial: reduced ? false : { opacity: 0, y: 28 },
     animate: { opacity: 1, y: 0 },
@@ -241,6 +252,7 @@ export function ProjectFirstExperience() {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       aria-label="Aman Tyagi — featured projects"
       tabIndex={0}
@@ -255,7 +267,7 @@ export function ProjectFirstExperience() {
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#141210] text-[#F7F5F0] outline-none"
     >
       {/* ---- Background animation: aurora, particles, grain, watermark ---- */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      <motion.div aria-hidden style={{ y: bgY }} className="pointer-events-none absolute inset-0 will-change-transform">
         <motion.div
           className="aurora absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full blur-3xl"
           animate={{ background: `radial-gradient(circle, ${project.accent}38, transparent 65%)` }}
@@ -280,7 +292,7 @@ export function ProjectFirstExperience() {
             {project.title.split(" ")[0]}
           </motion.span>
         </AnimatePresence>
-      </div>
+      </motion.div>
 
       {/* ---- Top bar ---- */}
       <motion.header {...fadeUp(0.1)} className="relative z-20 flex items-center justify-between px-6 pt-6 sm:px-10 lg:px-14">
@@ -303,7 +315,7 @@ export function ProjectFirstExperience() {
       </motion.header>
 
       {/* ---- Main grid ---- */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-6 pb-10 pt-10 sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-14 lg:pt-4">
+      <motion.div style={{ y: heroY, scale: heroScale, opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-6 pb-10 pt-10 will-change-transform sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-14 lg:pt-4">
         {/* Left: editorial copy */}
         <div>
           <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#C6A779]">
@@ -516,7 +528,10 @@ export function ProjectFirstExperience() {
             </div>
           </div>
         </motion.div>
-      </div>
+      </motion.div>
+
+      {/* Bottom blend into the next band — gradient melt, no hard cut */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-36 bg-gradient-to-b from-transparent to-[#100E0B]" />
 
       {/* ---- Marquee text flow ---- */}
       <motion.div {...fadeUp(1.5)} aria-hidden className="relative z-10 overflow-hidden border-t border-white/10 py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">

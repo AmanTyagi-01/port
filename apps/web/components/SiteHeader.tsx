@@ -5,11 +5,22 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MoreVertical } from "lucide-react";
 import { ThreeDotMenu, NAV_SECTIONS } from "./ThreeDotMenu";
+import { scrollToSection } from "./SmoothScroll";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [hidden, setHidden] = useState(false);
+  const reduced = useReducedMotion();
+  const { scrollY } = useScroll();
+  // Header glides away while scrolling down, floats back on scroll up.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    if (reduced || menuOpen) { setHidden(false); return; }
+    setHidden((was) => (y > 420 && y > prev + 4 ? true : y < prev - 4 || y <= 420 ? false : was));
+  });
   const pathname = usePathname();
   const router = useRouter();
 
@@ -47,12 +58,7 @@ export function SiteHeader() {
 
   const handleNavigate = (sectionId: string) => {
     if (pathname === "/") {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-        setActiveSection(sectionId);
-        window.history.replaceState(null, "", `#${sectionId}`);
-      }
+      if (scrollToSection(sectionId)) setActiveSection(sectionId);
     } else {
       router.push(`/#${sectionId}`);
     }
@@ -60,12 +66,15 @@ export function SiteHeader() {
 
   return (
     <>
-      <header
-        className="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
+      <motion.header
+        animate={{ y: hidden ? "-110%" : "0%", opacity: hidden ? 0 : 1 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-40 will-change-transform"
         style={{
           background: scrolled ? "rgba(247,245,240,0.82)" : "transparent",
           backdropFilter: scrolled ? "blur(16px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
+          transition: "background-color 0.7s ease, border-color 0.7s ease, backdrop-filter 0.7s ease",
           borderBottom: scrolled
             ? "1px solid rgba(23,23,23,0.08)"
             : "1px solid transparent",
@@ -117,7 +126,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Floating Three-Dot Menu Overlay */}
       <ThreeDotMenu

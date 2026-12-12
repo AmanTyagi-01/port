@@ -14,7 +14,7 @@ const groups = [
 
 export function SkillsSection({ grouped: _grouped }: { grouped?: SkillsGrouped }) {
   return (
-    <EditorialSection id="skills" number="03" eyebrow="The toolkit" tone="ivory">
+    <EditorialSection id="skills" number="03" eyebrow="The toolkit" tone="ivory" blendFrom="ivory">
       <FlowHeading text="Tools of the" italicWord="trade" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16 space-y-0">
         {groups.map((g, gi) => (

@@ -40,7 +40,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis owns smooth scrolling; native smooth would judder against it */
+  scroll-behavior: auto;
 }
 
 body {
@@ -236,3 +237,33 @@ img { user-select: none; }
 .editorial-card:hover::before{transform:translateX(120%)}
 @keyframes editorial-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-18px,0)}}
 .editorial-float{animation:editorial-float 9s ease-in-out infinite;will-change:transform}
+
+/* ============================================================
+   SEAMLESS SMOOTHNESS LAYER
+   Lenis drives scrolling (components/SmoothScroll.tsx); native
+   smooth-scroll must stay off or the two fight and judder.
+   ============================================================ */
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* GPU-friendly defaults: animate transform/opacity/filter only */
+section[data-section] { isolation: isolate; }
+.editorial-card, .glass-card { backface-visibility: hidden; transform: translateZ(0); }
+.editorial-card:hover { transform: translateY(-8px) rotate(-.4deg) translateZ(0); }
+img { -webkit-user-drag: none; }
+
+/* Longer, silkier micro-transitions site-wide */
+a, button { transition-timing-function: var(--ease-premium); }
+::selection { background: #C6A779; color: #171310; }
+
+/* Soft edge melt helpers for bands/marquee neighbours */
+.blend-to-obsidian { background: linear-gradient(180deg, transparent, #100E0B); }
+.blend-to-ivory { background: linear-gradient(180deg, transparent, #F7F5F0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora, .particle, .editorial-float, .premium-marquee, .editorial-marquee { animation: none !important; }
+}

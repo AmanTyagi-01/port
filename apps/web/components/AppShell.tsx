@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { LoadingScreen } from "./LoadingScreen";
 import { GenerativeBackground } from "./GenerativeBackground";
 import { CursorGlow } from "./CursorGlow";
+import { SmoothScroll } from "./SmoothScroll";
+import { PageTransition } from "./PageTransition";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { GlobalShortcuts } from "./GlobalShortcuts";
@@ -31,9 +33,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-0 pointer-events-none">
           <GenerativeBackground />
         </div>
+        <SmoothScroll />
         <CursorGlow />
         <SiteHeader />
-        <main className="relative z-10">{children}</main>
+        <main className="relative z-10"><PageTransition>{children}</PageTransition></main>
         {!isAdmin && <SiteFooter />}
       </div>
     </GlobalShortcuts>

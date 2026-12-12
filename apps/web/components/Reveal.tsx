@@ -49,12 +49,12 @@ export function Reveal<T extends ElementType = "div">({
         opacity: shown ? 1 : 0,
         transform: shown
           ? "perspective(1000px) translateY(0) rotateX(0deg) scale(1)"
-          : "perspective(1000px) translateY(42px) rotateX(8deg) scale(0.985)",
-        filter: shown ? "blur(0px)" : "blur(6px)",
+          : "perspective(1000px) translateY(36px) rotateX(6deg) scale(0.99)",
+        filter: shown ? "blur(0px)" : "blur(4px)",
         transformOrigin: "50% 100%",
         transition: reducedMotion
           ? "none"
-          : `opacity 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms, filter 0.9s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
+          : `opacity 1s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 1s cubic-bezier(0.16,1,0.3,1) ${delay}ms, filter 1s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
         willChange: "opacity, transform, filter",
         ...(callerStyle as object),
       }}

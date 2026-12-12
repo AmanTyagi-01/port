@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
-import { EditorialSection, FlowHeading, fadeUp, ease } from "@/components/Editorial";
+import { EditorialSection, FlowHeading, Tilt, fadeUp, ease } from "@/components/Editorial";
 import { Project } from "@/types/api";
 
 const projects = [
@@ -23,7 +23,8 @@ export function ProjectsSection({ projects: _apiProjects }: { projects?: Project
           {projects.map((p, i) => (
             <motion.button key={p.title} {...fadeUp} transition={{ duration: 0.8, delay: i * 0.1, ease }}
               onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
-              className="group flex w-full items-baseline gap-5 border-t border-white/10 py-7 text-left last:border-b">
+              className="group relative flex w-full items-baseline gap-5 border-t border-white/10 py-7 text-left last:border-b">
+              {active === i && <motion.span layoutId="project-active-bar" transition={{ type: "spring", stiffness: 260, damping: 30 }} className="absolute left-0 top-1/2 h-10 w-[3px] -translate-y-1/2 rounded-full bg-[#C6A779]" />}
               <span className="font-mono text-xs text-[#B08D57]">0{i + 1}</span>
               <span className={`font-serif text-4xl transition-all duration-500 group-hover:translate-x-3 sm:text-6xl ${active === i ? "text-[#E6D3AE]" : "text-[#F7F5F0]"}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{p.title}</span>
               <span className="ml-auto hidden font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500 sm:block">{p.kind}</span>
@@ -36,9 +37,9 @@ export function ProjectsSection({ projects: _apiProjects }: { projects?: Project
         </div>
         {/* Sticky preview panel */}
         <div className="lg:col-span-5">
-          <div className="sticky top-28 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:p-10">
-            <AnimatePresence mode="wait">
-              <motion.div key={active} initial={{ opacity: 0, y: 36, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.55, ease }}>
+          <Tilt max={5} className="sticky top-28"><div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:p-10">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.div key={active} initial={{ opacity: 0, y: 36, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -24, rotateX: -6, filter: "blur(4px)" }} transition={{ duration: 0.5, ease }}>
                 <span className="inline-block rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em]" style={{ borderColor: projects[active].accent, color: projects[active].accent }}>{projects[active].status}</span>
                 <h3 className="mt-6 font-serif text-4xl italic sm:text-5xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{projects[active].title}</h3>
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-stone-400">{projects[active].stack}</p>
@@ -49,7 +50,7 @@ export function ProjectsSection({ projects: _apiProjects }: { projects?: Project
                 <p className="mt-4 font-mono text-[11px] text-stone-500">0{active + 1} / 0{projects.length}</p>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </div></Tilt>
         </div>
       </div>
     </EditorialSection>
