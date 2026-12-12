@@ -118,3 +118,51 @@ section[id] {
   scroll-margin-top: 5rem;
 }
 
+
+/* ============================================================
+   Premium 3D / motion layer (ProjectFirstExperience)
+   Aurora background, floating particles, 3D text, shine.
+   All decorative layers sit behind content; the global
+   prefers-reduced-motion rule above neutralises them.
+   ============================================================ */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6rem, 3rem, 0) scale(1.15); }
+  66% { transform: translate3d(-4rem, 6rem, 0) scale(0.92); }
+}
+.aurora { animation: aurora-drift 16s ease-in-out infinite; transition: background 1s ease; }
+.aurora-late { animation-duration: 22s; animation-delay: -8s; }
+
+@keyframes particle-float {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  50% { transform: translate3d(0, -42px, 0); opacity: 0.65; }
+}
+.particle { animation: particle-float 7s ease-in-out infinite; }
+
+/* Layered depth shadow = 3D extruded text */
+.text-3d {
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.14),
+    0 2px 0 rgba(0,0,0,0.35),
+    0 3px 0 rgba(0,0,0,0.30),
+    0 4px 0 rgba(0,0,0,0.25),
+    0 6px 14px rgba(0,0,0,0.55),
+    0 14px 34px rgba(0,0,0,0.45);
+  transform-style: preserve-3d;
+}
+
+/* Moving shine across gradient text */
+@keyframes shine-sweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.text-shine {
+  background: linear-gradient(110deg, #ffffff 20%, var(--theme-accent, #00ff88) 42%, #ffffff 60%, #9be7c4 78%, #ffffff 95%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine-sweep 6s ease-in-out infinite;
+}
+.text-shine .text-3d { text-shadow: none; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.5)); }

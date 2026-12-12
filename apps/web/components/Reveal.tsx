@@ -49,7 +49,7 @@ export function Reveal<T extends ElementType = "div">({
       data-reveal=""
       style={{
         opacity: reducedMotion ? 1 : inView ? 1 : 0,
-        transform: reducedMotion ? "none" : inView ? "translateY(0)" : "translateY(28px)",
+        transform: reducedMotion ? "none" : inView ? "perspective(900px) translateY(0) rotateX(0deg)" : "perspective(900px) translateY(36px) rotateX(7deg)",
         transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
         willChange: "opacity, transform",
         ...(callerStyle as object),

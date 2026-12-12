@@ -15,9 +15,9 @@ export function EducationSection({ items }: EducationSectionProps) {
   // Default verified education timeline if database is not active
   const fallbackEducation = [
     {
-      period: "2025 — 2029",
+      period: "2024 — 2028",
       degree: "B.Tech in Computer Science",
-      institution: "Focusing on AI, Web Development and Cloud Technologies",
+      institution: "Jaipur National University · CGPA 7.3",
       note: "Data structures, algorithms, system architecture, neural networks",
     },
     {
