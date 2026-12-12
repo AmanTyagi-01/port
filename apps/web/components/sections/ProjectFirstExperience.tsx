@@ -1,48 +1,38 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ExternalLink,
-  Github,
-  Pause,
-  Play,
-  Sparkles,
-} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Github, Pause, Play } from "lucide-react";
 
 /**
- * Full-screen (100svh) premium project showcase.
- * - Auto-rotates every 4.5s (pauses on hover / focus / drag / tab hidden,
- *   and never auto-plays under prefers-reduced-motion).
- * - 3D tilt + parallax layers following the pointer (spring-smoothed).
- * - 3D animated headline (per-letter rotateX entrance + layered depth
- *   shadow + moving shine, see .text-3d in globals.css).
- * - Animated aurora + floating-particle background (CSS keyframes,
- *   behind content only — never over text).
- * - Swipe / drag, arrows, dots and keyboard-accessible controls.
+ * Racing-inspired immersive hero (original implementation, no copied assets).
+ * - Single 100svh near-black tunnel: project poster cards spiral in CSS 3D
+ *   toward a glowing vanishing point right-of-center; active card is large
+ *   on the left, the rest shrink / rotate / blur as they wind inward.
+ * - Signal-red (#E10600) accent, warm off-white type, huge condensed title
+ *   with red dot, mono counter, right-edge vertical tick progress rail.
+ * - Auto-rotates every 4.5s; swipe/drag, arrows, ticks and keyboard
+ *   (←/→ when the section is focused). Pauses on hover/focus/drag/hidden
+ *   tab and never auto-plays under prefers-reduced-motion.
+ * - Mobile: simplified snap carousel keeping the black/red/condensed look.
+ * - Rest of the page (About … Contact) renders below this section as before;
+ *   contact stays mail/GitHub/LinkedIn only — no form here.
  */
 
 const AUTOPLAY_MS = 4500;
+const RED = "#E10600";
+const OFF_WHITE = "#F2EDE4";
 
 const projects = [
   {
     id: "styllo",
     number: "01",
-    name: "Styllo AI",
+    name: "Styllo",
+    title: "Styllo AI",
     category: "AI WARDROBE · MOBILE",
     tagline: "Your wardrobe. Reimagined.",
     description:
-      "A personal styling companion that turns your closet into a living wardrobe. Swipe through outfit ideas built from clothes you already own.",
+      "A personal styling companion that turns your closet into a living wardrobe — swipe outfit ideas built from clothes you already own.",
     stack: ["Flutter", "Dart", "Local outfit engine"],
     image:
       "https://raw.githubusercontent.com/AmanTyagi-01/styllo-ai-wardrobe-stylist/main/docs/screenshots/screen_today.png",
@@ -54,7 +44,8 @@ const projects = [
   {
     id: "careerswipe",
     number: "02",
-    name: "CareerSwipe AI",
+    name: "CareerSwipe",
+    title: "CareerSwipe AI",
     category: "CAREER INTELLIGENCE · IN PROGRESS",
     tagline: "The next opportunity is a swipe away.",
     description:
@@ -71,6 +62,7 @@ const projects = [
     id: "openintel",
     number: "03",
     name: "OpenIntel",
+    title: "OpenIntel",
     category: "REAL-TIME INTELLIGENCE · GEOSPATIAL",
     tagline: "A wider view of a changing world.",
     description:
@@ -86,7 +78,8 @@ const projects = [
   {
     id: "retail",
     number: "04",
-    name: "Retail Sales Analysis",
+    name: "Retail Sales",
+    title: "Retail Sales Analysis",
     category: "DATA ANALYSIS · PYTHON",
     tagline: "3,000+ records, turned into decisions.",
     description:
@@ -100,46 +93,44 @@ const projects = [
   },
 ];
 
-/** Per-letter 3D entrance headline. */
-function Headline3D({ text, className }: { text: string; className?: string }) {
-  const reducedMotion = useReducedMotion();
-  return (
-    <span className={`inline-block [perspective:800px] ${className ?? ""}`} aria-label={text}>
-      {text.split("").map((ch, i) => (
-        <motion.span
-          key={i}
-          aria-hidden
-          className="text-3d inline-block will-change-transform"
-          initial={reducedMotion ? false : { opacity: 0, rotateX: -90, y: 24 }}
-          animate={{ opacity: 1, rotateX: 0, y: 0 }}
-          transition={{ delay: 0.35 + i * 0.045, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {ch === " " ? "\u00A0" : ch}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
+/**
+ * Helix slots by distance from the active card. Cards wind from the large
+ * left position toward the vanishing point (~78% / 42%).
+ */
+const SLOTS = [
+  { left: "5%", top: "47%", scale: 1, rotate: -2, rotateY: 6, opacity: 1, blur: 0, z: 40 },
+  { left: "41%", top: "27%", scale: 0.56, rotate: 7, rotateY: -14, opacity: 0.82, blur: 1, z: 30 },
+  { left: "57%", top: "64%", scale: 0.4, rotate: -9, rotateY: -22, opacity: 0.55, blur: 2, z: 20 },
+  { left: "69%", top: "40%", scale: 0.25, rotate: 13, rotateY: -30, opacity: 0.32, blur: 3.5, z: 10 },
+] as const;
 
-/** Floating particles — pure CSS animation, behind content. */
-function Particles() {
-  const dots = [
-    [8, 18, 5, 0], [16, 72, 4, 1.2], [24, 34, 3, 2.1], [38, 12, 4, 0.6],
-    [52, 82, 5, 1.7], [63, 26, 3, 0.3], [71, 64, 4, 2.6], [82, 16, 5, 1.0],
-    [90, 48, 3, 1.9], [45, 55, 3, 2.9], [30, 88, 4, 0.9], [95, 80, 4, 1.4],
-  ] as const;
+function PosterArt({ project, active }: { project: (typeof projects)[number]; active: boolean }) {
+  if (project.image) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={project.image}
+        alt={project.alt}
+        draggable={false}
+        loading={active ? "eager" : "lazy"}
+        className="absolute inset-0 h-full w-full select-none object-cover"
+        style={{ objectPosition: project.position }}
+      />
+    );
+  }
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {dots.map(([left, top, size, delay], i) => (
+    <div
+      className="absolute inset-0 flex items-end justify-center gap-2.5 bg-gradient-to-br from-[#1c1710] to-[#0a0a0a] p-8"
+      role="img"
+      aria-label={project.alt}
+    >
+      {[42, 68, 54, 86, 63, 100, 78].map((h, i) => (
         <span
           key={i}
-          className="particle absolute rounded-full bg-white/50"
+          className="w-7 rounded-t-md"
           style={{
-            left: `${left}%`,
-            top: `${top}%`,
-            width: size,
-            height: size,
-            animationDelay: `${delay}s`,
+            height: `${h}%`,
+            background: `linear-gradient(to top, ${project.accent}44, ${project.accent})`,
           }}
         />
       ))}
@@ -150,9 +141,10 @@ function Particles() {
 export function ProjectFirstExperience() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [cycle, setCycle] = useState(0); // restarts the progress bar
+  const [cycle, setCycle] = useState(0);
   const reducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const mobileScrolling = useRef(false);
 
   const go = useCallback((index: number) => {
     setActive(((index % projects.length) + projects.length) % projects.length);
@@ -161,7 +153,7 @@ export function ProjectFirstExperience() {
   const next = useCallback(() => go(active + 1), [active, go]);
   const previous = useCallback(() => go(active - 1), [active, go]);
 
-  /* Automatic swiping */
+  /* Automatic rotation */
   useEffect(() => {
     if (paused || reducedMotion) return;
     const id = window.setInterval(() => {
@@ -170,254 +162,320 @@ export function ProjectFirstExperience() {
     return () => window.clearInterval(id);
   }, [paused, reducedMotion, next]);
 
-  /* 3D tilt following the pointer */
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 160, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 160, damping: 20 });
-  const glowX = useTransform(mx, [-0.5, 0.5], ["30%", "70%"]);
-  const glowY = useTransform(my, [-0.5, 0.5], ["30%", "70%"]);
-
-  function onPointerMove(e: React.PointerEvent) {
-    if (reducedMotion || e.pointerType !== "mouse") return;
-    const r = sectionRef.current?.getBoundingClientRect();
-    if (!r) return;
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  }
+  /* Keep the mobile snap carousel aligned with the active project */
+  useEffect(() => {
+    const el = mobileRef.current;
+    if (!el || mobileScrolling.current) return;
+    const card = el.children[active] as HTMLElement | undefined;
+    if (card) {
+      el.scrollTo({
+        left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    }
+  }, [active, reducedMotion]);
 
   const project = projects[active];
-  const glowBackground = useTransform(
-    [glowX, glowY],
-    ([x, y]) => `radial-gradient(520px circle at ${x} ${y}, ${project.accent}26, transparent 65%)`,
-  );
 
   return (
     <section
-      ref={sectionRef}
       id="home"
       data-section="home"
       aria-label="Featured projects showcase"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pb-14 pt-24 sm:px-8 lg:px-12"
-      onPointerMove={onPointerMove}
+      aria-roledescription="carousel"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); previous(); }
+      }}
       onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => { setPaused(false); mx.set(0); my.set(0); }}
+      onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      className="relative h-[100svh] min-h-[600px] overflow-hidden outline-none"
+      style={{ background: "#050505", color: OFF_WHITE }}
     >
-      {/* Animated background: aurora blobs + particles + grid */}
+      {/* Tunnel background: vanishing-point glow, rings, vignette, grain */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div
-          className="aurora absolute -left-40 top-[-10%] h-[34rem] w-[34rem] rounded-full blur-[120px]"
-          style={{ background: project.accent, opacity: 0.16 }}
+          className="racing-glow absolute inset-0"
+          style={{
+            background: `radial-gradient(560px circle at 78% 42%, ${project.accent}33, transparent 62%), radial-gradient(340px circle at 78% 42%, ${RED}26, transparent 60%)`,
+          }}
         />
-        <div className="aurora aurora-late absolute -right-40 bottom-[-15%] h-[30rem] w-[30rem] rounded-full bg-[var(--theme-accent,#00ff88)] opacity-[0.09] blur-[130px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:100%_72px] opacity-25" />
-        <Particles />
+        {[180, 340, 540, 780].map((size, i) => (
+          <span
+            key={size}
+            className="racing-ring absolute rounded-full border border-white/[0.07]"
+            style={{
+              left: "78%",
+              top: "42%",
+              width: size,
+              height: size,
+              animationDelay: `${i * 1.4}s`,
+            }}
+          />
+        ))}
+        <span
+          className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ left: "78%", top: "42%", background: RED, boxShadow: `0 0 24px 6px ${RED}88` }}
+        />
+        <div className="racing-vignette absolute inset-0" />
+        <div className="racing-grain absolute inset-0" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-center">
-        {/* Heading */}
-        <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <motion.p
-              className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-[var(--theme-accent,#00ff88)]"
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <Sparkles size={13} /> Aman Tyagi · Selected work
-            </motion.p>
-            <h1
-              className="text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-white sm:text-6xl md:text-7xl"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              <Headline3D text="Ideas, made" />{" "}
-              <span className="text-shine">
-                <Headline3D text="tangible." />
-              </span>
-            </h1>
-            <motion.p
-              className="mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base"
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.6 }}
-            >
-              B.Tech CSE, Jaipur National University (2024–2028). I build AI,
-              mobile and full-stack products — swipe through the work.
-            </motion.p>
-          </div>
-          <a
-            href="#about"
-            className="mb-1 inline-flex w-fit items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 transition hover:text-white"
-          >
-            More about me <ArrowDown size={14} className="animate-bounce" />
-          </a>
+      {/* Top bar */}
+      <header className="absolute inset-x-0 top-0 z-50 flex items-start justify-between px-5 pt-6 sm:px-8 lg:px-12">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.22em]">Aman Tyagi</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">
+            Full-stack &amp; AI · Jaipur National University ’28
+          </p>
         </div>
-
-        {/* Full-page project stage */}
-        <section id="projects" data-section="projects" aria-label="Featured projects" className="[perspective:1600px]">
-          <motion.div
-            style={reducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-            className="relative mx-auto h-[52svh] min-h-[430px] w-full max-w-[1080px] sm:h-[56svh]"
+        <nav
+          aria-label="Hero"
+          className="flex items-center gap-1 rounded-full border border-white/15 bg-black/40 p-1 backdrop-blur-md"
+        >
+          <a
+            href="#home"
+            className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 transition hover:bg-white/10 hover:text-white"
           >
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.article
-                key={project.id}
-                drag={reducedMotion ? false : "x"}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.16}
-                onDragStart={() => setPaused(true)}
-                onDragEnd={(_, info) => {
-                  setPaused(false);
-                  if (info.offset.x < -90 || info.velocity.x < -600) next();
-                  else if (info.offset.x > 90 || info.velocity.x > 600) previous();
-                }}
-                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 120, rotateY: -14, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -120, rotateY: 14, scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 240, damping: 28 }}
-                style={{ transformStyle: "preserve-3d", touchAction: "pan-y", cursor: "grab" }}
-                className="absolute inset-0 overflow-hidden rounded-[26px] border border-white/[0.12] bg-[#101211]/90 shadow-[0_40px_120px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:rounded-[34px]"
-              >
-                {/* Pointer-tracking glow */}
-                <motion.div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 z-20 opacity-60"
-                  style={{ background: glowBackground }}
-                />
-                <div className="grid h-full grid-cols-1 md:grid-cols-[1.1fr_0.9fr]">
-                  <div className="relative min-h-[200px] overflow-hidden bg-[#171a18] md:min-h-0" style={{ transform: "translateZ(30px)" }}>
-                    {project.image ? (
-                      <motion.img
-                        key={project.image}
-                        src={project.image}
-                        alt={project.alt}
-                        draggable={false}
-                        loading="eager"
-                        className="absolute inset-0 h-full w-full select-none object-cover"
-                        style={{ objectPosition: project.position }}
-                        initial={reducedMotion ? false : { scale: 1.12 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 4.4, ease: "easeOut" }} /* slow Ken Burns */
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-end justify-center gap-3 bg-gradient-to-br from-[#1c1710] to-[#101211] p-10" aria-hidden>
-                        {[42, 68, 54, 86, 63, 100, 78].map((h, i) => (
-                          <motion.span
-                            key={i}
-                            className="w-8 rounded-t-lg sm:w-11"
-                            style={{ background: `linear-gradient(to top, ${project.accent}55, ${project.accent})` }}
-                            initial={reducedMotion ? { height: `${h}%` } : { height: "6%" }}
-                            animate={{ height: `${h}%` }}
-                            transition={{ delay: 0.15 + i * 0.09, type: "spring", stiffness: 120, damping: 16 }}
-                          />
-                        ))}
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
-                    <div className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 font-mono text-[9px] tracking-[0.18em] text-white/85 backdrop-blur-md">
-                      PROJECT {project.number} / {String(projects.length).padStart(2, "0")}
-                    </div>
-                    <div className="absolute bottom-5 left-5 h-1 w-16 rounded-full" style={{ backgroundColor: project.accent }} />
-                  </div>
+            Index
+          </a>
+          <a
+            href="#contact"
+            className="rounded-full px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white transition hover:opacity-85"
+            style={{ background: RED }}
+          >
+            Contact
+          </a>
+        </nav>
+      </header>
 
-                  <div className="flex min-h-0 flex-col justify-between p-6 sm:p-8 md:p-10" style={{ transform: "translateZ(55px)" }}>
-                    <div>
-                      <p className="mb-4 font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-500">{project.category}</p>
-                      <h2
-                        className="text-3xl font-semibold tracking-[-0.05em] text-white sm:text-5xl"
-                        style={{ fontFamily: "var(--font-heading)" }}
-                      >
-                        {project.name}
-                      </h2>
-                      <p className="mt-3 text-base leading-6 text-white/80 sm:text-lg">{project.tagline}</p>
-                      <p className="mt-4 max-w-md text-xs leading-6 text-zinc-400 sm:text-sm">{project.description}</p>
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {project.stack.map((tech, i) => (
-                          <motion.span
-                            key={tech}
-                            initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.25 + i * 0.07 }}
-                            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[10px] text-zinc-200"
-                          >
-                            {tech}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        onPointerDown={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[11px] font-semibold text-black transition hover:scale-[1.03] hover:bg-white/85"
-                      >
-                        <Github size={14} /> View on GitHub <ExternalLink size={12} />
-                      </a>
-                      <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 sm:block">
-                        Swipe · auto-playing
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            </AnimatePresence>
+      {/* Desktop helix stage */}
+      <motion.div
+        id="projects"
+        data-section="projects"
+        drag={reducedMotion ? false : "x"}
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.12}
+        onDragStart={() => setPaused(true)}
+        onDragEnd={(_, info) => {
+          setPaused(false);
+          if (info.offset.x < -80 || info.velocity.x < -550) next();
+          else if (info.offset.x > 80 || info.velocity.x > 550) previous();
+        }}
+        className="absolute inset-0 z-10 hidden cursor-grab active:cursor-grabbing md:block"
+        style={{ perspective: 1400, touchAction: "pan-y" }}
+      >
+        {projects.map((p, i) => {
+          const distance = (i - active + projects.length) % projects.length;
+          const slot = SLOTS[distance];
+          const isActive = distance === 0;
+          return (
+            <motion.article
+              key={p.id}
+              aria-hidden={!isActive}
+              onClick={() => { if (!isActive) go(i); }}
+              initial={false}
+              animate={{
+                left: slot.left,
+                top: slot.top,
+                y: "-50%",
+                scale: slot.scale,
+                rotate: slot.rotate,
+                rotateY: slot.rotateY,
+                opacity: slot.opacity,
+                filter: `blur(${slot.blur}px) brightness(${isActive ? 1 : 0.72})`,
+              }}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 170, damping: 26, mass: 0.9 }
+              }
+              style={{ zIndex: slot.z, transformStyle: "preserve-3d" }}
+              className={`absolute aspect-[4/5] w-[min(30vw,430px)] overflow-hidden rounded-[4px] border bg-[#0d0d0d] ${
+                isActive
+                  ? "border-white/25 shadow-[0_50px_140px_rgba(0,0,0,0.8)]"
+                  : "border-white/10"
+              }`}
+            >
+              <PosterArt project={p} active={isActive} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+              <div className="absolute left-4 top-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/85">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
+                {p.number} — {p.category}
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="text-lg font-semibold uppercase tracking-wide">{p.title}</p>
+                <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/65">{p.tagline}</p>
+                {isActive && (
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-black transition hover:scale-[1.03]"
+                  >
+                    <Github size={13} /> View on GitHub
+                  </a>
+                )}
+              </div>
+              <span
+                className="absolute bottom-0 left-0 h-[3px] w-full origin-left"
+                style={{ background: isActive ? RED : p.accent, opacity: isActive ? 1 : 0.5 }}
+              />
+            </motion.article>
+          );
+        })}
+      </motion.div>
+
+      {/* Mobile snap carousel */}
+      <div
+        ref={mobileRef}
+        id="projects-mobile"
+        aria-label="Featured projects"
+        onScroll={() => {
+          const el = mobileRef.current;
+          if (!el) return;
+          mobileScrolling.current = true;
+          const index = Math.round(el.scrollLeft / (el.clientWidth * 0.82));
+          if (index !== active && index >= 0 && index < projects.length) {
+            setActive(index);
+            setCycle((c) => c + 1);
+          }
+          window.setTimeout(() => { mobileScrolling.current = false; }, 160);
+        }}
+        className="racing-no-scrollbar absolute inset-x-0 top-[15%] z-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[11vw] md:hidden"
+      >
+        {projects.map((p, i) => (
+          <article
+            key={p.id}
+            className={`relative aspect-[4/5] w-[78vw] shrink-0 snap-center overflow-hidden rounded-[4px] border bg-[#0d0d0d] transition-opacity duration-300 ${
+              i === active ? "border-white/25 opacity-100" : "border-white/10 opacity-55"
+            }`}
+          >
+            <PosterArt project={p} active={i === active} />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+            <div className="absolute left-4 top-4 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em] text-white/85">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: RED }} />
+              {p.number} — {p.category}
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <p className="text-lg font-semibold uppercase tracking-wide">{p.title}</p>
+              <p className="mt-1 text-xs leading-5 text-white/65">{p.tagline}</p>
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-semibold text-black"
+              >
+                <Github size={13} /> View on GitHub
+              </a>
+            </div>
+            <span
+              className="absolute bottom-0 left-0 h-[3px] w-full"
+              style={{ background: i === active ? RED : p.accent }}
+            />
+          </article>
+        ))}
+      </div>
+
+      {/* Bottom-left: counter, meta, huge title */}
+      <div className="pointer-events-none absolute bottom-0 left-0 z-50 px-5 pb-8 sm:px-8 lg:px-12">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={project.id}
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="font-mono text-[11px] tracking-[0.3em] text-white/60">
+              <span style={{ color: RED }}>{project.number}</span>
+              {" / "}
+              {String(projects.length).padStart(2, "0")}
+              <span className="ml-4 uppercase">{project.stack.join(" · ")}</span>
+            </p>
+            <h1 className="racing-title mt-3 text-[clamp(2.6rem,8.5vw,7.5rem)]">
+              {project.name}
+              <span style={{ color: RED }}>.</span>
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-6 text-white/60">{project.description}</p>
           </motion.div>
+        </AnimatePresence>
 
-          {/* Controls + autoplay progress */}
-          <div className="mx-auto mt-6 flex max-w-[1080px] items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              {projects.map((p, index) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => go(index)}
-                  aria-label={`Show ${p.name}`}
-                  aria-current={index === active ? "true" : undefined}
-                  className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
-                    index === active ? "w-14 bg-white/20" : "w-1.5 bg-white/25 hover:bg-white/55"
-                  }`}
-                >
-                  {index === active && !paused && !reducedMotion && (
-                    <motion.span
-                      key={cycle}
-                      className="absolute inset-y-0 left-0 rounded-full"
-                      style={{ background: project.accent }}
-                      initial={{ width: "0%" }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
-                    />
-                  )}
-                  {index === active && (paused || reducedMotion) && (
-                    <span className="absolute inset-0 rounded-full" style={{ background: project.accent }} />
-                  )}
-                </button>
-              ))}
-              <span className="ml-2 font-mono text-[9px] tracking-[0.18em] text-zinc-500">
-                {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-label={paused ? "Play automatic project rotation" : "Pause automatic project rotation"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition hover:border-white/30 hover:text-white"
-              >
-                {paused ? <Play size={15} /> : <Pause size={15} />}
-              </button>
-              <button type="button" onClick={previous} aria-label="Previous project" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition hover:border-white/30 hover:text-white">
-                <ArrowLeft size={15} />
-              </button>
-              <button type="button" onClick={next} aria-label="Next project" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition hover:border-white/30 hover:text-white">
-                <ArrowRight size={15} />
-              </button>
-            </div>
-          </div>
-        </section>
+        <div className="pointer-events-auto mt-6 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={previous}
+            aria-label="Previous project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
+          >
+            <ArrowLeft size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
+          >
+            <ArrowRight size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? "Play automatic project rotation" : "Pause automatic project rotation"}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:border-white/40 hover:text-white"
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
+          <span className="ml-3 hidden font-mono text-[9px] uppercase tracking-[0.24em] text-white/40 sm:block">
+            Swipe · ← → · auto-rotating
+          </span>
+        </div>
+      </div>
+
+      {/* Right-edge vertical tick progress rail */}
+      <div
+        className="absolute right-4 top-1/2 z-50 flex -translate-y-1/2 flex-col items-end gap-3 sm:right-6"
+        role="tablist"
+        aria-label="Projects"
+      >
+        {projects.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-label={`Show ${p.title}`}
+            onClick={() => go(i)}
+            className="group flex items-center gap-2 py-1"
+          >
+            <span
+              className={`font-mono text-[9px] tracking-[0.2em] transition ${
+                i === active ? "text-white" : "text-white/35 group-hover:text-white/70"
+              }`}
+            >
+              {p.number}
+            </span>
+            <span className="relative block h-[2px] w-7 overflow-hidden bg-white/20">
+              {i === active &&
+                (paused || reducedMotion ? (
+                  <span className="absolute inset-0" style={{ background: RED }} />
+                ) : (
+                  <motion.span
+                    key={cycle}
+                    className="absolute inset-y-0 left-0"
+                    style={{ background: RED }}
+                    initial={{ width: "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={{ duration: AUTOPLAY_MS / 1000, ease: "linear" }}
+                  />
+                ))}
+            </span>
+          </button>
+        ))}
       </div>
     </section>
   );
