@@ -17,8 +17,10 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
  * Full-page (100svh) auto-swiping project showcase: 3D tilt card stack,
  * per-letter 3D text flow, rotating role line, aurora + particle background,
  * marquee text flow, magnetic buttons, spring physics throughout.
- * Transform/opacity only (60fps); pauses on hover/focus/hidden tab and
- * never auto-plays under prefers-reduced-motion.
+ * Transform/opacity only (60fps). Autoplay is ON by default and only
+ * stops via the play/pause button or a hidden tab — hovering/focusing
+ * the hero does NOT pause it. Under prefers-reduced-motion it starts
+ * paused, but pressing play explicitly enables it.
  */
 
 const AUTOPLAY_MS = 4500;
@@ -192,7 +194,8 @@ function ProjectArt({ project }: { project: (typeof projects)[number] }) {
 export function ProjectFirstExperience() {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [motionOverride, setMotionOverride] = useState(false);
   const [cycle, setCycle] = useState(0);
   const [role, setRole] = useState(0);
   const reduced = useReducedMotion();
@@ -206,12 +209,37 @@ export function ProjectFirstExperience() {
   const next = useCallback(() => go(active + 1, 1), [active, go]);
   const previous = useCallback(() => go(active - 1, -1), [active, go]);
 
-  /* Auto-swipe every 4.5s */
+  /* Autoplay ON by default. Only the play/pause button (userPaused)
+     or a hidden tab stops it; reduced-motion starts paused until the
+     user explicitly presses play (motionOverride). */
+  const autoplay = !userPaused && (!reduced || motionOverride);
+
+  const toggleAutoplay = useCallback(() => {
+    if (autoplay) {
+      setUserPaused(true); // progress bar freezes in place
+    } else {
+      setUserPaused(false);
+      setMotionOverride(true);
+      setCycle((c) => c + 1); // restart timer + progress bar in sync
+    }
+  }, [autoplay]);
+
+  /* Auto-swipe every 4.5s; timer resets on every slide change or
+     interaction (cycle), so it always resumes after swipe/arrows/dots. */
   useEffect(() => {
-    if (paused || reduced) return;
+    if (!autoplay) return;
     const id = window.setInterval(() => { if (!document.hidden) next(); }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [paused, reduced, next, cycle]);
+  }, [autoplay, next, cycle]);
+
+  /* Returning to the tab restarts the cycle so the progress bar and
+     the 4.5s timer stay in sync instead of jumping. */
+  useEffect(() => {
+    if (!autoplay) return;
+    const onVisible = () => { if (!document.hidden) setCycle((c) => c + 1); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [autoplay]);
 
   /* Rotating role line */
   useEffect(() => {
@@ -260,10 +288,6 @@ export function ProjectFirstExperience() {
         if (e.key === "ArrowRight") next();
         if (e.key === "ArrowLeft") previous();
       }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#141210] text-[#F7F5F0] outline-none"
     >
       {/* ---- Background animation: aurora, particles, grain, watermark ---- */}
@@ -294,28 +318,12 @@ export function ProjectFirstExperience() {
         </AnimatePresence>
       </motion.div>
 
-      {/* ---- Top bar ---- */}
-      <motion.header {...fadeUp(0.1)} className="relative z-20 flex items-center justify-between px-6 pt-6 sm:px-10 lg:px-14">
-        <a href="#home" className="leading-tight">
-          <span className="font-serif text-2xl font-semibold tracking-tight">Aman Tyagi</span>
-          <span className="block text-[11px] uppercase tracking-[0.22em] text-[#A6A39D]">Jaipur · Open to Remote</span>
-        </a>
-        <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3">
-          {([["About", "#about"], ["Projects", "#projects"], ["Experience", "#experience"]] as const).map(([label, href]) => (
-            <a key={href} href={href}
-              className="hidden rounded-full border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#EFECE5] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6A779]/70 hover:text-[#E6D3AE] md:inline-block">
-              {label}
-            </a>
-          ))}
-          <a href="#contact"
-            className="rounded-full bg-[#C6A779] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#171310] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8BE96]">
-            Contact
-          </a>
-        </nav>
-      </motion.header>
+      {/* No hero top bar: SiteHeader (fixed, AppShell) is the single
+          header — logo left, nav pills + Contact right, Menu on mobile.
+          Main grid below carries top padding to clear it. */}
 
       {/* ---- Main grid ---- */}
-      <motion.div style={{ y: heroY, scale: heroScale, opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-6 pb-10 pt-10 will-change-transform sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-14 lg:pt-4">
+      <motion.div style={{ y: heroY, scale: heroScale, opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-5 pb-10 pt-24 will-change-transform sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-12 lg:pt-20">
         {/* Left: editorial copy */}
         <div>
           <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#C6A779]">
@@ -423,6 +431,7 @@ export function ProjectFirstExperience() {
                 onDragEnd={(_, info) => {
                   if (info.offset.x < -70 || info.velocity.x < -450) next();
                   else if (info.offset.x > 70 || info.velocity.x > 450) previous();
+                  else setCycle((c) => c + 1); // resume autoplay after interaction
                 }}
                 className="relative aspect-[4/3.35] cursor-grab overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1E1913] shadow-[0_50px_110px_-30px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:aspect-[4/3]"
                 aria-live="polite"
@@ -496,11 +505,10 @@ export function ProjectFirstExperience() {
                   className="group relative h-6 flex-1">
                   <span className={`absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full transition-colors duration-300 ${
                     i === active ? "bg-white/20" : "bg-white/10 group-hover:bg-white/30"}`}>
-                    {i === active && !reduced && (
+                    {i === active && (
                       <span key={cycle} className="premium-progress block h-full origin-left rounded-full"
-                        style={{ background: CHAMPAGNE, animationPlayState: paused ? "paused" : "running" }} />
+                        style={{ background: CHAMPAGNE, animationPlayState: autoplay ? "running" : "paused" }} />
                     )}
-                    {i === active && reduced && <span className="block h-full" style={{ background: CHAMPAGNE }} />}
                   </span>
                 </button>
               ))}
@@ -518,12 +526,13 @@ export function ProjectFirstExperience() {
                   <Icon className="h-4 w-4" />
                 </motion.button>
               ))}
-              <motion.button onClick={() => setPaused((v) => !v)}
-                aria-label={paused ? "Resume auto-play" : "Pause auto-play"}
+              <motion.button onClick={toggleAutoplay}
+                aria-label={autoplay ? "Pause auto-play" : "Play auto-play"}
+                title={autoplay ? "Pause" : "Play"}
                 whileHover={reduced ? undefined : { scale: 1.08 }} whileTap={{ scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
-                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6A779]/60 bg-[#C6A779]/15 text-[#E6D3AE] backdrop-blur transition-colors duration-300 hover:bg-[#C6A779] hover:text-[#171310]">
+                {autoplay ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </motion.button>
             </div>
           </div>

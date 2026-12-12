@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MoreVertical } from "lucide-react";
-import { ThreeDotMenu, NAV_SECTIONS } from "./ThreeDotMenu";
+import { ThreeDotMenu } from "./ThreeDotMenu";
 import { scrollToSection } from "./SmoothScroll";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 
@@ -94,7 +94,7 @@ export function SiteHeader() {
             aria-label="Aman Tyagi — Home"
           >
             <span
-              className="flex h-9 w-9 rotate-45 items-center justify-center rounded-[10px] font-mono text-xs font-bold text-black shadow-sm transition-all duration-500 group-hover:rotate-[135deg]"
+              className="flex h-8 w-8 shrink-0 rotate-45 sm:h-9 sm:w-9 items-center justify-center rounded-[10px] font-mono text-xs font-bold text-black shadow-sm transition-all duration-500 group-hover:rotate-[135deg]"
               style={{
                 background: "var(--theme-accent, #C6A779)",
                 boxShadow: "0 0 12px var(--theme-glow, rgba(198, 167, 121, 0.35))",
@@ -102,29 +102,63 @@ export function SiteHeader() {
             >
               AT
             </span>
-            <span
-              className="font-serif text-2xl italic tracking-tight text-[#F7F5F0] mix-blend-difference transition-colors"
-              style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}
-            >
-              Aman Tyagi
+            <span className="leading-none">
+              <span
+                className="block font-serif text-xl italic tracking-tight text-[#F7F5F0] mix-blend-difference transition-colors sm:text-2xl"
+                style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}
+              >
+                Aman Tyagi
+              </span>
+              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#A6A39D] mix-blend-difference sm:block">
+                Jaipur · Open to Remote
+              </span>
             </span>
           </Link>
 
-          {/* RIGHT: Three-dot (⋮) menu button */}
-          <div className="flex items-center gap-3">
+          {/* RIGHT: single nav — About/Projects/Experience pills on
+              desktop, Contact always, Menu button mobile-only.
+              (The hero no longer renders its own top bar, so nothing
+              overlaps this fixed header.) */}
+          <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-3">
+            {([["About", "about"], ["Projects", "projects"], ["Experience", "experience"]] as const).map(
+              ([label, id]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleNavigate(id)}
+                  aria-current={activeSection === id ? "true" : undefined}
+                  className={`hidden rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 md:inline-block ${
+                    activeSection === id
+                      ? "border-[#C6A779] bg-[#C6A779]/25 text-[#E6D3AE]"
+                      : "border-white/15 bg-[#171717]/60 text-[#EFECE5] hover:border-[#C6A779]/70 hover:text-[#E6D3AE]"
+                  }`}
+                >
+                  {label}
+                </button>
+              )
+            )}
             <button
+              type="button"
+              onClick={() => handleNavigate("contact")}
+              className="rounded-full bg-[#C6A779] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#171310] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8BE96]"
+            >
+              Contact
+            </button>
+            <button
+              type="button"
               onClick={() => setMenuOpen(true)}
-              className="relative flex h-11 items-center gap-2 rounded-full border border-[#C6A779]/50 bg-[#171717]/70 px-5 font-mono text-[11px] uppercase tracking-[0.25em] text-[#E6D3AE] backdrop-blur-md transition-all duration-500 hover:bg-[#C6A779] hover:text-[#171717]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A779]/50 bg-[#171717]/70 text-[#E6D3AE] backdrop-blur-md transition-all duration-300 hover:bg-[#C6A779] hover:text-[#171717] md:hidden"
               style={{
                 borderColor: menuOpen ? "var(--theme-accent, #C6A779)" : undefined,
               }}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
+              title="Menu"
             >
-              Menu<MoreVertical className="h-4 w-4" />
-              <span className="sr-only">Toggle Menu</span>
+              <MoreVertical className="h-4 w-4" />
+              <span className="sr-only">Menu</span>
             </button>
-          </div>
+          </nav>
         </div>
       </motion.header>
 
