@@ -63,11 +63,11 @@ export function SiteHeader() {
       <header
         className="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
         style={{
-          background: scrolled ? "rgba(5, 6, 6, 0.75)" : "transparent",
+          background: scrolled ? "rgba(247,245,240,0.82)" : "transparent",
           backdropFilter: scrolled ? "blur(16px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
           borderBottom: scrolled
-            ? "1px solid rgba(255, 255, 255, 0.06)"
+            ? "1px solid rgba(23,23,23,0.08)"
             : "1px solid transparent",
         }}
       >
@@ -85,7 +85,7 @@ export function SiteHeader() {
             aria-label="Aman Tyagi — Home"
           >
             <span
-              className="flex h-7 w-7 items-center justify-center rounded font-mono text-xs font-bold text-black shadow-sm transition-all duration-300 group-hover:scale-105"
+              className="flex h-9 w-9 rotate-45 items-center justify-center rounded-[10px] font-mono text-xs font-bold text-black shadow-sm transition-all duration-500 group-hover:rotate-[135deg]"
               style={{
                 background: "var(--theme-accent, #C6A779)",
                 boxShadow: "0 0 12px var(--theme-glow, rgba(198, 167, 121, 0.35))",
@@ -94,8 +94,8 @@ export function SiteHeader() {
               AT
             </span>
             <span
-              className="text-base font-bold tracking-tight text-white transition-colors"
-              style={{ fontFamily: "var(--font-heading)" }}
+              className="font-serif text-2xl italic tracking-tight text-[#F7F5F0] mix-blend-difference transition-colors"
+              style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}
             >
               Aman Tyagi
             </span>
@@ -105,14 +105,14 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen(true)}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-stone-300 backdrop-blur-md transition-all duration-200 hover:border-[#C6A779]/40 hover:bg-white/[0.08] hover:text-white"
+              className="relative flex h-11 items-center gap-2 rounded-full border border-[#C6A779]/50 bg-[#171717]/70 px-5 font-mono text-[11px] uppercase tracking-[0.25em] text-[#E6D3AE] backdrop-blur-md transition-all duration-500 hover:bg-[#C6A779] hover:text-[#171717]"
               style={{
                 borderColor: menuOpen ? "var(--theme-accent, #C6A779)" : undefined,
               }}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
             >
-              <MoreVertical className="h-5 w-5" />
+              Menu<MoreVertical className="h-4 w-4" />
               <span className="sr-only">Toggle Menu</span>
             </button>
           </div>

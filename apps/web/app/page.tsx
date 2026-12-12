@@ -1,4 +1,6 @@
 import { ProjectFirstExperience } from "@/components/sections/ProjectFirstExperience";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { MarqueeStrip, ScrollProgress } from "@/components/Editorial";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
@@ -40,33 +42,25 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="flex flex-col w-full selection:bg-[#C6A779] selection:text-black">
+    <div className="flex flex-col w-full bg-[#100E0B] selection:bg-[#C6A779] selection:text-black">
+      <ScrollProgress />
       {/* 01 — HOME / HERO */}
       <ProjectFirstExperience />
 
-      {/* 02 — ABOUT (Watermark 01) */}
+      <MarqueeStrip items={["Full-Stack Developer", "Flutter", "AI Products", "Data Stories", "Open to Internships"]} />
       <AboutSection />
+      <ProjectsSection />
+      <MarqueeStrip dark={false} items={["Styllo", "CareerSwipe AI", "OpenIntel", "Retail Sales Analysis"]} />
 
-      {/* 03 — EDUCATION (Watermark 02) */}
-      <EducationSection items={education} />
-
-      {/* 04 — SKILLS (Watermark 03) */}
       <SkillsSection grouped={skillsGrouped} />
-
-      {/* 05 — EXPERIENCE (Watermark 04) */}
       <ExperienceSection items={experience} />
-
-      {/* 07 — CERTIFICATES (Watermark 06) */}
+      <EducationSection items={education} />
       <CertificatesSection items={certificates} />
-
-      {/* 08 — RESUME (Watermark 07) */}
       <ResumeSection />
-
-      {/* 09 — BLOG (Watermark 08) */}
       <BlogSection posts={blogRes?.items} />
 
-      {/* 10 — GITHUB (Watermark 09) */}
       <GitHubSection profile={githubProfile} repos={githubRepos} />
+      <MarqueeStrip items={["Let's Talk", "tyagiaman202@gmail.com", "Jaipur", "Open to Remote"]} />
 
       {/* 11 — CONTACT (Watermark 10) */}
       <ContactSection />

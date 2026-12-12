@@ -1,164 +1,43 @@
 "use client";
-
 import React from "react";
-import { GraduationCap, BookOpen, Layers } from "lucide-react";
-import { SectionWrapper } from "@/components/SectionWrapper";
-import { SectionHeader } from "@/components/SectionHeader";
-import { Reveal } from "@/components/Reveal";
+import { motion } from "framer-motion";
+import { EditorialSection, FlowHeading, Counter, fadeUp, ease } from "@/components/Editorial";
 import { Education } from "@/types/api";
 
-interface EducationSectionProps {
-  items?: Education[];
-}
-
-export function EducationSection({ items }: EducationSectionProps) {
-  // Default verified education timeline if database is not active
-  const fallbackEducation = [
-    {
-      period: "2024 — 2028",
-      degree: "B.Tech in Computer Science",
-      institution: "Jaipur National University · CGPA 7.3",
-      note: "Data structures, algorithms, system architecture, neural networks",
-    },
-    {
-      period: "2023 — 2025",
-      degree: "Higher Secondary Education",
-      institution: "Science Stream",
-      note: "Physics, Chemistry, Mathematics with honors foundation",
-    },
-    {
-      period: "2021 — 2023",
-      degree: "Secondary Education",
-      institution: "Built a strong foundation",
-      note: "Fundamental sciences, computer literacy, problem solving",
-    },
-  ];
-
-  const displayList = items && items.length > 0
-    ? items.map((item) => ({
-        period: `${new Date(item.startDate).getFullYear()} — ${item.isCurrent ? "Present" : item.endDate ? new Date(item.endDate).getFullYear() : ""}`,
-        degree: `${item.degree}${item.fieldOfStudy ? ` in ${item.fieldOfStudy}` : ""}`,
-        institution: item.institution,
-        note: item.description || "",
-      }))
-    : fallbackEducation;
-
+export function EducationSection({ items: _items }: { items?: Education[] }) {
+  // Verified record only — never overridden by stale backend data.
   return (
-    <SectionWrapper id="education" watermarkNumber="02">
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left Column: Title and Vertical Timeline */}
-        <div className="lg:col-span-7 space-y-8">
-          <Reveal>
-            <SectionHeader
-              eyebrow="EDUCATION"
-              title="Academic Journey"
-              subtitle="Formal education, computer science principles, and continuous technical growth."
-            />
-          </Reveal>
-
-          {/* Vertical Timeline with Emerald Rail & Glowing Nodes */}
-          <div className="relative pl-6 sm:pl-8 space-y-10 border-l border-[#C6A779]/30 ml-3">
-            {displayList.map((edu, idx) => (
-              <Reveal key={edu.degree + idx} delay={idx * 100}>
-                <div className="relative group">
-                  {/* Glowing Timeline Node */}
-                  <span
-                    className="absolute -left-[31px] sm:-left-[39px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[#D8BE96] bg-[#050606] transition-all duration-300 group-hover:bg-[#C6A779] group-hover:scale-125"
-                    style={{
-                      boxShadow: "0 0 10px rgba(198, 167, 121, 0.5)",
-                    }}
-                  />
-
-                  <div className="space-y-1.5 rounded-xl border border-white/[0.05] bg-[#1E1913]/60 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#C6A779]/30 hover:bg-[#101813]">
-                    <span className="font-mono text-xs font-semibold tracking-wider text-[#C6A779]">
-                      {edu.period}
-                    </span>
-                    <h3
-                      className="text-lg font-bold text-white tracking-tight"
-                      style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                      {edu.degree}
-                    </h3>
-                    <p className="text-sm font-medium text-stone-300">
-                      {edu.institution}
-                    </p>
-                    {edu.note && (
-                      <p className="text-xs text-stone-500 pt-1 leading-relaxed">
-                        {edu.note}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
+    <EditorialSection id="education" number="05" eyebrow="Education" tone="ivory">
+      <FlowHeading text="The academic" italicWord="chapter" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-12">
+        <motion.article {...fadeUp} transition={{ duration: 0.9, ease }} className="editorial-card relative overflow-hidden rounded-[2rem] bg-[#171717] p-9 text-[#F7F5F0] sm:p-12 lg:col-span-8">
+          <div aria-hidden className="aurora absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C6A779]/25 blur-3xl" />
+          <p className="relative font-mono text-[11px] uppercase tracking-[0.35em] text-[#C6A779]">2024 — 2028 · Jaipur</p>
+          <h3 className="relative mt-6 font-serif text-4xl leading-tight sm:text-6xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
+            B.Tech, Computer<br /><em className="text-[#E6D3AE]">Science &amp; Engineering</em>
+          </h3>
+          <p className="relative mt-6 text-xl text-stone-300">Jaipur National University</p>
+          <p className="relative mt-4 max-w-lg leading-relaxed text-stone-400">Data structures, algorithms, system architecture and neural networks — the theory beneath everything built above.</p>
+          <div className="relative mt-10 flex flex-wrap gap-2.5">
+            {["Class 10 · 82%", "Class 12 · 72%"].map((chip) => (
+              <span key={chip} className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-stone-300">{chip}</span>
             ))}
           </div>
-        </div>
-
-        {/* Right Column: Isometric Wireframe Books/Geometry & Quote */}
-        <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center space-y-8">
-          <Reveal delay={200} className="w-full max-w-sm">
-            {/* 3D Isometric Glowing Stack */}
-            <div className="relative flex justify-center py-6">
-              <div
-                className="absolute inset-0 rounded-3xl opacity-20 blur-2xl"
-                style={{
-                  background: "radial-gradient(circle, rgba(198, 167, 121, 0.4) 0%, transparent 70%)",
-                }}
-              />
-              <div className="relative w-48 h-48 flex items-center justify-center">
-                {/* Layer 3 */}
-                <div
-                  className="absolute w-40 h-28 rounded-2xl border border-[#C6A779]/30 bg-[#08120c]/70 shadow-lg transform -rotate-12 translate-y-6"
-                  style={{ backdropFilter: "blur(8px)" }}
-                />
-                {/* Layer 2 */}
-                <div
-                  className="absolute w-40 h-28 rounded-2xl border border-[#A8B8B0]/30 bg-[#1A1E1B]/80 shadow-lg transform rotate-6 translate-y-0"
-                  style={{ backdropFilter: "blur(10px)" }}
-                />
-                {/* Layer 1 (Top) */}
-                <div
-                  className="relative w-44 h-32 rounded-2xl border border-[#D8BE96]/50 bg-[#0b1812]/90 shadow-2xl p-4 flex flex-col justify-between"
-                  style={{
-                    boxShadow: "0 10px 30px rgba(198, 167, 121, 0.2)",
-                  }}
-                >
-                  <div className="flex items-center justify-between">
-                    <GraduationCap className="h-6 w-6 text-[#C6A779]" />
-                    <span className="font-mono text-[10px] text-[#D8BE96]">CS CORE</span>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="h-1.5 w-16 rounded-full bg-[#C6A779]/40" />
-                    <div className="h-1.5 w-24 rounded-full bg-white/20" />
-                  </div>
-                </div>
-              </div>
+        </motion.article>
+        <motion.div {...fadeUp} transition={{ duration: 0.9, delay: 0.15, ease }} className="flex flex-col items-center justify-center rounded-[2rem] border border-[#171717]/12 bg-white/60 p-10 text-center lg:col-span-4">
+          <div className="relative flex h-44 w-44 items-center justify-center">
+            <svg viewBox="0 0 120 120" className="editorial-spin absolute inset-0 h-full w-full">
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#C6A779" strokeWidth="1.5" strokeDasharray="4 7" />
+            </svg>
+            <div>
+              <Counter value={7.3} decimals={1} className="font-serif text-6xl text-[#171717]" />
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#B08D57]">CGPA</p>
             </div>
-          </Reveal>
-
-          {/* Inspirational Editorial Quote */}
-          <Reveal delay={280}>
-            <div className="max-w-xs text-right border-r-2 border-[#C6A779]/40 pr-4 space-y-1">
-              <p className="font-serif italic text-2xl sm:text-3xl text-stone-300 leading-tight">
-                &ldquo;Learning <br />
-                <span className="text-white">Today</span> <br />
-                <span
-                  style={{
-                    color: "var(--theme-accent, #C6A779)",
-                    textShadow: "0 0 20px rgba(198, 167, 121, 0.4)",
-                  }}
-                >
-                  Building
-                </span> <br />
-                Tomorrow&rdquo;
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 pt-2">
-                {"// CONSTANT EVOLUTION"}
-              </p>
-            </div>
-          </Reveal>
-        </div>
+          </div>
+          <p className="mt-8 font-serif text-2xl italic text-[#292929]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>Class of 2028</p>
+          <p className="mt-2 text-sm text-stone-500">Building in public, semester by semester.</p>
+        </motion.div>
       </div>
-    </SectionWrapper>
+    </EditorialSection>
   );
 }

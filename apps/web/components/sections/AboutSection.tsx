@@ -1,153 +1,47 @@
 "use client";
+import React from "react";
+import { motion } from "framer-motion";
+import { MapPin, GraduationCap, Sparkles } from "lucide-react";
+import { EditorialSection, FlowHeading, Counter, fadeUp, ease } from "@/components/Editorial";
 
-import React, { useState } from "react";
-import { Cpu, Compass, Users, Heart, ArrowRight, X } from "lucide-react";
-import { SectionWrapper } from "@/components/SectionWrapper";
-import { SectionHeader } from "@/components/SectionHeader";
-import { Reveal } from "@/components/Reveal";
+const stats = [
+  { value: 2, suffix: "", label: "Internships", sub: "InternSpark · Thiranex" },
+  { value: 4, suffix: "", label: "Featured projects", sub: "Mobile · AI · Data" },
+  { value: 7.3, suffix: "", decimals: 1, label: "CGPA", sub: "B.Tech CSE" },
+  { value: 2028, suffix: "", label: "Graduating", sub: "Jaipur National University" },
+];
 
 export function AboutSection() {
-  const [modalOpen, setModalOpen] = useState(false);
-
-  const pillars = [
-    {
-      title: "Problem Solver",
-      subtitle: "Analytical Thinking",
-      icon: Cpu,
-      desc: "Deconstructs complex challenges into clean, structured algorithmic solutions.",
-    },
-    {
-      title: "Quick Learner",
-      subtitle: "Always Exploring",
-      icon: Compass,
-      desc: "Rapidly grasps emerging tech stacks, AI architectures, and engineering paradigms.",
-    },
-    {
-      title: "Team Player",
-      subtitle: "Open Collaboration",
-      icon: Users,
-      desc: "Effective communicator who values transparent code reviews and shared momentum.",
-    },
-    {
-      title: "Product Mindset",
-      subtitle: "Build for Real Users",
-      icon: Heart,
-      desc: "Focuses relentlessly on utility, intuitive interfaces, and end-user satisfaction.",
-    },
-  ];
-
   return (
-    <SectionWrapper id="about" watermarkNumber="01">
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left Column: Heading & Narrative */}
-        <div className="lg:col-span-6 space-y-6">
-          <Reveal>
-            <SectionHeader
-              eyebrow="ABOUT"
-              title="More Than Just Code"
-              subtitle="I'm a third-year B.Tech Computer Science student who enjoys turning practical problems into thoughtful digital products. I work across AI, mobile and full-stack development, and learn best by building, testing and improving real applications."
-              ctaText="Know More"
-              onCtaClick={() => setModalOpen(true)}
-            />
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono text-stone-500">
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C6A779]" />
-                Based in India
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#BCCBC2]" />
-                B.Tech Computer Science
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D8BE96]" />
-                Open for Internships
-              </span>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Right Column: 2x2 Feature Cards */}
-        <div className="lg:col-span-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {pillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <Reveal key={pillar.title} delay={idx * 80}>
-                  <div className="group relative rounded-2xl border border-white/[0.08] bg-[#1E1913]/80 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#C6A779]/40 hover:bg-[#1E1913] hover:shadow-[0_0_25px_rgba(198, 167, 121,0.12)] hover:-translate-y-1">
-                    {/* Glowing Icon Container */}
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#C6A779]/20 bg-[#2A2118]/30 text-[#C6A779] transition-colors group-hover:border-[#C6A779]/50 group-hover:bg-[#3A2E1E]/40">
-                      <Icon className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
-                    </div>
-
-                    <h3
-                      className="text-base font-bold text-white tracking-tight"
-                      style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-stone-400">
-                      {pillar.subtitle}
-                    </p>
-                    <p className="mt-2 text-xs text-stone-500 leading-relaxed">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
+    <EditorialSection id="about" number="01" eyebrow="About — the person" tone="ivory">
+      <FlowHeading text="More than just code," italicWord="code," className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="a builder at heart." italicWord="builder" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <div className="mt-16 grid gap-14 lg:grid-cols-12">
+        <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="lg:col-span-5">
+          <p className="font-serif text-2xl leading-snug text-[#292929] sm:text-[1.7rem]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
+            I&apos;m a B.Tech Computer Science student who turns practical problems into
+            <em className="text-[#B08D57]"> thoughtful digital products</em> — across AI, mobile and full-stack development.
+          </p>
+          <p className="mt-6 leading-relaxed text-stone-600">
+            I learn best by building, testing and improving real applications. Every project here started as a
+            question — can this be simpler, smarter, more human? — and became something people can actually use.
+          </p>
+          <div className="mt-10 space-y-3 font-mono text-xs uppercase tracking-[0.2em] text-stone-500">
+            <p className="flex items-center gap-3"><MapPin className="h-4 w-4 text-[#B08D57]" /> Jaipur, India — open to remote</p>
+            <p className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-[#B08D57]" /> B.Tech CSE · 2024 — 2028</p>
+            <p className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-[#B08D57]" /> Open for internships</p>
           </div>
+        </motion.div>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#171717]/10 lg:col-span-7">
+          {stats.map((s, i) => (
+            <motion.div key={s.label} {...fadeUp} transition={{ duration: 0.9, delay: i * 0.12, ease }} className="group bg-[#F7F5F0] p-8 transition-colors duration-500 hover:bg-[#171717] sm:p-10">
+              <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} className="font-serif text-5xl text-[#171717] transition-colors duration-500 group-hover:text-[#E6D3AE] sm:text-6xl" />
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[#B08D57]">{s.label}</p>
+              <p className="mt-1 text-sm text-stone-500 transition-colors duration-500 group-hover:text-stone-400">{s.sub}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
-
-      {/* Bio Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="relative w-full max-w-lg rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
-                {"// BIO & PHILOSOPHY"}
-              </span>
-              <button
-                onClick={() => setModalOpen(false)}
-                className="text-stone-400 hover:text-white p-1"
-                aria-label="Close bio"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="space-y-3 text-sm text-stone-300 leading-relaxed">
-              <p>
-                I am a third-year Computer Science student passionate about the bridge between
-                software engineering principles and intelligent systems.
-              </p>
-              <p>
-                Rather than stopping at prototypes that only run locally, I focus on building
-                production-grade applications: typed interfaces, robust database architectures,
-                role-based security, and cloud deployment pipelines.
-              </p>
-              <p>
-                My core interests include full-stack architectures (React, Next.js, FastAPI, Node.js),
-                intelligent LLM integrations, IoT hardware telemetry, and developer productivity tooling.
-              </p>
-            </div>
-            <div className="pt-2 flex justify-end">
-              <button
-                onClick={() => setModalOpen(false)}
-                className="rounded-full px-5 py-2 text-xs font-mono font-semibold text-black bg-[#C6A779]"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </SectionWrapper>
+    </EditorialSection>
   );
 }

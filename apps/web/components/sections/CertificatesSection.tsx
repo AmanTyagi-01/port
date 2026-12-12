@@ -1,255 +1,34 @@
 "use client";
-
-import React, { useState } from "react";
-import { Award, CheckCircle, ExternalLink, X, ShieldCheck } from "lucide-react";
-import { SectionWrapper } from "@/components/SectionWrapper";
-import { SectionHeader } from "@/components/SectionHeader";
-import { Reveal } from "@/components/Reveal";
+import React from "react";
+import { motion } from "framer-motion";
+import { Award, ArrowUpRight } from "lucide-react";
+import { EditorialSection, FlowHeading, fadeUp, ease } from "@/components/Editorial";
 import { Certificate } from "@/types/api";
 
-interface CertificatesSectionProps {
-  items?: Certificate[];
-}
-
-export function CertificatesSection({ items }: CertificatesSectionProps) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
-  const [previewImage, setPreviewImage] = useState<string | null>(null);
-
-  // Real verified certificates extracted from PDF & image uploads
-  const realCertificates = [
-    {
-      title: "AWS Certified Cloud Practitioner (CLF-C02) Cert Prep: 1 Cloud Concepts",
-      issuer: "LinkedIn Learning",
-      date: "Sep 18, 2025",
-      category: "cloud",
-      credentialId: "6ab69bca0737a1d35948731ab4e9909c101458309dd88846efe32e2e9c3fc0a7",
-      skills: ["Amazon Web Services (AWS)", "Cloud Computing"],
-      assetUrl: "/uploads/certificates/certificates.pdf",
-    },
-    {
-      title: "Docker for Beginners: a Hands-On Practice Course (+12 hours)",
-      issuer: "Udemy",
-      date: "Sep 13, 2025",
-      category: "devops",
-      credentialId: "UC-19b51254-5903-4bc7-b21a-ab1cc98a1d3f",
-      skills: ["Docker", "Containers", "DevOps"],
-      assetUrl: "/uploads/certificates/docker-beginners.jpg",
-    },
-    {
-      title: "Python Object-Oriented Programming",
-      issuer: "LinkedIn Learning",
-      date: "Sep 18, 2025",
-      category: "programming",
-      credentialId: "8f22f720a30a7a0408ac0807c5e665c41bdaa67945ae77143482dd85e4673bac",
-      skills: ["Python", "Object-Oriented Programming (OOP)"],
-      assetUrl: "/uploads/certificates/python-oop.png",
-    },
-    {
-      title: "SQL for Data Analysis",
-      issuer: "LinkedIn Learning",
-      date: "Sep 18, 2025",
-      category: "data",
-      credentialId: "4edc832600cac6479972be859c09d39fa3195660d568cf8a733fdd51f13bb04f",
-      skills: ["Data Analysis", "SQL"],
-      assetUrl: "/uploads/certificates/certificates.pdf",
-    },
-    {
-      title: "2025 Data Structures Using Python",
-      issuer: "Udemy",
-      date: "Sep 13, 2025",
-      category: "programming",
-      credentialId: "UC-c3940fb3-6515-4e31-a7e5-86ef963fa8f4",
-      skills: ["Python", "Data Structures", "Algorithms"],
-      assetUrl: "/uploads/certificates/dsa-python.jpg",
-    },
-    {
-      title: "Introduction to Front End Development",
-      issuer: "Simplilearn SkillUp",
-      date: "Aug 31, 2025",
-      category: "web-development",
-      credentialId: "8886713",
-      skills: ["HTML", "CSS", "JavaScript", "Frontend"],
-      assetUrl: "/uploads/certificates/frontend-intro.jpg",
-    },
-  ];
-
-  const categories = [
-    { id: "all", label: "All Categories" },
-    { id: "cloud", label: "Cloud" },
-    { id: "devops", label: "DevOps" },
-    { id: "programming", label: "Programming" },
-    { id: "data", label: "Data" },
-    { id: "web-development", label: "Web Development" },
-  ];
-
-  const filteredCerts = realCertificates.filter((cert) => {
-    const matchesCategory = selectedCategory === "all" || cert.category === selectedCategory;
-    const matchesSearch =
-      cert.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      cert.issuer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      cert.skills.some((s) => s.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
-  });
-
+export function CertificatesSection({ items }: { items?: Certificate[] }) {
+  const list = items ?? [];
   return (
-    <SectionWrapper id="certificates" watermarkNumber="06">
-      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left Column: Title and CTA */}
-        <div className="lg:col-span-5 space-y-6">
-          <Reveal>
-            <SectionHeader
-              eyebrow="CERTIFICATES"
-              title="Certifications & Achievements"
-              subtitle="Verified professional certifications and coursework validating technical expertise."
-              ctaText="View All 6 Certificates"
-              onCtaClick={() => setModalOpen(true)}
-            />
-          </Reveal>
-        </div>
-
-        {/* Center/Right Column: Interactive Certificate Display */}
-        <div className="lg:col-span-7 flex flex-col md:flex-row items-center justify-between gap-8">
-          <Reveal delay={120} className="w-full max-w-sm flex justify-center">
-            <div
-              onClick={() => setModalOpen(true)}
-              className="relative w-64 sm:w-72 h-80 rounded-2xl border border-[#C6A779]/40 bg-[#0d1611]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:scale-105 hover:border-[#D8BE96] hover:shadow-[0_0_35px_rgba(198, 167, 121,0.2)] cursor-pointer flex flex-col justify-between"
-            >
-              <div className="text-center space-y-2 border-b border-white/[0.08] pb-3">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#D8BE96]/40 bg-[#2A2118]/50 text-[#C6A779]">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-[#C6A779]">
-                    VERIFIED CREDENTIAL PORTFOLIO
-                  </span>
-                  <h4 className="text-xs font-bold text-white tracking-tight">
-                    AWS, Docker, Python &amp; SQL Certifications
-                  </h4>
-                </div>
-              </div>
-
-              <div className="py-2 text-center space-y-1">
-                <p className="text-[10px] text-stone-500">Issued to</p>
-                <p className="text-sm font-bold text-white font-mono tracking-wide">Aman Tyagi</p>
-                <p className="text-[10px] text-stone-400">6 Verified Technical Certifications</p>
-              </div>
-
-              <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-stone-500">
-                <span>AWS • DOCKER • PYTHON</span>
-                <span className="text-[#D8BE96] flex items-center gap-1">
-                  <CheckCircle className="h-3 w-3" /> VERIFIED
-                </span>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={200} className="md:max-w-xs">
-            <div className="text-left md:text-right border-l-2 md:border-l-0 md:border-r-2 border-[#C6A779]/40 pl-4 md:pl-0 md:pr-4 space-y-2">
-              <p className="font-serif italic text-2xl sm:text-3xl text-stone-300 leading-tight">
-                &ldquo;Continuous <br />
-                <span className="text-white">Learning</span> <br />
-                <span
-                  style={{
-                    color: "var(--theme-accent, #C6A779)",
-                    textShadow: "0 0 20px rgba(198, 167, 121, 0.4)",
-                  }}
-                >
-                  Continuous
-                </span> <br />
-                Growth&rdquo;
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500 pt-2">
-                {"// LIFELONG PRACTICE"}
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-
-      {/* All Certificates Modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="relative w-full max-w-3xl rounded-2xl border border-[#C6A779]/30 bg-[#1B1712] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[#C6A779]">
-                {`// CERTIFICATIONS & CREDENTIALS (${filteredCerts.length})`}
-              </span>
-              <button onClick={() => setModalOpen(false)} className="text-stone-400 hover:text-white text-xs font-mono">
-                ✕ CLOSE
-              </button>
-            </div>
-
-            {/* Search and Category Filters */}
-            <div className="flex flex-wrap items-center gap-3">
-              <input
-                type="text"
-                placeholder="Search certificates..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 min-w-[200px] rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white placeholder-stone-500 focus:border-[#C6A779] focus:outline-none font-mono"
-              />
-
-              <div className="flex flex-wrap gap-1.5">
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`rounded-lg px-2.5 py-1 text-[10px] font-mono transition-colors ${
-                      selectedCategory === cat.id
-                        ? "bg-[#C6A779] text-black font-bold"
-                        : "bg-white/[0.05] text-stone-400 hover:text-white"
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-4 pt-2">
-              {filteredCerts.map((cert) => (
-                <div
-                  key={cert.credentialId}
-                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#C6A779]/40 transition-colors"
-                >
-                  <div className="space-y-1 max-w-lg">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-sm font-bold text-white">{cert.title}</h4>
-                    </div>
-                    <p className="text-xs text-stone-400">{cert.issuer}</p>
-                    <p className="text-[10px] text-stone-500 font-mono">
-                      Issued: {cert.date} · Credential ID: {cert.credentialId.slice(0, 24)}...
-                    </p>
-                    <div className="flex flex-wrap gap-1 pt-1">
-                      {cert.skills.map((s) => (
-                        <span key={s} className="rounded bg-[#2A2118]/60 px-2 py-0.5 text-[9px] font-mono text-[#C6A779] border border-[#C6A779]/30">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <a
-                    href={cert.assetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C6A779]/40 bg-[#2A2118]/40 px-3 py-1.5 text-xs font-mono text-[#C6A779] hover:bg-[#C6A779] hover:text-black transition-all shrink-0"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    <span>View Certificate</span>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
+    <EditorialSection id="certificates" number="06" eyebrow="Certificates" tone="obsidian">
+      <FlowHeading text="Proof of" italicWord="learning" className="text-5xl sm:text-7xl lg:text-8xl" />
+      {list.length === 0 ? (
+        <motion.p {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl text-lg text-stone-400">
+          Certifications are being curated — the projects and internships above are the real proof meanwhile.
+        </motion.p>
+      ) : (
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((cert, i) => (
+            <motion.article key={cert._id} {...fadeUp} transition={{ duration: 0.85, delay: (i % 3) * 0.1, ease }} className="editorial-card rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl">
+              <Award className="h-8 w-8 text-[#C6A779]" />
+              <h3 className="mt-6 font-serif text-2xl italic" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{cert.title}</h3>
+              <p className="mt-2 text-stone-400">{cert.organization}</p>
+              <p className="mt-1 font-mono text-xs text-stone-500">{new Date(cert.issueDate).toLocaleDateString("en-US", { month: "short", year: "numeric" })}</p>
+              {cert.verificationUrl && (
+                <a href={cert.verificationUrl} target="_blank" rel="noopener noreferrer" className="editorial-link mt-6 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.2em] text-[#E6D3AE]">Verify <ArrowUpRight className="h-3.5 w-3.5" /></a>
+              )}
+            </motion.article>
+          ))}
         </div>
       )}
-    </SectionWrapper>
+    </EditorialSection>
   );
 }
