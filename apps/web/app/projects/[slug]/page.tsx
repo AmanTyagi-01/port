@@ -40,7 +40,7 @@ function DetailBlock({ title, content }: { title: string; content?: string }) {
       <h2 className="mb-3 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
         {title}
       </h2>
-      <p className="whitespace-pre-line text-sm leading-relaxed text-stone-400 sm:text-base">{content}</p>
+      <p className="whitespace-pre-line text-sm leading-relaxed text-neutral-400 sm:text-base">{content}</p>
     </Reveal>
   );
 }
@@ -58,20 +58,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <div className="mx-auto max-w-[1000px]">
         {/* Hero banner */}
         <Reveal>
-          <Link href="/projects" className="mb-6 inline-block text-sm text-stone-500 hover:text-stone-300">
+          <Link href="/projects" className="mb-6 inline-block text-sm text-neutral-500 hover:text-neutral-300">
             ← All projects
           </Link>
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <span className="rounded-full px-3 py-1 text-xs font-mono" style={{ background: "var(--theme-accent)", color: "#141210" }}>
+            <span className="rounded-full px-3 py-1 text-xs font-mono" style={{ background: "var(--theme-accent)", color: "#060807" }}>
               {project.category.toUpperCase()}
             </span>
-            <span className="font-mono text-xs text-stone-500">v{project.version}</span>
-            <span className="font-mono text-xs text-stone-500 capitalize">{project.status.replace("-", " ")}</span>
+            <span className="font-mono text-xs text-neutral-500">v{project.version}</span>
+            <span className="font-mono text-xs text-neutral-500 capitalize">{project.status.replace("-", " ")}</span>
           </div>
           <h1 className="mb-4 text-3xl font-bold sm:text-5xl" style={{ fontFamily: "var(--font-heading)" }}>
             {project.title}
           </h1>
-          <p className="mb-8 max-w-2xl text-base text-stone-400 sm:text-lg">{project.description}</p>
+          <p className="mb-8 max-w-2xl text-base text-neutral-400 sm:text-lg">{project.description}</p>
 
           {project.media.banner ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
+                className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-neutral-200"
               >
                 View on GitHub
               </a>
@@ -113,7 +113,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-lg px-5 py-2.5 text-sm font-semibold"
-                style={{ background: "var(--theme-accent)", color: "#141210" }}
+                style={{ background: "var(--theme-accent)", color: "#060807" }}
               >
                 Live Demo
               </a>
@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {project.techStack.length > 0 && (
           <Reveal className="mb-10 flex flex-wrap gap-2">
             {project.techStack.map((s) => (
-              <span key={s} className="rounded-md bg-white/[0.06] px-3 py-1 text-xs font-mono text-stone-300">
+              <span key={s} className="rounded-md bg-white/[0.06] px-3 py-1 text-xs font-mono text-neutral-300">
                 {s}
               </span>
             ))}
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </h2>
             <ul className="grid gap-2 sm:grid-cols-2">
               {project.features.map((f, i) => (
-                <li key={i} className="flex gap-2 text-sm text-stone-400">
+                <li key={i} className="flex gap-2 text-sm text-neutral-400">
                   <span style={{ color: "var(--theme-accent)" }}>✓</span>
                   {f}
                 </li>

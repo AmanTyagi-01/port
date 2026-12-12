@@ -43,12 +43,12 @@ export function SkillsSection({ grouped }: { grouped: SkillsGrouped }) {
               </h3>
               <ul className="space-y-2.5">
                 {grouped[category].map((skill) => (
-                  <li key={skill._id} className="flex items-center justify-between gap-2 text-sm text-stone-300">
+                  <li key={skill._id} className="flex items-center justify-between gap-2 text-sm text-neutral-300">
                     <span className="flex items-center gap-2">
                       <span className="h-1 w-1 rounded-full" style={{ background: "var(--theme-accent)" }} />
                       {skill.name}
                     </span>
-                    <span className="font-mono text-[10px] text-stone-600">{skill.yearsExperience}y</span>
+                    <span className="font-mono text-[10px] text-neutral-600">{skill.yearsExperience}y</span>
                   </li>
                 ))}
               </ul>

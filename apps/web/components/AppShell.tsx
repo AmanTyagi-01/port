@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <GlobalShortcuts>
-      <div className="relative min-h-screen overflow-x-hidden bg-[#141210] text-white">
+      <div className="relative min-h-screen overflow-x-hidden bg-[#060807] text-white">
         <div className="fixed inset-0 z-0 pointer-events-none">
           <GenerativeBackground />
         </div>

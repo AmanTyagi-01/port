@@ -6,10 +6,10 @@ import { useThemeStore, THEMES } from "@/providers/theme-store";
 
 const THEME_GLOW: Record<string, string> = {
   cyberRed: "rgba(201, 123, 106,0.45)",
-  auroraPurple: "rgba(182, 169, 154,0.45)",
-  emeraldMatrix: "rgba(198,167,121,0.45)",
+  auroraPurple: "rgba(157, 179, 168,0.45)",
+  emeraldMatrix: "rgba(52,192,141,0.45)",
   oceanBlue: "rgba(154, 168, 184,0.45)",
-  midnightGold: "rgba(216, 190, 150,0.4)",
+  midnightGold: "rgba(126, 211, 172,0.4)",
   minimalWhite: "rgba(154, 168, 184,0.18)",
 };
 

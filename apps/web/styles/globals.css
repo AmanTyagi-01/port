@@ -8,21 +8,21 @@
    ============================================================ */
 @theme {
   /* Color System — section 7 */
-  --color-bg: #141210;
-  --color-bg-secondary: #1B1712;
-  --color-surface: #211C16;
-  --color-card: #26201A;
-  --color-border: #3A332A;
-  --color-text: #F7F5F0;
-  --color-text-secondary: #A6A39D;
+  --color-bg: #060807;
+  --color-bg-secondary: #0E130F;
+  --color-surface: #121814;
+  --color-card: #161D18;
+  --color-border: #24332B;
+  --color-text: #F2F5F1;
+  --color-text-secondary: #93A69B;
 
-  --color-accent-red: #C97B6A;
-  --color-accent-blue: #9AA8B8;
-  --color-accent-purple: #B6A99A;
-  --color-accent-champagne: #C6A779;
-  --color-accent-gold: #D8BE96;
-  --color-accent-cyan: #A8B8B0;
-  --color-accent-orange: #C98F6A;
+  --color-accent-red: #2AA37C;
+  --color-accent-blue: #8FB8A6;
+  --color-accent-purple: #9DB3A8;
+  --color-accent-emerald: #34C08D;
+  --color-accent-gold: #7ED3AC;
+  --color-accent-cyan: #7FB89E;
+  --color-accent-orange: #2AA37C;
 
   /* Typography — section 9. All five font roles (heading, body, code,
      terminal, numbers) are loaded via next/font in app/layout.tsx,
@@ -86,7 +86,7 @@ body {
 /* Technical grid background pattern */
 .tech-grid-bg {
   background-image: 
-    radial-gradient(circle at 50% 0%, rgba(198, 167, 121, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 50% 0%, rgba(52, 192, 141, 0.08) 0%, transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
@@ -110,8 +110,8 @@ body {
 
 .glass-card:hover {
   background: rgba(38, 32, 26, 0.85);
-  border-color: rgba(198, 167, 121, 0.3);
-  box-shadow: 0 0 25px rgba(198, 167, 121, 0.12);
+  border-color: rgba(52, 192, 141, 0.3);
+  box-shadow: 0 0 25px rgba(52, 192, 141, 0.12);
 }
 
 /* Smooth anchor offsets for sticky header */
@@ -120,20 +120,20 @@ section[id] {
 }
 
 /* ============================================================
-   PREMIUM EDITORIAL THEME — warm ivory / obsidian / champagne
+   PREMIUM EDITORIAL THEME — mint ivory / black / emerald
    Smooth motion system: transform+opacity only, ease-out curves,
    spring-feel cubic-bezier(0.16,1,0.3,1). Reduced-motion rule
    above neutralises every animation here.
    ============================================================ */
 :root {
-  --premium-ivory: #F7F5F0;
-  --premium-cream: #EFECE5;
-  --premium-obsidian: #171717;
-  --premium-champagne: #C6A779;
-  --premium-champagne-soft: #E6D3AE;
-  --premium-taupe: #B6A99A;
-  --premium-stone: #A6A39D;
-  --premium-plum: #705665;
+  --premium-ivory: #F2F5F1;
+  --premium-cream: #E4F0E8;
+  --premium-obsidian: #0A0D0B;
+  --premium-emerald: #34C08D;
+  --premium-emerald-soft: #A7E8CC;
+  --premium-taupe: #9DB3A8;
+  --premium-stone: #93A69B;
+  --premium-plum: #1B4D3E;
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -150,7 +150,7 @@ section[id] {
 .aurora { animation: aurora-drift 18s ease-in-out infinite; will-change: transform; }
 .aurora-late { animation-duration: 24s; animation-delay: -9s; }
 
-/* Floating champagne particles */
+/* Floating emerald particles */
 @keyframes particle-float {
   0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.12; }
   50% { transform: translate3d(0, -40px, 0); opacity: 0.6; }
@@ -167,17 +167,17 @@ section[id] {
 /* Giant outlined watermark word */
 .premium-outline-text {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(198, 167, 121, 0.16);
+  -webkit-text-stroke: 1px rgba(52, 192, 141, 0.16);
 }
 
-/* Champagne shine sweeping through display text */
+/* Emerald shine sweeping through display text */
 @keyframes shine-sweep {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 .text-shine-premium {
-  background: linear-gradient(110deg, #F7F5F0 15%, #C6A779 38%, #E6D3AE 52%, #C6A779 66%, #F7F5F0 88%);
+  background: linear-gradient(110deg, #F2F5F1 15%, #34C08D 38%, #A7E8CC 52%, #34C08D 66%, #F2F5F1 88%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -215,22 +215,22 @@ a, button { -webkit-tap-highlight-color: transparent; }
 img { user-select: none; }
 
 /* ===== EDITORIAL REDESIGN v2 — alternating ivory/obsidian bands ===== */
-.editorial-ivory{background:linear-gradient(180deg,#F7F5F0,#EFECE5);color:#171717}
-.editorial-obsidian{background:radial-gradient(60rem 30rem at 85% 0%,rgba(198,167,121,.14),transparent 60%),linear-gradient(180deg,#171410,#100E0B);color:#F7F5F0}
-.editorial-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(198,167,121,.7),transparent);transform-origin:left}
+.editorial-ivory{background:linear-gradient(180deg,#F2F5F1,#E4F0E8);color:#0A0D0B}
+.editorial-obsidian{background:radial-gradient(60rem 30rem at 85% 0%,rgba(52,192,141,.14),transparent 60%),linear-gradient(180deg,#080B09,#050706);color:#F2F5F1}
+.editorial-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(52,192,141,.7),transparent);transform-origin:left}
 @keyframes editorial-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .editorial-marquee{animation:editorial-marquee 26s linear infinite;will-change:transform}
 .editorial-marquee:hover{animation-play-state:paused}
 .editorial-card{transition:transform .6s var(--ease-premium),box-shadow .6s var(--ease-premium),border-color .4s ease}
 .editorial-card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 30px 60px -20px rgba(23,20,16,.35)}
 .editorial-link{position:relative}
-.editorial-link::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:#C6A779;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-premium)}
+.editorial-link::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;background:#34C08D;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-premium)}
 .editorial-link:hover::after{transform:scaleX(1);transform-origin:left}
 @keyframes editorial-spin-slow{to{transform:rotate(360deg)}}
 .editorial-spin{animation:editorial-spin-slow 14s linear infinite}
 
 /* Glassmorphism + aurora techniques (inspired, original implementation) */
-.editorial-dots{background-image:radial-gradient(rgba(198,167,121,.16) 1px,transparent 1px);background-size:26px 26px}
+.editorial-dots{background-image:radial-gradient(rgba(52,192,141,.16) 1px,transparent 1px);background-size:26px 26px}
 .editorial-dots-light{background-image:radial-gradient(rgba(23,23,23,.10) 1px,transparent 1px);background-size:26px 26px}
 .editorial-card{position:relative;overflow:hidden}
 .editorial-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1.1s var(--ease-premium);pointer-events:none;z-index:1}
@@ -257,13 +257,44 @@ img { -webkit-user-drag: none; }
 
 /* Longer, silkier micro-transitions site-wide */
 a, button { transition-timing-function: var(--ease-premium); }
-::selection { background: #C6A779; color: #171310; }
+::selection { background: #34C08D; color: #060807; }
 
 /* Soft edge melt helpers for bands/marquee neighbours */
-.blend-to-obsidian { background: linear-gradient(180deg, transparent, #100E0B); }
-.blend-to-ivory { background: linear-gradient(180deg, transparent, #F7F5F0); }
+.blend-to-obsidian { background: linear-gradient(180deg, transparent, #050706); }
+.blend-to-ivory { background: linear-gradient(180deg, transparent, #F2F5F1); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .aurora, .particle, .editorial-float, .premium-marquee, .editorial-marquee { animation: none !important; }
 }
+
+/* ============================================================
+   BLACK + EMERALD — hover / touch / scroll micro-interactions
+   Every interactive element reacts: mouse hover (fine pointers),
+   tap press (touch), keyboard focus. Transform/opacity/filter
+   only; reduced-motion rule at top neutralises transitions.
+   ============================================================ */
+.fx-chip, .fx-chip-dark {
+  transition: background-color .35s var(--ease-premium), color .35s ease,
+    border-color .35s ease, box-shadow .45s var(--ease-premium);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-chip:hover {
+    background: #0B2E20; color: #A7E8CC; border-color: transparent;
+    box-shadow: 0 16px 32px -10px rgba(11,46,32,.6), 0 0 0 1px rgba(52,192,141,.35);
+  }
+  .fx-chip-dark:hover {
+    background: #34C08D; color: #04120B; border-color: transparent; font-weight: 700;
+    box-shadow: 0 14px 30px -10px rgba(52,192,141,.65);
+  }
+  a:not(.fx-row):hover, button:not(.fx-row):hover { filter: brightness(1.13); }
+  .editorial-card:hover, .glass-card:hover { border-color: rgba(52,192,141,.45); }
+}
+.fx-chip:active, .fx-chip-dark:active { filter: brightness(1.15); }
+a:not(.fx-row), button:not(.fx-row) { transition: filter .3s ease, background-color .35s ease, color .3s ease, border-color .35s ease, box-shadow .45s var(--ease-premium); }
+a:active, button:active { filter: brightness(.94); }
+.editorial-card:active, .glass-card:active { transform: translateY(-2px) scale(.995) translateZ(0); }
+.editorial-card:focus-within, .glass-card:focus-within { border-color: rgba(52,192,141,.55); }
+.fx-row { cursor: pointer; }
+.fx-row:focus-visible { outline: 2px solid #34C08D; outline-offset: -2px; }

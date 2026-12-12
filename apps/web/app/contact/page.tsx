@@ -13,7 +13,7 @@ export default function ContactPage() {
         <h1 className="mb-4 text-3xl font-bold sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
           Have something worth building?
         </h1>
-        <p className="mb-10 text-sm text-stone-400 sm:text-base">
+        <p className="mb-10 text-sm text-neutral-400 sm:text-base">
           Open to internships, collaborations, and conversations about interesting problems.
         </p>
         <ContactForm />

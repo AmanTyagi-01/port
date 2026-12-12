@@ -8,12 +8,12 @@ import { ThemeId } from "@/types/api";
 import { useShortcuts } from "./GlobalShortcuts";
 
 const THEME_ACCENTS: Record<ThemeId, string> = {
-  cyberRed: "#C97B6A",
-  auroraPurple: "#B6A99A",
-  emeraldMatrix: "#C6A779",
-  oceanBlue: "#9AA8B8",
-  midnightGold: "#D8BE96",
-  minimalWhite: "#9AA8B8",
+  cyberRed: "#2AA37C",
+  auroraPurple: "#9DB3A8",
+  emeraldMatrix: "#34C08D",
+  oceanBlue: "#8FB8A6",
+  midnightGold: "#7ED3AC",
+  minimalWhite: "#8FB8A6",
 };
 
 export const NAV_ITEMS = [
@@ -70,7 +70,7 @@ export function TopNav() {
                 key={item.href}
                 href={item.href}
                 className="text-sm font-medium transition-colors"
-                style={{ color: active ? accent : isLight ? "#6E675C" : "#A6A39D" }}
+                style={{ color: active ? accent : isLight ? "#5F7268" : "#93A69B" }}
               >
                 {item.label}
               </Link>
@@ -82,7 +82,7 @@ export function TopNav() {
           <button
             onClick={openPalette}
             className="hidden items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors sm:flex"
-            style={{ borderColor: isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.1)", color: "#8A857C" }}
+            style={{ borderColor: isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.1)", color: "#7E9186" }}
             aria-label="Open command palette"
           >
             <span>⌘K</span>
@@ -101,7 +101,7 @@ export function TopNav() {
             {themeMenuOpen && (
               <div
                 className="absolute right-0 top-12 w-56 rounded-xl border p-2 shadow-2xl"
-                style={{ background: isLight ? "#fff" : "#1B1712", borderColor: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)" }}
+                style={{ background: isLight ? "#fff" : "#0E130F", borderColor: isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)" }}
                 role="menu"
               >
                 {(Object.values(THEMES) as ThemeConfig[]).map((t) => (
@@ -117,10 +117,10 @@ export function TopNav() {
                   >
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: THEME_ACCENTS[t.id] }} />
                     <span className="flex flex-col">
-                      <span className="text-xs font-medium" style={{ color: isLight ? "#18181b" : "#EFECE5" }}>
+                      <span className="text-xs font-medium" style={{ color: isLight ? "#18181b" : "#E4F0E8" }}>
                         {t.label}
                       </span>
-                      <span className="text-[10px]" style={{ color: "#8A857C" }}>
+                      <span className="text-[10px]" style={{ color: "#7E9186" }}>
                         {t.sub}
                       </span>
                     </span>

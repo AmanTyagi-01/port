@@ -13,7 +13,7 @@ import {
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Pause, Play } from "lucide-react";
 
 /**
- * Premium editorial hero — warm ivory / obsidian / champagne.
+ * Premium editorial hero — mint ivory / black / emerald.
  * Full-page (100svh) auto-swiping project showcase: 3D tilt card stack,
  * per-letter 3D text flow, rotating role line, aurora + particle background,
  * marquee text flow, magnetic buttons, spring physics throughout.
@@ -25,7 +25,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
 
 const AUTOPLAY_MS = 4500;
 const EASE = [0.16, 1, 0.3, 1] as const;
-const CHAMPAGNE = "#C6A779";
+const EMERALD = "#34C08D";
 
 const projects = [
   {
@@ -41,7 +41,7 @@ const projects = [
       "https://raw.githubusercontent.com/AmanTyagi-01/styllo-ai-wardrobe-stylist/main/docs/screenshots/screen_today.png",
     alt: "Styllo daily outfit recommendation screen",
     github: "https://github.com/AmanTyagi-01/styllo-ai-wardrobe-stylist",
-    accent: "#C6A779",
+    accent: "#34C08D",
     position: "center 16%",
   },
   {
@@ -57,7 +57,7 @@ const projects = [
       "https://raw.githubusercontent.com/AmanTyagi-01/CareerSwipeAI/main/docs/screenshots/01_discover_jobs_swipe.png",
     alt: "CareerSwipe AI job discovery interface",
     github: "https://github.com/AmanTyagi-01/CareerSwipeAI",
-    accent: "#B6A99A",
+    accent: "#9DB3A8",
     position: "center 14%",
   },
   {
@@ -73,7 +73,7 @@ const projects = [
       "https://raw.githubusercontent.com/AmanTyagi-01/openintel/master/openintel/frontend/src/assets/hero.png",
     alt: "OpenIntel global intelligence dashboard",
     github: "https://github.com/AmanTyagi-01/openintel",
-    accent: "#A8B8B0",
+    accent: "#7FB89E",
     position: "center",
   },
   {
@@ -88,7 +88,7 @@ const projects = [
     image: "",
     alt: "Retail sales analysis charts",
     github: "https://github.com/AmanTyagi-01/retail-sales-analysis",
-    accent: "#D8BE96",
+    accent: "#7ED3AC",
     position: "center",
   },
 ];
@@ -149,8 +149,8 @@ function Magnetic({ href, children, primary = false }: {
       style={{ x, y }}
       className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-300 will-change-transform ${
         primary
-          ? "bg-[#C6A779] text-[#171310] hover:bg-[#D8BE96]"
-          : "border border-white/20 text-[#F7F5F0] hover:border-[#C6A779]/70 hover:text-[#E6D3AE]"
+          ? "bg-[#34C08D] text-[#060807] hover:bg-[#7ED3AC]"
+          : "border border-white/20 text-[#F2F5F1] hover:border-[#34C08D]/70 hover:text-[#A7E8CC]"
       }`}
     >
       {children}
@@ -172,7 +172,7 @@ function ProjectArt({ project }: { project: (typeof projects)[number] }) {
     );
   }
   return (
-    <div className="absolute inset-0 flex items-end justify-center gap-3 bg-gradient-to-br from-[#26201A] to-[#141210] p-10" role="img" aria-label={project.alt}>
+    <div className="absolute inset-0 flex items-end justify-center gap-3 bg-gradient-to-br from-[#161D18] to-[#060807] p-10" role="img" aria-label={project.alt}>
       {[42, 68, 54, 86, 63, 100, 78].map((h, i) => (
         <motion.span
           key={i}
@@ -288,7 +288,7 @@ export function ProjectFirstExperience() {
         if (e.key === "ArrowRight") next();
         if (e.key === "ArrowLeft") previous();
       }}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#141210] text-[#F7F5F0] outline-none"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#060807] text-[#F2F5F1] outline-none"
     >
       {/* ---- Background animation: aurora, particles, grain, watermark ---- */}
       <motion.div aria-hidden style={{ y: bgY }} className="pointer-events-none absolute inset-0 will-change-transform">
@@ -300,7 +300,7 @@ export function ProjectFirstExperience() {
         <div className="aurora aurora-late absolute bottom-[-20%] left-[-8%] h-[30rem] w-[30rem] rounded-full blur-3xl"
           style={{ background: "radial-gradient(circle, rgba(112,86,102,0.30), transparent 65%)" }} />
         {PARTICLES.map(([left, top, size, delay], i) => (
-          <span key={i} className="particle absolute rounded-full bg-[#E6D3AE]"
+          <span key={i} className="particle absolute rounded-full bg-[#A7E8CC]"
             style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDelay: `${delay}s` }} />
         ))}
         <div className="premium-grain absolute inset-0" />
@@ -326,8 +326,8 @@ export function ProjectFirstExperience() {
       <motion.div style={{ y: heroY, scale: heroScale, opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-5 pb-10 pt-24 will-change-transform sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-12 lg:pt-20">
         {/* Left: editorial copy */}
         <div>
-          <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#C6A779]">
-            <span className="h-px w-10 bg-[#C6A779]/70" />
+          <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#34C08D]">
+            <span className="h-px w-10 bg-[#34C08D]/70" />
             B.Tech CSE · Jaipur National University ’28
           </motion.p>
 
@@ -339,8 +339,8 @@ export function ProjectFirstExperience() {
             <FlowText text="products." delay={0.95} />
           </h1>
 
-          <motion.div {...fadeUp(1.15)} className="mt-7 flex h-7 items-center gap-3 text-lg text-[#EFECE5]">
-            <span className="text-[#A6A39D]">I’m a</span>
+          <motion.div {...fadeUp(1.15)} className="mt-7 flex h-7 items-center gap-3 text-lg text-[#E4F0E8]">
+            <span className="text-[#93A69B]">I’m a</span>
             <span className="relative inline-block min-w-[13.5rem] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -349,7 +349,7 @@ export function ProjectFirstExperience() {
                   animate={{ y: 0, rotateX: 0, opacity: 1 }}
                   exit={reduced ? undefined : { y: "-110%", rotateX: 60, opacity: 0 }}
                   transition={{ duration: 0.55, ease: EASE }}
-                  className="block font-medium text-[#E6D3AE]"
+                  className="block font-medium text-[#A7E8CC]"
                 >
                   {ROLES[role]}
                 </motion.span>
@@ -357,9 +357,9 @@ export function ProjectFirstExperience() {
             </span>
           </motion.div>
 
-          <motion.p {...fadeUp(1.25)} className="mt-4 max-w-xl leading-relaxed text-[#CFC9BC]">
-            Python Developer Intern at <span className="text-[#F7F5F0]">InternSpark</span> and Web Development
-            Intern at <span className="text-[#F7F5F0]">Thiranex</span> — crafting Flutter apps, full-stack
+          <motion.p {...fadeUp(1.25)} className="mt-4 max-w-xl leading-relaxed text-[#C4DCD0]">
+            Python Developer Intern at <span className="text-[#F2F5F1]">InternSpark</span> and Web Development
+            Intern at <span className="text-[#F2F5F1]">Thiranex</span> — crafting Flutter apps, full-stack
             products and AI-powered tools with care for every detail.
           </motion.p>
 
@@ -380,7 +380,7 @@ export function ProjectFirstExperience() {
                   whileHover={reduced ? undefined : { y: -3, rotate: -4 }}
                   whileTap={{ scale: 0.94 }}
                   transition={{ type: "spring", stiffness: 320, damping: 16 }}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-[#E4F0E8] transition-colors duration-300 hover:border-[#34C08D]/70 hover:text-[#A7E8CC]">
                   <Icon className="h-[18px] w-[18px]" />
                 </motion.a>
               ))}
@@ -395,7 +395,7 @@ export function ProjectFirstExperience() {
             const p = projects[(active + offset) % projects.length];
             return (
               <motion.div key={p.id} aria-hidden
-                className="absolute inset-0 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1E1913]"
+                className="absolute inset-0 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0D120E]"
                 animate={{
                   x: offset * 26, y: offset * 14, rotate: offset * 3.2,
                   scale: 1 - offset * 0.045, opacity: offset === 1 ? 0.55 : 0.3,
@@ -433,15 +433,15 @@ export function ProjectFirstExperience() {
                   else if (info.offset.x > 70 || info.velocity.x > 450) previous();
                   else setCycle((c) => c + 1); // resume autoplay after interaction
                 }}
-                className="relative aspect-[4/3.35] cursor-grab overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1E1913] shadow-[0_50px_110px_-30px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:aspect-[4/3]"
+                className="relative aspect-[4/3.35] cursor-grab overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0D120E] shadow-[0_50px_110px_-30px_rgba(0,0,0,0.85)] active:cursor-grabbing sm:aspect-[4/3]"
                 aria-live="polite"
               >
                 <ProjectArt project={project} />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#100D0A]/95 via-[#100D0A]/25 to-transparent" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#050706]/95 via-[#050706]/25 to-transparent" />
                 <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: glow }} />
 
                 <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6" style={{ transform: "translateZ(45px)" }}>
-                  <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#EFECE5] backdrop-blur">
+                  <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E4F0E8] backdrop-blur">
                     {project.category}
                   </span>
                   <span className="font-serif text-lg italic" style={{ color: project.accent }}>{project.number}</span>
@@ -468,7 +468,7 @@ export function ProjectFirstExperience() {
                     initial={reduced ? false : { opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.28, ease: EASE }}
-                    className="mt-3 hidden max-w-md text-sm leading-relaxed text-[#D8D2C6] sm:block"
+                    className="mt-3 hidden max-w-md text-sm leading-relaxed text-[#CBE3D4] sm:block"
                   >
                     {project.description}
                   </motion.p>
@@ -478,12 +478,12 @@ export function ProjectFirstExperience() {
                         initial={reduced ? false : { opacity: 0, y: 10, scale: 0.92 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ duration: 0.5, delay: 0.34 + i * 0.07, ease: EASE }}
-                        className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs text-[#EFECE5] backdrop-blur">
+                        className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs text-[#E4F0E8] backdrop-blur">
                         {s}
                       </motion.span>
                     ))}
                     <a href={project.github} target="_blank" rel="noopener noreferrer"
-                      className="group ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#E6D3AE] transition-colors hover:text-white">
+                      className="group ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#A7E8CC] transition-colors hover:text-white">
                       <Github className="h-4 w-4" /> View code
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </a>
@@ -495,8 +495,8 @@ export function ProjectFirstExperience() {
 
           {/* Controls: counter, progress bars, arrows, play/pause */}
           <div className="relative z-20 mt-7 flex items-center gap-5">
-            <span className="font-serif text-lg italic text-[#A6A39D]">
-              <span className="text-[#F7F5F0]">{project.number}</span> / 04
+            <span className="font-serif text-lg italic text-[#93A69B]">
+              <span className="text-[#F2F5F1]">{project.number}</span> / 04
             </span>
             <div className="flex flex-1 items-center gap-2" role="tablist" aria-label="Projects">
               {projects.map((p, i) => (
@@ -507,7 +507,7 @@ export function ProjectFirstExperience() {
                     i === active ? "bg-white/20" : "bg-white/10 group-hover:bg-white/30"}`}>
                     {i === active && (
                       <span key={cycle} className="premium-progress block h-full origin-left rounded-full"
-                        style={{ background: CHAMPAGNE, animationPlayState: autoplay ? "running" : "paused" }} />
+                        style={{ background: EMERALD, animationPlayState: autoplay ? "running" : "paused" }} />
                     )}
                   </span>
                 </button>
@@ -522,7 +522,7 @@ export function ProjectFirstExperience() {
                   whileHover={reduced ? undefined : { scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}
                   transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#EFECE5] transition-colors duration-300 hover:border-[#C6A779]/70 hover:text-[#E6D3AE]">
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#E4F0E8] transition-colors duration-300 hover:border-[#34C08D]/70 hover:text-[#A7E8CC]">
                   <Icon className="h-4 w-4" />
                 </motion.button>
               ))}
@@ -531,7 +531,7 @@ export function ProjectFirstExperience() {
                 title={autoplay ? "Pause" : "Play"}
                 whileHover={reduced ? undefined : { scale: 1.08 }} whileTap={{ scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C6A779]/60 bg-[#C6A779]/15 text-[#E6D3AE] backdrop-blur transition-colors duration-300 hover:bg-[#C6A779] hover:text-[#171310]">
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#34C08D]/60 bg-[#34C08D]/15 text-[#A7E8CC] backdrop-blur transition-colors duration-300 hover:bg-[#34C08D] hover:text-[#060807]">
                 {autoplay ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </motion.button>
             </div>
@@ -540,15 +540,15 @@ export function ProjectFirstExperience() {
       </motion.div>
 
       {/* Bottom blend into the next band — gradient melt, no hard cut */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-36 bg-gradient-to-b from-transparent to-[#100E0B]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-36 bg-gradient-to-b from-transparent to-[#050706]" />
 
       {/* ---- Marquee text flow ---- */}
       <motion.div {...fadeUp(1.5)} aria-hidden className="relative z-10 overflow-hidden border-t border-white/10 py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
         <div className="premium-marquee flex w-max items-center gap-8 pr-8">
           {[...MARQUEE, ...MARQUEE].map((item, i) => (
-            <span key={i} className="flex items-center gap-8 whitespace-nowrap font-serif text-xl italic text-[#8A857C]">
+            <span key={i} className="flex items-center gap-8 whitespace-nowrap font-serif text-xl italic text-[#7E9186]">
               {item}
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#C6A779]/80" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#34C08D]/80" />
             </span>
           ))}
         </div>

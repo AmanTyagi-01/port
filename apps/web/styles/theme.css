@@ -1,75 +1,75 @@
 /* ============================================================
-   PREMIUM THEME ENGINE — warm ivory / obsidian / champagne.
-   Every theme id is a warm editorial variant; no neon, no racing red.
+   PREMIUM THEME ENGINE — mint ivory / black / emerald.
+   Every theme id is a black/emerald variant; no neon, no racing red.
    ============================================================ */
 
 :root,
 [data-theme="emeraldMatrix"] {
-  --theme-accent: #C6A779;
-  --theme-accent-2: #E6D3AE;
-  --theme-glow: rgba(198, 167, 121, 0.32);
-  --theme-bg: #141210;
-  --theme-surface: #1B1712;
-  --theme-border: rgba(198, 167, 121, 0.16);
-  --theme-mode: "champagne";
+  --theme-accent: #34C08D;
+  --theme-accent-2: #A7E8CC;
+  --theme-glow: rgba(52, 192, 141, 0.32);
+  --theme-bg: #060807;
+  --theme-surface: #0E130F;
+  --theme-border: rgba(52, 192, 141, 0.16);
+  --theme-mode: "emerald";
 }
 
 [data-theme="cyberRed"] {
-  --theme-accent: #C98F6A;
-  --theme-accent-2: #E0A294;
-  --theme-glow: rgba(201, 143, 106, 0.32);
-  --theme-bg: #161210;
-  --theme-surface: #1E1813;
-  --theme-border: rgba(201, 143, 106, 0.16);
-  --theme-mode: "copper";
+  --theme-accent: #2AA37C;
+  --theme-accent-2: #8FD8B8;
+  --theme-glow: rgba(42, 163, 124, 0.32);
+  --theme-bg: #060807;
+  --theme-surface: #0F1511;
+  --theme-border: rgba(42, 163, 124, 0.16);
+  --theme-mode: "deep-emerald";
 }
 
 [data-theme="auroraPurple"] {
-  --theme-accent: #B6A99A;
-  --theme-accent-2: #705665;
-  --theme-glow: rgba(182, 169, 154, 0.30);
-  --theme-bg: #141216;
-  --theme-surface: #1C191F;
-  --theme-border: rgba(182, 169, 154, 0.16);
-  --theme-mode: "plum";
+  --theme-accent: #9DB3A8;
+  --theme-accent-2: #1B4D3E;
+  --theme-glow: rgba(157, 179, 168, 0.30);
+  --theme-bg: #060807;
+  --theme-surface: #0C100E;
+  --theme-border: rgba(157, 179, 168, 0.16);
+  --theme-mode: "forest";
 }
 
 [data-theme="oceanBlue"] {
-  --theme-accent: #A8B8B0;
-  --theme-accent-2: #9AA8B8;
-  --theme-glow: rgba(168, 184, 176, 0.28);
-  --theme-bg: #121614;
-  --theme-surface: #1A1E1B;
-  --theme-border: rgba(168, 184, 176, 0.16);
-  --theme-mode: "sage";
+  --theme-accent: #7FB89E;
+  --theme-accent-2: #8FB8A6;
+  --theme-glow: rgba(127, 184, 158, 0.28);
+  --theme-bg: #070908;
+  --theme-surface: #111713;
+  --theme-border: rgba(127, 184, 158, 0.16);
+  --theme-mode: "mint";
 }
 
 [data-theme="midnightGold"] {
-  --theme-accent: #D8BE96;
-  --theme-accent-2: #C6A779;
-  --theme-glow: rgba(216, 190, 150, 0.34);
-  --theme-bg: #161310;
-  --theme-surface: #201A13;
-  --theme-border: rgba(216, 190, 150, 0.18);
-  --theme-mode: "gold";
+  --theme-accent: #7ED3AC;
+  --theme-accent-2: #34C08D;
+  --theme-glow: rgba(126, 211, 172, 0.34);
+  --theme-bg: #070908;
+  --theme-surface: #101711;
+  --theme-border: rgba(126, 211, 172, 0.18);
+  --theme-mode: "bright-emerald";
 }
 
 [data-theme="minimalWhite"] {
-  --theme-accent: #A98B5F;
-  --theme-accent-2: #705665;
-  --theme-glow: rgba(169, 139, 95, 0.20);
-  --theme-bg: #F7F5F0;
-  --theme-mode: "ivory";
+  --theme-accent: #178A63;
+  --theme-accent-2: #1B4D3E;
+  --theme-glow: rgba(23, 138, 99, 0.20);
+  --theme-bg: #F2F5F1;
+  --theme-mode: "mint-light";
 }
 
 /* Light-mode text overrides — only minimalWhite flips to ivory. */
 [data-theme="minimalWhite"] body {
   background-color: var(--theme-bg);
-  color: #292929;
+  color: #1A211C;
 }
 
 [data-theme="minimalWhite"] .text-secondary {
-  color: #6E675C;
+  color: #5F7268;
 }
 
 body:not([data-theme="minimalWhite"]) .text-secondary {

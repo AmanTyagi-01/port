@@ -96,20 +96,20 @@ export function SiteHeader() {
             <span
               className="flex h-8 w-8 shrink-0 rotate-45 sm:h-9 sm:w-9 items-center justify-center rounded-[10px] font-mono text-xs font-bold text-black shadow-sm transition-all duration-500 group-hover:rotate-[135deg]"
               style={{
-                background: "var(--theme-accent, #C6A779)",
-                boxShadow: "0 0 12px var(--theme-glow, rgba(198, 167, 121, 0.35))",
+                background: "var(--theme-accent, #34C08D)",
+                boxShadow: "0 0 12px var(--theme-glow, rgba(52, 192, 141, 0.35))",
               }}
             >
               AT
             </span>
             <span className="leading-none">
               <span
-                className="block font-serif text-xl italic tracking-tight text-[#F7F5F0] mix-blend-difference transition-colors sm:text-2xl"
+                className="block font-serif text-xl italic tracking-tight text-[#F2F5F1] mix-blend-difference transition-colors sm:text-2xl"
                 style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}
               >
                 Aman Tyagi
               </span>
-              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#A6A39D] mix-blend-difference sm:block">
+              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#93A69B] mix-blend-difference sm:block">
                 Jaipur · Open to Remote
               </span>
             </span>
@@ -129,8 +129,8 @@ export function SiteHeader() {
                   aria-current={activeSection === id ? "true" : undefined}
                   className={`hidden rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 md:inline-block ${
                     activeSection === id
-                      ? "border-[#C6A779] bg-[#C6A779]/25 text-[#E6D3AE]"
-                      : "border-white/15 bg-[#171717]/60 text-[#EFECE5] hover:border-[#C6A779]/70 hover:text-[#E6D3AE]"
+                      ? "border-[#34C08D] bg-[#34C08D]/25 text-[#A7E8CC]"
+                      : "border-white/15 bg-[#0A0D0B]/60 text-[#E4F0E8] hover:border-[#34C08D]/70 hover:text-[#A7E8CC]"
                   }`}
                 >
                   {label}
@@ -140,16 +140,16 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => handleNavigate("contact")}
-              className="rounded-full bg-[#C6A779] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#171310] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8BE96]"
+              className="rounded-full bg-[#34C08D] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#060807] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7ED3AC]"
             >
               Contact
             </button>
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C6A779]/50 bg-[#171717]/70 text-[#E6D3AE] backdrop-blur-md transition-all duration-300 hover:bg-[#C6A779] hover:text-[#171717] md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#34C08D]/50 bg-[#0A0D0B]/70 text-[#A7E8CC] backdrop-blur-md transition-all duration-300 hover:bg-[#34C08D] hover:text-[#0A0D0B] md:hidden"
               style={{
-                borderColor: menuOpen ? "var(--theme-accent, #C6A779)" : undefined,
+                borderColor: menuOpen ? "var(--theme-accent, #34C08D)" : undefined,
               }}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}

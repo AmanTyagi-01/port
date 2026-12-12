@@ -6,7 +6,7 @@ export function ProjectsPreview({ projects }: { projects: Project[] }) {
   if (projects.length === 0) {
     return (
       <section className="px-5 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto max-w-[1400px] text-center text-sm text-stone-500">
+        <div className="mx-auto max-w-[1400px] text-center text-sm text-neutral-500">
           No projects published yet — check back soon, or visit{" "}
           <Link href="/projects" className="underline">
             the full projects page
@@ -45,7 +45,7 @@ export function ProjectsPreview({ projects }: { projects: Project[] }) {
                 {p.isFeatured && (
                   <div
                     className="absolute -right-px -top-px rounded-bl-lg px-3 py-1 text-[10px] font-mono"
-                    style={{ background: "var(--theme-accent)", color: "#141210" }}
+                    style={{ background: "var(--theme-accent)", color: "#060807" }}
                   >
                     FLAGSHIP
                   </div>
@@ -65,7 +65,7 @@ export function ProjectsPreview({ projects }: { projects: Project[] }) {
                   </div>
                 ) : (
                   <div
-                    className="mb-4 flex h-40 w-full items-center justify-center rounded-lg text-xs font-mono text-stone-600"
+                    className="mb-4 flex h-40 w-full items-center justify-center rounded-lg text-xs font-mono text-neutral-600"
                     style={{ background: "rgba(255,255,255,0.04)" }}
                   >
                     no preview yet
@@ -74,10 +74,10 @@ export function ProjectsPreview({ projects }: { projects: Project[] }) {
                 <h3 className="mb-1 text-xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                   {p.title}
                 </h3>
-                <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-stone-400">{p.description}</p>
+                <p className="mb-4 line-clamp-2 text-sm leading-relaxed text-neutral-400">{p.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {p.techStack.slice(0, 4).map((s) => (
-                    <span key={s} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] font-mono text-stone-300">
+                    <span key={s} className="rounded-md bg-white/[0.06] px-2.5 py-1 text-[11px] font-mono text-neutral-300">
                       {s}
                     </span>
                   ))}

@@ -18,7 +18,7 @@ export default async function GalleryPage() {
         </h1>
 
         {items.length === 0 ? (
-          <p className="text-sm text-stone-500">No gallery items published yet.</p>
+          <p className="text-sm text-neutral-500">No gallery items published yet.</p>
         ) : (
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
             {items.map((item, i) => (

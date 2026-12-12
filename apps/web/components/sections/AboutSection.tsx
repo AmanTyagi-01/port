@@ -18,26 +18,26 @@ export function AboutSection() {
       <FlowHeading text="a builder at heart." italicWord="builder" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16 grid gap-14 lg:grid-cols-12">
         <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="lg:col-span-5">
-          <p className="font-serif text-2xl leading-snug text-[#292929] sm:text-[1.7rem]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
+          <p className="font-serif text-2xl leading-snug text-[#1A211C] sm:text-[1.7rem]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
             I&apos;m a B.Tech Computer Science student who turns practical problems into
-            <em className="text-[#B08D57]"> thoughtful digital products</em> — across AI, mobile and full-stack development.
+            <em className="text-[#178A63]"> thoughtful digital products</em> — across AI, mobile and full-stack development.
           </p>
-          <p className="mt-6 leading-relaxed text-stone-600">
+          <p className="mt-6 leading-relaxed text-neutral-600">
             I learn best by building, testing and improving real applications. Every project here started as a
             question — can this be simpler, smarter, more human? — and became something people can actually use.
           </p>
-          <div className="mt-10 space-y-3 font-mono text-xs uppercase tracking-[0.2em] text-stone-500">
-            <p className="flex items-center gap-3"><MapPin className="h-4 w-4 text-[#B08D57]" /> Jaipur, India — open to remote</p>
-            <p className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-[#B08D57]" /> B.Tech CSE · 2024 — 2028</p>
-            <p className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-[#B08D57]" /> Open for internships</p>
+          <div className="mt-10 space-y-3 font-mono text-xs uppercase tracking-[0.2em] text-neutral-500">
+            <p className="flex items-center gap-3"><MapPin className="h-4 w-4 text-[#178A63]" /> Jaipur, India — open to remote</p>
+            <p className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-[#178A63]" /> B.Tech CSE · 2024 — 2028</p>
+            <p className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-[#178A63]" /> Open for internships</p>
           </div>
         </motion.div>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#171717]/10 lg:col-span-7">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#0A0D0B]/10 lg:col-span-7">
           {stats.map((s, i) => (
-            <motion.div key={s.label} {...fadeUp} transition={{ duration: 0.9, delay: i * 0.12, ease }} className="group bg-[#F7F5F0] p-8 transition-colors duration-500 hover:bg-[#171717] sm:p-10">
-              <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} className="font-serif text-5xl text-[#171717] transition-colors duration-500 group-hover:text-[#E6D3AE] sm:text-6xl" />
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[#B08D57]">{s.label}</p>
-              <p className="mt-1 text-sm text-stone-500 transition-colors duration-500 group-hover:text-stone-400">{s.sub}</p>
+            <motion.div key={s.label} {...fadeUp} transition={{ duration: 0.9, delay: i * 0.12, ease }} className="group bg-[#F2F5F1] p-8 transition-colors duration-500 hover:bg-[#0A0D0B] sm:p-10">
+              <Counter value={s.value} suffix={s.suffix} decimals={s.decimals ?? 0} className="font-serif text-5xl text-[#0A0D0B] transition-colors duration-500 group-hover:text-[#A7E8CC] sm:text-6xl" />
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[#178A63]">{s.label}</p>
+              <p className="mt-1 text-sm text-neutral-500 transition-colors duration-500 group-hover:text-neutral-400">{s.sub}</p>
             </motion.div>
           ))}
         </div>

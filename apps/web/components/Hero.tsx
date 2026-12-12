@@ -55,7 +55,7 @@ export function Hero({ githubProfile }: { githubProfile: GitHubProfile | null })
                 rel="noopener noreferrer"
                 className="text-secondary inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 font-mono text-xs transition-colors hover:opacity-80"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D8BE96]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#7ED3AC]" />
                 {githubProfile.publicRepos} public repos · {githubProfile.followers} followers
               </a>
             )}
@@ -94,19 +94,19 @@ export function Hero({ githubProfile }: { githubProfile: GitHubProfile | null })
             <Link
               href="/projects"
               className="rounded-lg px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.03]"
-              style={{ background: "var(--theme-accent)", color: "#141210" }}
+              style={{ background: "var(--theme-accent)", color: "#060807" }}
             >
               View Projects
             </Link>
             <Link
               href="/resume"
-              className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
+              className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-neutral-200"
             >
               Download Resume
             </Link>
             <Link
               href="/contact"
-              className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-stone-200"
+              className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-neutral-200"
             >
               Get in Touch
             </Link>

@@ -42,7 +42,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="flex flex-col w-full bg-[#100E0B] selection:bg-[#C6A779] selection:text-black">
+    <div className="flex flex-col w-full bg-[#050706] selection:bg-[#34C08D] selection:text-black">
       <ScrollProgress />
       {/* 01 — HOME / HERO */}
       <ProjectFirstExperience />

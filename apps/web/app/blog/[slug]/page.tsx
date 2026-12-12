@@ -43,12 +43,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <article className="px-5 pb-24 pt-32 sm:px-8 sm:pb-32">
       <div className="mx-auto max-w-[760px]">
         <Reveal>
-          <Link href="/blog" className="mb-6 inline-block text-sm text-stone-500 hover:text-stone-300">
+          <Link href="/blog" className="mb-6 inline-block text-sm text-neutral-500 hover:text-neutral-300">
             ← All posts
           </Link>
           <div className="mb-3 flex flex-wrap gap-2">
             {post.tags.map((t) => (
-              <span key={t} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-stone-400">
+              <span key={t} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-neutral-400">
                 {t}
               </span>
             ))}
@@ -56,10 +56,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <h1 className="mb-3 text-3xl font-bold sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
             {post.title}
           </h1>
-          <p className="mb-10 font-mono text-xs text-stone-500">
+          <p className="mb-10 font-mono text-xs text-neutral-500">
             {post.readTimeMinutes} min read · {post.views} views
           </p>
-          <div className="whitespace-pre-line text-sm leading-relaxed text-stone-300 sm:text-base">{post.content}</div>
+          <div className="whitespace-pre-line text-sm leading-relaxed text-neutral-300 sm:text-base">{post.content}</div>
         </Reveal>
       </div>
     </article>

@@ -28,13 +28,13 @@ function EducationItem({ edu, index }: { edu: Education; index: number }) {
       <Reveal delay={index * 60}>
         <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {edu.degree} <span className="text-stone-500">· {edu.institution}</span>
+            {edu.degree} <span className="text-neutral-500">· {edu.institution}</span>
           </h3>
-          <span className="font-mono text-xs text-stone-500">{formatDateRange(edu.startDate, edu.endDate, edu.isCurrent)}</span>
+          <span className="font-mono text-xs text-neutral-500">{formatDateRange(edu.startDate, edu.endDate, edu.isCurrent)}</span>
         </div>
-        {edu.fieldOfStudy && <p className="mb-2 text-xs uppercase tracking-wide text-stone-600">{edu.fieldOfStudy}</p>}
-        {edu.description && <p className="text-sm text-stone-400">{edu.description}</p>}
-        {edu.grade && <p className="mt-1 font-mono text-xs text-stone-500">Grade: {edu.grade}</p>}
+        {edu.fieldOfStudy && <p className="mb-2 text-xs uppercase tracking-wide text-neutral-600">{edu.fieldOfStudy}</p>}
+        {edu.description && <p className="text-sm text-neutral-400">{edu.description}</p>}
+        {edu.grade && <p className="mt-1 font-mono text-xs text-neutral-500">Grade: {edu.grade}</p>}
       </Reveal>
     </div>
   );

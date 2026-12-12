@@ -40,15 +40,15 @@ function TimelineItem({ exp, index }: { exp: Experience; index: number }) {
       <Reveal delay={index * 60}>
         <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-            {exp.role} <span className="text-stone-500">· {exp.company}</span>
+            {exp.role} <span className="text-neutral-500">· {exp.company}</span>
           </h3>
-          <span className="font-mono text-xs text-stone-500">{formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}</span>
+          <span className="font-mono text-xs text-neutral-500">{formatDateRange(exp.startDate, exp.endDate, exp.isCurrent)}</span>
         </div>
-        <p className="mb-3 text-xs uppercase tracking-wide text-stone-600">
+        <p className="mb-3 text-xs uppercase tracking-wide text-neutral-600">
           {exp.type.replace("-", " ")} {exp.location ? `· ${exp.location}` : ""}
         </p>
         {exp.responsibilities.length > 0 && (
-          <ul className="space-y-1.5 text-sm text-stone-400">
+          <ul className="space-y-1.5 text-sm text-neutral-400">
             {exp.responsibilities.map((r, i) => (
               <li key={i} className="flex gap-2">
                 <span style={{ color: "var(--theme-accent)" }}>—</span>
@@ -60,7 +60,7 @@ function TimelineItem({ exp, index }: { exp: Experience; index: number }) {
         {exp.techStack.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {exp.techStack.map((t) => (
-              <span key={t} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-stone-400">
+              <span key={t} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-neutral-400">
                 {t}
               </span>
             ))}

@@ -26,10 +26,10 @@ export function TerminalBoot() {
   return (
     <div
       className="max-w-md rounded-xl border px-5 py-4 font-mono text-[13px] leading-relaxed backdrop-blur-sm sm:text-sm"
-      style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.35)", color: "#EFECE5" }}
+      style={{ borderColor: "rgba(255,255,255,0.08)", background: "rgba(0,0,0,0.35)", color: "#E4F0E8" }}
     >
       {lines.slice(0, visible).map((l, i) => (
-        <div key={i} style={{ color: l.dim ? "#8A857C" : "var(--theme-accent)", opacity: 0, animation: "fadeIn 0.3s ease forwards" }}>
+        <div key={i} style={{ color: l.dim ? "#7E9186" : "var(--theme-accent)", opacity: 0, animation: "fadeIn 0.3s ease forwards" }}>
           {l.t}
         </div>
       ))}

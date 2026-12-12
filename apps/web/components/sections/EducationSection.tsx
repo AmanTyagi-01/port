@@ -10,32 +10,32 @@ export function EducationSection({ items: _items }: { items?: Education[] }) {
     <EditorialSection id="education" number="05" eyebrow="Education" tone="ivory">
       <FlowHeading text="The academic" italicWord="chapter" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-12">
-        <motion.article {...fadeUp} transition={{ duration: 0.9, ease }} className="editorial-card relative overflow-hidden rounded-[2rem] bg-[#171717] p-9 text-[#F7F5F0] sm:p-12 lg:col-span-8">
-          <div aria-hidden className="aurora absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C6A779]/25 blur-3xl" />
-          <p className="relative font-mono text-[11px] uppercase tracking-[0.35em] text-[#C6A779]">2024 — 2028 · Jaipur</p>
+        <motion.article {...fadeUp} transition={{ duration: 0.9, ease }} className="editorial-card relative overflow-hidden rounded-[2rem] bg-[#0A0D0B] p-9 text-[#F2F5F1] sm:p-12 lg:col-span-8">
+          <div aria-hidden className="aurora absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34C08D]/25 blur-3xl" />
+          <p className="relative font-mono text-[11px] uppercase tracking-[0.35em] text-[#34C08D]">2024 — 2028 · Jaipur</p>
           <h3 className="relative mt-6 font-serif text-4xl leading-tight sm:text-6xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
-            B.Tech, Computer<br /><em className="text-[#E6D3AE]">Science &amp; Engineering</em>
+            B.Tech, Computer<br /><em className="text-[#A7E8CC]">Science &amp; Engineering</em>
           </h3>
-          <p className="relative mt-6 text-xl text-stone-300">Jaipur National University</p>
-          <p className="relative mt-4 max-w-lg leading-relaxed text-stone-400">Data structures, algorithms, system architecture and neural networks — the theory beneath everything built above.</p>
+          <p className="relative mt-6 text-xl text-neutral-300">Jaipur National University</p>
+          <p className="relative mt-4 max-w-lg leading-relaxed text-neutral-400">Data structures, algorithms, system architecture and neural networks — the theory beneath everything built above.</p>
           <div className="relative mt-10 flex flex-wrap gap-2.5">
             {["Class 10 · 82%", "Class 12 · 72%"].map((chip) => (
-              <span key={chip} className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-stone-300">{chip}</span>
+              <span key={chip} className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-neutral-300">{chip}</span>
             ))}
           </div>
         </motion.article>
-        <motion.div {...fadeUp} transition={{ duration: 0.9, delay: 0.15, ease }} className="flex flex-col items-center justify-center rounded-[2rem] border border-[#171717]/12 bg-white/60 p-10 text-center lg:col-span-4">
+        <motion.div {...fadeUp} transition={{ duration: 0.9, delay: 0.15, ease }} className="flex flex-col items-center justify-center rounded-[2rem] border border-[#0A0D0B]/12 bg-white/60 p-10 text-center lg:col-span-4">
           <div className="relative flex h-44 w-44 items-center justify-center">
             <svg viewBox="0 0 120 120" className="editorial-spin absolute inset-0 h-full w-full">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#C6A779" strokeWidth="1.5" strokeDasharray="4 7" />
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#34C08D" strokeWidth="1.5" strokeDasharray="4 7" />
             </svg>
             <div>
-              <Counter value={7.3} decimals={1} className="font-serif text-6xl text-[#171717]" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#B08D57]">CGPA</p>
+              <Counter value={7.3} decimals={1} className="font-serif text-6xl text-[#0A0D0B]" />
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#178A63]">CGPA</p>
             </div>
           </div>
-          <p className="mt-8 font-serif text-2xl italic text-[#292929]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>Class of 2028</p>
-          <p className="mt-2 text-sm text-stone-500">Building in public, semester by semester.</p>
+          <p className="mt-8 font-serif text-2xl italic text-[#1A211C]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>Class of 2028</p>
+          <p className="mt-2 text-sm text-neutral-500">Building in public, semester by semester.</p>
         </motion.div>
       </div>
     </EditorialSection>

@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { useThemeStore } from "@/providers/theme-store";
 
 const THEME_ACCENTS: Record<string, { accent: string; accent2: string }> = {
-  cyberRed: { accent: "#C97B6A", accent2: "#E0A294" },
-  auroraPurple: { accent: "#B6A99A", accent2: "#A8B8B0" },
-  emeraldMatrix: { accent: "#C6A779", accent2: "#D8BE96" },
-  oceanBlue: { accent: "#9AA8B8", accent2: "#A8B8B0" },
-  midnightGold: { accent: "#D8BE96", accent2: "#C98F6A" },
-  minimalWhite: { accent: "#9AA8B8", accent2: "#B6A99A" },
+  cyberRed: { accent: "#2AA37C", accent2: "#8FD8B8" },
+  auroraPurple: { accent: "#9DB3A8", accent2: "#7FB89E" },
+  emeraldMatrix: { accent: "#34C08D", accent2: "#7ED3AC" },
+  oceanBlue: { accent: "#8FB8A6", accent2: "#7FB89E" },
+  midnightGold: { accent: "#7ED3AC", accent2: "#2AA37C" },
+  minimalWhite: { accent: "#8FB8A6", accent2: "#9DB3A8" },
 };
 
 const BOOT_STEPS = [
@@ -69,7 +69,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   return (
     <div
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 transition-opacity duration-500"
-      style={{ background: "#141210", opacity: exiting ? 0 : 1, pointerEvents: exiting ? "none" : "auto" }}
+      style={{ background: "#060807", opacity: exiting ? 0 : 1, pointerEvents: exiting ? "none" : "auto" }}
     >
       {!logoPhase ? (
         <div className="w-full max-w-sm">
@@ -78,7 +78,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
               <div
                 key={step}
                 className="flex items-center gap-2"
-                style={{ color: i === stepIdx ? colors.accent : "#6E675C", opacity: 0, animation: "fadeIn 0.25s ease forwards" }}
+                style={{ color: i === stepIdx ? colors.accent : "#5F7268", opacity: 0, animation: "fadeIn 0.25s ease forwards" }}
               >
                 <span>{i < stepIdx ? "✓" : "›"}</span>
                 <span>{step}</span>
@@ -91,7 +91,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
               style={{ width: `${progress}%`, background: `linear-gradient(90deg, ${colors.accent}, ${colors.accent2})` }}
             />
           </div>
-          <p className="mt-2 text-right font-mono text-[11px]" style={{ color: "#8A857C" }}>
+          <p className="mt-2 text-right font-mono text-[11px]" style={{ color: "#7E9186" }}>
             {Math.floor(progress)}%
           </p>
         </div>
@@ -100,7 +100,7 @@ export function LoadingScreen({ onComplete }: { onComplete: () => void }) {
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-heading)", color: "#fff" }}>
             AMAN<span style={{ color: colors.accent }}>.</span>TYAGI
           </h1>
-          <p className="mt-2 font-mono text-xs tracking-widest" style={{ color: "#8A857C" }}>
+          <p className="mt-2 font-mono text-xs tracking-widest" style={{ color: "#7E9186" }}>
             PORTFOLIO OS v3.0
           </p>
         </div>

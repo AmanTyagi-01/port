@@ -19,7 +19,7 @@ export function FlowHeading({ text, italicWord, className = "" }: { text: string
       {text.split(" ").map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
           <motion.span
-            className={`inline-block will-change-transform ${italicWord === word ? "italic text-[#B08D57]" : ""}`}
+            className={`inline-block will-change-transform ${italicWord === word ? "italic text-[#178A63]" : ""}`}
             initial={reduced ? false : { y: "110%", rotateX: -70, opacity: 0 }}
             whileInView={{ y: 0, rotateX: 0, opacity: 1 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -33,7 +33,7 @@ export function FlowHeading({ text, italicWord, className = "" }: { text: string
   );
 }
 
-const TONE_BG = { ivory: "#F7F5F0", obsidian: "#100E0B" } as const;
+const TONE_BG = { ivory: "#F2F5F1", obsidian: "#050706" } as const;
 
 /**
  * Numbered editorial section shell — alternating ivory / obsidian
@@ -65,21 +65,21 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
           style={{ background: `linear-gradient(180deg, ${TONE_BG[prev]} 0%, ${TONE_BG[prev]}00 100%)` }} />
       )}
       {dark ? (<>
-        <motion.div aria-hidden style={{ y: auroraY }} className="aurora pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#C6A779]/14 blur-3xl will-change-transform" />
-        <motion.div aria-hidden style={{ y: auroraY }} className="aurora aurora-late pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[#705665]/22 blur-3xl will-change-transform" />
+        <motion.div aria-hidden style={{ y: auroraY }} className="aurora pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#34C08D]/14 blur-3xl will-change-transform" />
+        <motion.div aria-hidden style={{ y: auroraY }} className="aurora aurora-late pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[#1B4D3E]/22 blur-3xl will-change-transform" />
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_50%_at_50%_40%,black,transparent)]" />
       </>) : (
         <div aria-hidden className="editorial-dots-light pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(55%_45%_at_80%_20%,black,transparent)]" />
       )}
       <motion.div aria-hidden style={{ y: watermarkY, fontFamily: "var(--font-serif, Georgia, serif)" }}
-        className={`pointer-events-none absolute -right-6 top-8 select-none font-serif text-[26vw] leading-none will-change-transform lg:text-[19rem] ${dark ? "text-white/[0.04]" : "text-[#171717]/[0.05]"}`}>{number}</motion.div>
+        className={`pointer-events-none absolute -right-6 top-8 select-none font-serif text-[26vw] leading-none will-change-transform lg:text-[19rem] ${dark ? "text-white/[0.04]" : "text-[#0A0D0B]/[0.05]"}`}>{number}</motion.div>
       <motion.div style={{ opacity: contentOpacity }} className="relative z-[2] mx-auto w-full max-w-[1300px]">
         <motion.div style={{ y: headerY }} className="will-change-transform">
           <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.85, ease }} className="mb-14 flex items-center gap-5">
-            <span className="font-mono text-xs tracking-[0.35em] text-[#B08D57]">{number}</span>
-            <span className={`font-mono text-[11px] uppercase tracking-[0.35em] ${dark ? "text-stone-400" : "text-stone-500"}`}>{eyebrow}</span>
+            <span className="font-mono text-xs tracking-[0.35em] text-[#178A63]">{number}</span>
+            <span className={`font-mono text-[11px] uppercase tracking-[0.35em] ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{eyebrow}</span>
             <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.3, ease }} className="editorial-rule flex-1" />
-            <motion.span whileInView={{ rotate: 225 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} className="h-2 w-2 bg-[#C6A779]" />
+            <motion.span whileInView={{ rotate: 225 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} className="h-2 w-2 bg-[#34C08D]" />
           </motion.div>
         </motion.div>
         {children}
@@ -111,14 +111,14 @@ export function MarqueeStrip({ items, dark = true }: { items: string[]; dark?: b
   });
   const row = [...items, ...items];
   return (
-    <div className={`overflow-hidden border-y py-5 ${dark ? "border-white/10 bg-[#100E0B] text-[#EFECE5]" : "border-[#171717]/10 bg-[#EFECE5] text-[#171717]"}`} aria-hidden>
+    <div className={`overflow-hidden border-y py-5 ${dark ? "border-white/10 bg-[#050706] text-[#E4F0E8]" : "border-[#0A0D0B]/10 bg-[#E4F0E8] text-[#0A0D0B]"}`} aria-hidden>
       <motion.div style={{ x }} className="flex w-max items-center gap-10 pr-10 will-change-transform">
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center gap-10">
             {row.map((item, i) => (
               <span key={`${half}-${i}`} className="flex items-center gap-10 whitespace-nowrap">
-                <span className={`font-serif text-2xl italic sm:text-3xl ${i % 2 ? "text-[#B08D57]" : ""}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{item}</span>
-                <span className="text-[#C6A779]">✦</span>
+                <span className={`font-serif text-2xl italic sm:text-3xl ${i % 2 ? "text-[#178A63]" : ""}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{item}</span>
+                <span className="text-[#34C08D]">✦</span>
               </span>
             ))}
           </div>
@@ -150,7 +150,7 @@ export function Magnetic({ children, className = "", strength = 0.3 }: { childre
   );
 }
 
-/** 3D tilt card with pointer-tracked champagne glow (spring-smoothed). */
+/** 3D tilt card with pointer-tracked emerald glow (spring-smoothed). */
 export function Tilt({ children, className = "", max = 6 }: { children: React.ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -159,7 +159,7 @@ export function Tilt({ children, className = "", max = 6 }: { children: React.Re
   const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), { stiffness: 130, damping: 17 });
   const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), { stiffness: 130, damping: 17 });
   const glow = useTransform([px, py], ([gx, gy]: number[]) =>
-    `radial-gradient(380px circle at ${gx * 100}% ${gy * 100}%, rgba(198,167,121,0.16), transparent 65%)`);
+    `radial-gradient(380px circle at ${gx * 100}% ${gy * 100}%, rgba(52,192,141,0.16), transparent 65%)`);
   return (
     <motion.div ref={ref} className={`relative will-change-transform ${className}`}
       style={{ rotateX: reduced ? 0 : rotateX, rotateY: reduced ? 0 : rotateY, transformStyle: "preserve-3d", transformPerspective: 1100 }}
@@ -201,7 +201,7 @@ export function Counter({ value, suffix = "", decimals = 0, className = "" }: { 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#B08D57] via-[#E6D3AE] to-[#C6A779]" />;
+  return <motion.div aria-hidden style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#178A63] via-[#A7E8CC] to-[#34C08D]" />;
 }
 
 export const fadeUp = {
@@ -220,3 +220,36 @@ export const staggerChild = {
   initial: { opacity: 0, y: 34, rotateX: 6, scale: 0.985 },
   whileInView: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { duration: 0.85, ease } },
 } as const;
+
+/**
+ * Scroll-centre activation for list rows/cards: fires `onActive`
+ * while the element crosses the middle band of the viewport, so on
+ * touch devices (no hover) scrolling up/down lights each row in
+ * turn exactly like hovering it with a mouse. The narrow centre
+ * margin means only ~one row is "centred" at a time.
+ */
+export function useCenterActive<T extends HTMLElement>(onActive: () => void) {
+  const ref = useRef<T>(null);
+  const centred = useInView(ref, { margin: "-42% 0px -42% 0px" });
+  const cb = useRef(onActive);
+  cb.current = onActive;
+  useEffect(() => { if (centred) cb.current(); }, [centred]);
+  return ref;
+}
+
+/**
+ * Background sweep fill for rows: a emerald wash that pours in
+ * from the left (spring scaleX) when `active`, with a soft accent
+ * glow at the leading edge. Transform/opacity only — no reflow.
+ */
+export function SweepFill({ active, accent = "#34C08D" }: { active: boolean; accent?: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.span aria-hidden
+      initial={false}
+      animate={{ scaleX: active ? 1 : 0, opacity: active ? 1 : 0 }}
+      transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 140, damping: 24, mass: 0.7 }}
+      className="pointer-events-none absolute inset-0 origin-left will-change-transform"
+      style={{ background: `linear-gradient(90deg, ${accent}2e 0%, ${accent}14 45%, transparent 92%)` }} />
+  );
+}
