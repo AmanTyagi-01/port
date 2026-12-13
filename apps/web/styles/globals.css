@@ -182,8 +182,6 @@ section[id] {
   100% { background-position: 0% 50%; }
 }
 .text-shine-premium {
-  background: linear-gradient(110deg, #F2F5F1 15%, #34C08D 38%, #A7E8CC 52%, #34C08D 66%, #F2F5F1 88%);
-  background-size: 220% auto;
   /* Solid emerald fallback FIRST: background-clip:text on a parent does
      not paint through transformed inline-block letter children in
      Chrome, which made the hero word 'intelligent' invisible. The
