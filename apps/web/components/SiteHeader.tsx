@@ -34,9 +34,28 @@ export function SiteHeader() {
       raf = 0;
       const probe = window.scrollY + window.innerHeight * 0.4;
       let current = "home";
+      // Every section maps to its nearest nav pill so exactly one
+      // pill is solid everywhere except the hero (none green).
+      const SECTION_TO_PILL: Record<string, string> = {
+        home: "home",
+        about: "about",
+        projects: "projects",
+        "live-render": "projects",
+        skills: "about",
+        experience: "experience",
+        education: "experience",
+        certificates: "experience",
+        resume: "experience",
+        blog: "experience",
+        github: "experience",
+        contact: "contact",
+      };
       document.querySelectorAll<HTMLElement>("section[data-section]").forEach((el) => {
         const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top <= probe) current = el.getAttribute("data-section") || current;
+        if (top <= probe) {
+          const id = el.getAttribute("data-section") || "";
+          current = SECTION_TO_PILL[id] ?? current;
+        }
       });
       setActiveSection((prev) => (prev === current ? prev : current));
     };
@@ -137,7 +156,7 @@ export function SiteHeader() {
               className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${
                 activeSection === "contact"
                   ? "border-transparent bg-[#34C08D] font-bold text-[#04120B] shadow-[0_8px_24px_-8px_rgba(52,192,141,0.9)]"
-                  : "border-[#34C08D]/60 bg-black/55 font-semibold text-[#A7E8CC] hover:border-[#34C08D] hover:bg-[#34C08D] hover:text-[#04120B]"
+                  : "border-white/25 bg-black/55 text-[#F2F5F1] hover:border-[#34C08D] hover:text-[#A7E8CC]"
               }`}
             >
               Contact

@@ -64,7 +64,7 @@ export default async function HomePage() {
       <BlogSection posts={blogRes?.items} />
 
       <GitHubSection profile={githubProfile} repos={githubRepos} />
-      <MarqueeStrip items={["Let's Talk", "tyagiaman202@gmail.com", "Jaipur", "Open to Remote"]} />
+      <MarqueeStrip items={["Let's Talk", "Open to Internships", "Jaipur", "Remote"]} />
 
       {/* 11 — CONTACT (Watermark 10) */}
       <ContactSection />

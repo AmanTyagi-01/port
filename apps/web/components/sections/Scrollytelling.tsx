@@ -58,19 +58,23 @@ export function Scrollytelling() {
   const fg = useTransform(p, [0, 0.38], ["#0A0D0B", "#F2F5F1"]);
   // Text rises through the mask; top edge of mask = the line. %-based
   // travel guarantees: visible at pin, fully vanished by ~90% scroll.
-  const textY = useTransform(p, [0, 0.9, 1], ["10%", "-112%", "-112%"]);
+  const textY = useTransform(p, [0, 0.95, 1], ["10%", "-112%", "-112%"]);
   const nameX = useTransform(p, [0, 1], ["2%", "-26%"]);
   const nodeScale = useTransform(p, [0, 0.5, 1], [1, 1.3, 1]);
   const nodeRotate = useTransform(p, [0, 1], [0, 270]);
   const glowScale = useTransform(p, [0, 1], [0.85, 1.25]);
   const glowOpacity = useTransform(p, [0, 0.38, 1], [0.35, 0.8, 1]);
-  const cap1 = useTransform(p, [0, 0.28, 0.38], [1, 1, 0]);
-  const cap2 = useTransform(p, [0.34, 0.44, 0.62, 0.72], [0, 1, 1, 0]);
-  const cap3 = useTransform(p, [0.66, 0.76, 0.88, 0.96], [0, 1, 1, 0]);
+  const cap1 = useTransform(p, [0, 0.3, 0.4], [1, 1, 0]);
+  const cap2 = useTransform(p, [0.36, 0.46, 0.66, 0.76], [0, 1, 1, 0]);
+  const cap3 = useTransform(p, [0.7, 0.8, 0.9, 0.95], [0, 1, 1, 0]);
   const caps = [cap1, cap2, cap3];
-  const endOpacity = useTransform(p, [0.7, 0.8], [0, 1]);
-  const endY = useTransform(p, [0.7, 0.8], [24, 0]);
-  const endScale = useTransform(p, [0.7, 0.8], [0.9, 1]);
+  // Caption card fully disappears once no caption is active — never
+  // an empty outlined box in the scene tail.
+  const capBoxOpacity = useTransform(p, [0.9, 0.95], [1, 0]);
+  const capBoxVisibility = useTransform(p, (v) => (v >= 0.95 ? "hidden" : "visible"));
+  const endOpacity = useTransform(p, [0.84, 0.92], [0, 1]);
+  const endY = useTransform(p, [0.84, 0.92], [24, 0]);
+  const endScale = useTransform(p, [0.84, 0.92], [0.9, 1]);
 
   if (reduced) {
     return (
@@ -95,7 +99,7 @@ export function Scrollytelling() {
 
   let idx = -1;
   return (
-    <section ref={ref} aria-label="Scrollytelling statement" className="relative h-[230vh]">
+    <section ref={ref} aria-label="Scrollytelling statement" className="relative h-[200vh]">
       <motion.div style={{ backgroundColor: bg, color: fg }} className="sticky top-0 h-[100svh] overflow-hidden">
         {/* ground: grid + aurora glow so no phase is an empty void */}
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(75%_65%_at_50%_45%,black,transparent)]" />
@@ -169,14 +173,15 @@ export function Scrollytelling() {
         </motion.div>
 
         {/* captions: dark-glass card, first one visible immediately */}
-        <div className="absolute bottom-[5%] right-5 z-20 h-[5.25rem] w-[min(18.5rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-10">
+        <motion.div style={{ opacity: capBoxOpacity, visibility: capBoxVisibility }}
+          className="absolute bottom-[5%] right-5 z-20 h-[5.25rem] w-[min(18.5rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-10">
           {CAPTIONS.map((text, i) => (
             <motion.p key={text} style={{ opacity: caps[i] }}
               className="absolute inset-0 flex items-center px-5 text-sm leading-relaxed text-[#E4F0E8]">
               {text}
             </motion.p>
           ))}
-        </div>
+        </motion.div>
 
         {/* scene progress rail */}
         <div aria-hidden className="absolute right-4 top-1/2 z-20 h-40 w-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-[#34C08D]/25 sm:right-6">
