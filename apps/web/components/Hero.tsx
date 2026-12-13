@@ -56,7 +56,7 @@ export function Hero({ githubProfile }: { githubProfile: GitHubProfile | null })
                 className="text-secondary inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 font-mono text-xs transition-colors hover:opacity-80"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#7ED3AC]" />
-                {githubProfile.publicRepos} public repos · {githubProfile.followers} followers
+                {githubProfile.publicRepos} public repos
               </a>
             )}
           </div>

@@ -31,10 +31,9 @@ export default async function GitHubDashboardPage() {
           </p>
         ) : (
           <>
-            <Reveal className="mt-8 grid gap-4 sm:grid-cols-3">
+            <Reveal className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
                 { label: "Public Repos", value: profile.publicRepos },
-                { label: "Followers", value: profile.followers },
                 { label: "Following", value: profile.following },
               ].map((stat) => (
                 <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">

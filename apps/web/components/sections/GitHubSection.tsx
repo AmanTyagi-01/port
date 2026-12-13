@@ -14,7 +14,6 @@ export function GitHubSection({ profile, repos }: { profile?: GitHubProfile | nu
         {profile && (
           <>
             <div><Counter value={profile.publicRepos} className="font-serif text-6xl text-[#0A0D0B]" /><p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-[#178A63]">Public repos</p></div>
-            <div><Counter value={profile.followers} className="font-serif text-6xl text-[#0A0D0B]" /><p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-[#178A63]">Followers</p></div>
           </>
         )}
         <motion.a {...fadeUp} transition={{ duration: 0.85, ease }} href="https://github.com/AmanTyagi-01" target="_blank" rel="noopener noreferrer" className="editorial-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#0A0D0B]">
