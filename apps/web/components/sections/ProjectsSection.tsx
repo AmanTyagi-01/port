@@ -26,7 +26,7 @@ function ProjectRow({ p, i, active, onActivate }: { p: ProjectItem; i: number; a
       transition={{ duration: 0.75, delay: i * 0.07, ease }}>
       <motion.button type="button"
         onMouseEnter={() => onActivate(i)} onFocus={() => onActivate(i)} onClick={() => onActivate(i)}
-        whileTap={reduced ? undefined : { scale: 0.985 }} aria-pressed={active}
+        whileTap={reduced ? undefined : { scale: 0.985 }} aria-pressed={active} data-cursor-label="View"
         className="fx-row group relative flex w-full items-center gap-4 overflow-hidden border-t border-white/10 px-3 py-7 text-left last:border-b sm:gap-5 sm:px-5">
         <SweepFill active={active} accent={p.accent} />
         <motion.span aria-hidden initial={false}

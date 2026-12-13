@@ -25,7 +25,11 @@ export function FlowHeading({ text, italicWord, className = "" }: { text: string
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.95, delay: i * 0.09, ease }}
           >
-            {word}&nbsp;
+            {word.split("").map((ch, ci) => (
+              <motion.span key={ci} className="inline-block will-change-transform"
+                whileHover={reduced ? undefined : { y: "-0.16em", rotate: ci % 2 ? 5 : -5, scale: 1.12, color: "#34C08D" }}
+                transition={{ type: "spring", stiffness: 380, damping: 14 }}>{ch}</motion.span>
+            ))}&nbsp;
           </motion.span>
         </span>
       ))}

@@ -10,6 +10,8 @@ import { ResumeSection } from "@/components/sections/ResumeSection";
 import { BlogSection } from "@/components/sections/BlogSection";
 import { GitHubSection } from "@/components/sections/GitHubSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { Scrollytelling } from "@/components/sections/Scrollytelling";
+import { RealTimeProjects } from "@/components/sections/RealTimeProjects";
 
 import { githubService } from "@/services/github.service";
 import { educationService } from "@/services/education.service";
@@ -47,9 +49,11 @@ export default async function HomePage() {
       {/* 01 — HOME / HERO */}
       <ProjectFirstExperience />
 
+      <Scrollytelling />
       <MarqueeStrip items={["Full-Stack Developer", "Flutter", "AI Products", "Data Stories", "Open to Internships"]} />
       <AboutSection />
       <ProjectsSection />
+      <RealTimeProjects />
       <MarqueeStrip dark={false} items={["Styllo", "CareerSwipe AI", "OpenIntel", "Retail Sales Analysis"]} />
 
       <SkillsSection grouped={skillsGrouped} />

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { LoadingScreen } from "./LoadingScreen";
 import { GenerativeBackground } from "./GenerativeBackground";
 import { CursorGlow } from "./CursorGlow";
+import { CustomCursor } from "./CustomCursor";
 import { SmoothScroll } from "./SmoothScroll";
 import { PageTransition } from "./PageTransition";
 import { SiteHeader } from "./SiteHeader";
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <SmoothScroll />
         <CursorGlow />
+        <CustomCursor />
         <SiteHeader />
         <main className="relative z-10"><PageTransition>{children}</PageTransition></main>
         {!isAdmin && <SiteFooter />}
