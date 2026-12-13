@@ -173,11 +173,28 @@ export function CertificatesSection({ items }: { items?: Certificate[] }) {
           <div className="absolute inset-0 bg-gradient-to-b from-[#050706]/72 via-[#050706]/38 to-[#050706]/78" />
         </div>
         <div className="relative z-10 px-2 py-10 sm:px-6">
-          <FlowHeading text="Proof of" italicWord="learning" className="text-5xl sm:text-7xl lg:text-8xl" />
+          <FlowHeading text="Proof of learning" italicWord="learning" className="text-5xl sm:text-7xl lg:text-8xl" />
           {list.length === 0 ? (
-            <motion.p {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-2xl border border-[#34C08D]/25 bg-[#04120B]/80 p-6 text-lg leading-relaxed text-[#D7E8DD] backdrop-blur-md">
-              Certifications are being curated — the projects and internships above are the real proof meanwhile.
-            </motion.p>
+            <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-[#34C08D]/30 bg-[#04120B]/85 p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#34C08D]/45 bg-[#34C08D]/10">
+                <Award className="h-7 w-7 text-[#34C08D]" />
+              </span>
+              <h3 className="mt-6 font-serif text-3xl italic text-[#F2F5F1]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
+                Curated, not padded.
+              </h3>
+              <p className="mt-3 leading-relaxed text-[#C9DCD0]">
+                Certificates are being verified before they go up here — nothing
+                unconfirmed gets listed. Meanwhile the real proof is above:
+                two internships and projects you can open and run.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {["InternSpark", "Thiranex", "OpenIntel", "Styllo", "CareerSwipe AI"].map((chip) => (
+                  <span key={chip} className="rounded-full border border-[#34C08D]/35 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7E8CC]">
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ) : (
             <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((cert, i) => (

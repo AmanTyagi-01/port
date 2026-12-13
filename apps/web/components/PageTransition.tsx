@@ -30,10 +30,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       )}
       <motion.div
         key={pathname}
-        initial={reduced ? false : { opacity: 0, y: 26, scale: 0.995, filter: "blur(6px)" }}
-        animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        initial={reduced ? false : { opacity: 0, y: 26 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-        style={{ willChange: "opacity, transform, filter" }}
       >
         {children}
       </motion.div>

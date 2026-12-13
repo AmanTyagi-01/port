@@ -8,7 +8,7 @@ export function EducationSection({ items: _items }: { items?: Education[] }) {
   // Verified record only — never overridden by stale backend data.
   return (
     <EditorialSection id="education" number="05" eyebrow="Education" tone="ivory">
-      <FlowHeading text="The academic" italicWord="chapter" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="The academic chapter" italicWord="chapter" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-12">
         <motion.article {...fadeUp} transition={{ duration: 0.9, ease }} className="editorial-card relative overflow-hidden rounded-[2rem] bg-[#0A0D0B] p-9 text-[#F2F5F1] sm:p-12 lg:col-span-8">
           <div aria-hidden className="aurora absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34C08D]/25 blur-3xl" />

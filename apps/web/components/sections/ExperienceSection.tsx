@@ -78,7 +78,7 @@ export function ExperienceSection({ items }: { items?: Experience[] }) {
   const [active, setActive] = useState(0);
   return (
     <EditorialSection id="experience" number="04" eyebrow="Experience" tone="obsidian">
-      <FlowHeading text="Where I've" italicWord="worked" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="Where I've worked" italicWord="worked" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div ref={ref} className="relative mt-20">
         <div className="absolute left-[7px] top-0 h-full w-px bg-white/10 sm:left-1/2" />
         <motion.div style={{ scaleY: lineScale }} className="absolute left-[7px] top-0 h-full w-px origin-top bg-gradient-to-b from-[#34C08D] to-[#1B4D3E] sm:left-1/2" />

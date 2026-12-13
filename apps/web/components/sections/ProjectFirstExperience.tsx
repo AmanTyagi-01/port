@@ -282,6 +282,7 @@ export function ProjectFirstExperience() {
     <section
       ref={sectionRef}
       id="home"
+      data-section="home"
       aria-label="Aman Tyagi — featured projects"
       tabIndex={0}
       onKeyDown={(e) => {

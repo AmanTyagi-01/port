@@ -10,11 +10,25 @@ export function BlogSection({ posts }: { posts?: BlogPost[] }) {
   const list = posts ?? [];
   return (
     <EditorialSection id="blog" number="08" eyebrow="Writing" tone="obsidian">
-      <FlowHeading text="Notes from" italicWord="building" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="Notes from building" italicWord="building" className="text-5xl sm:text-7xl lg:text-8xl" />
       {list.length === 0 ? (
-        <motion.p {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl text-lg text-neutral-400">
-          First essays are in draft — lessons from shipping Styllo, OpenIntel and everything in between.
-        </motion.p>
+        <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:p-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#34C08D]">In draft</p>
+          <h3 className="mt-4 font-serif text-3xl italic text-[#F2F5F1]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
+            First essays are being written.
+          </h3>
+          <p className="mt-3 leading-relaxed text-neutral-400">
+            Lessons from shipping real products — published here as soon as
+            they are ready, not before.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {["Building Styllo", "OpenIntel data pipelines", "Flutter in production"].map((chip) => (
+              <span key={chip} className="rounded-full border border-[#34C08D]/35 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7E8CC]">
+                {chip}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       ) : (
         <div className="mt-16">
           {list.map((post, i) => (

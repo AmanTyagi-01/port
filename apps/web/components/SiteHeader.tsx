@@ -6,21 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { MoreVertical } from "lucide-react";
 import { ThreeDotMenu } from "./ThreeDotMenu";
 import { scrollToSection } from "./SmoothScroll";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { motion } from "framer-motion";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
-  const [hidden, setHidden] = useState(false);
-  const reduced = useReducedMotion();
-  const { scrollY } = useScroll();
-  // Header glides away while scrolling down, floats back on scroll up.
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    if (reduced || menuOpen) { setHidden(false); return; }
-    setHidden((was) => (y > 420 && y > prev + 4 ? true : y < prev - 4 || y <= 420 ? false : was));
-  });
+  // Header is ALWAYS visible (no auto-hide on scroll down).
   const pathname = usePathname();
   const router = useRouter();
 
@@ -31,29 +23,32 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // IntersectionObserver for tracking active section on the single-page view
+  // Deterministic scrollspy: active = last section whose top has
+  // passed 40% of the viewport; hero => "home" (no pill lit).
+  // Single active state, recomputed on scroll/resize — no observer
+  // races leaving two pills green or CONTACT lit at the hero.
   useEffect(() => {
     if (pathname !== "/") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("data-section");
-            if (id) setActiveSection(id);
-          }
-        });
-      },
-      {
-        rootMargin: "-20% 0% -60% 0%",
-        threshold: 0,
-      }
-    );
-
-    const sectionElements = document.querySelectorAll("section[data-section]");
-    sectionElements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const probe = window.scrollY + window.innerHeight * 0.4;
+      let current = "home";
+      document.querySelectorAll<HTMLElement>("section[data-section]").forEach((el) => {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= probe) current = el.getAttribute("data-section") || current;
+      });
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, [pathname]);
 
   const handleNavigate = (sectionId: string) => {
@@ -67,9 +62,7 @@ export function SiteHeader() {
   return (
     <>
       <motion.header
-        animate={{ y: hidden ? "-110%" : "0%", opacity: hidden ? 0 : 1 }}
-        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 right-0 z-40 will-change-transform"
+        className="fixed top-0 left-0 right-0 z-40"
         style={{
           background: scrolled ? "rgba(5,10,8,0.84)" : "rgba(5,10,8,0.35)",
           backdropFilter: "blur(16px)",
@@ -140,7 +133,12 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => handleNavigate("contact")}
-              className="rounded-full bg-[#34C08D] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#060807] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7ED3AC]"
+              aria-current={activeSection === "contact" ? "true" : undefined}
+              className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${
+                activeSection === "contact"
+                  ? "border-transparent bg-[#34C08D] font-bold text-[#04120B] shadow-[0_8px_24px_-8px_rgba(52,192,141,0.9)]"
+                  : "border-[#34C08D]/60 bg-black/55 font-semibold text-[#A7E8CC] hover:border-[#34C08D] hover:bg-[#34C08D] hover:text-[#04120B]"
+              }`}
             >
               Contact
             </button>

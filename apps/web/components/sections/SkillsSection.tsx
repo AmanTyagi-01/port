@@ -64,7 +64,7 @@ export function SkillsSection({ grouped: _grouped }: { grouped?: SkillsGrouped }
   const [lit, setLit] = useState<string | null>(null);
   return (
     <EditorialSection id="skills" number="03" eyebrow="The toolkit" tone="ivory" blendFrom="ivory">
-      <FlowHeading text="Tools of the" italicWord="trade" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="Tools of the trade" italicWord="trade" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16">
         {groups.map((g, gi) => <SkillGroup key={g.name} g={g} gi={gi} lit={lit} setLit={setLit} />)}
       </div>

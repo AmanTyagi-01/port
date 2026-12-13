@@ -9,7 +9,7 @@ export function GitHubSection({ profile, repos }: { profile?: GitHubProfile | nu
   const topRepos = [...(repos ?? [])].sort((a, b) => (b.stargazersCount ?? 0) - (a.stargazersCount ?? 0)).slice(0, 6);
   return (
     <EditorialSection id="github" number="09" eyebrow="Open source" tone="ivory">
-      <FlowHeading text="Code in" italicWord="public" className="text-5xl sm:text-7xl lg:text-8xl" />
+      <FlowHeading text="Code in public" italicWord="public" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-14 flex flex-wrap items-end gap-x-16 gap-y-8">
         {profile && (
           <>

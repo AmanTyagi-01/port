@@ -42,7 +42,12 @@
 html {
   /* Lenis owns smooth scrolling; native smooth would judder against it */
   scroll-behavior: auto;
+  /* overflow-x: clip (NOT hidden) — hidden on an ancestor creates a
+     scroll container and breaks position:sticky pinning site-wide */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
+body { overflow-x: hidden; overflow-x: clip; }
 
 body {
   background-color: var(--color-bg);
@@ -179,12 +184,23 @@ section[id] {
 .text-shine-premium {
   background: linear-gradient(110deg, #F2F5F1 15%, #34C08D 38%, #A7E8CC 52%, #34C08D 66%, #F2F5F1 88%);
   background-size: 220% auto;
+  /* Solid emerald fallback FIRST: background-clip:text on a parent does
+     not paint through transformed inline-block letter children in
+     Chrome, which made the hero word 'intelligent' invisible. The
+     gradient is applied per-letter below; if clip is unsupported the
+     letters simply render solid emerald — never invisible. */
+  color: #34C08D;
+  text-shadow: 0 0 34px rgba(52,192,141,0.35);
+}
+.text-shine-premium span {
+  color: #34C08D;
+  background: linear-gradient(110deg, #7ED3AC 10%, #34C08D 45%, #A7E8CC 70%, #34C08D 95%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
   animation: shine-sweep 7s ease-in-out infinite;
 }
-.text-shine-premium span { color: transparent; }
 
 /* Slow Ken Burns zoom on project imagery */
 @keyframes premium-kenburns {

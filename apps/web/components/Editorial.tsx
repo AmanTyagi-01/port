@@ -7,22 +7,38 @@ import {
 
 export const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Per-word 3D flow reveal for big serif headings. */
+/**
+ * Per-word 3D flow reveal for big serif headings.
+ * VISIBLE BY DEFAULT: opacity is always 1 and words start only
+ * slightly offset, so a heading can never depend on an
+ * IntersectionObserver to be seen (the old y:110%/opacity:0 +
+ * whileInView version left most headings permanently blank in
+ * production). Reveal = transform-only, triggered by useInView
+ * amount 0.1 OR a 2.5s fallback timer, whichever comes first.
+ * Hover letter-wave retained.
+ */
 export function FlowHeading({ text, italicWord, className = "" }: { text: string; italicWord?: string; className?: string }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.1 });
+  const [fallback, setFallback] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setFallback(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
+  const shown = reduced || inView || fallback;
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const skewRaw = useTransform(velocity, [-1600, 0, 1600], [2.2, 0, -2.2]);
   const skewX = useSpring(skewRaw, { stiffness: 90, damping: 22, mass: 0.5 });
   return (
-    <motion.h2 className={`font-serif font-medium leading-[0.95] tracking-tight ${className}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)", perspective: 800, skewX: reduced ? 0 : skewX }}>
+    <motion.h2 ref={ref} className={`font-serif font-medium leading-[0.95] tracking-tight ${className}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)", perspective: 800, skewX: reduced ? 0 : skewX }}>
       {text.split(" ").map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+        <span key={i} className="inline-block pb-[0.12em] -mb-[0.12em] align-bottom">
           <motion.span
             className={`inline-block will-change-transform ${italicWord === word ? "italic text-[#178A63]" : ""}`}
-            initial={reduced ? false : { y: "110%", rotateX: -70, opacity: 0 }}
-            whileInView={{ y: 0, rotateX: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
+            initial={false}
+            animate={shown ? { y: 0, rotateX: 0, opacity: 1 } : { y: "0.32em", rotateX: -38, opacity: 1 }}
             transition={{ duration: 0.95, delay: i * 0.09, ease }}
           >
             {word.split("").map((ch, ci) => (
@@ -63,7 +79,7 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
   const contentOpacity = useTransform(smooth, [0, 0.16, 0.84, 1], reduced ? [1, 1, 1, 1] : [0.6, 1, 1, 0.75]);
   const prev = blendFrom ?? (dark ? "ivory" : "obsidian");
   return (
-    <section ref={ref} id={id} data-section={id} className={`relative overflow-hidden px-5 py-24 sm:px-10 sm:py-32 lg:px-16 ${dark ? "editorial-obsidian" : "editorial-ivory"}`}>
+    <section ref={ref} id={id} data-section={id} className={`relative overflow-x-clip px-5 py-24 sm:px-10 sm:py-32 lg:px-16 ${dark ? "editorial-obsidian" : "editorial-ivory"}`}>
       {prev !== tone && (
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-44 sm:h-56"
           style={{ background: `linear-gradient(180deg, ${TONE_BG[prev]} 0%, ${TONE_BG[prev]}00 100%)` }} />
@@ -79,12 +95,12 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
         className={`pointer-events-none absolute -right-6 top-8 select-none font-serif text-[26vw] leading-none will-change-transform lg:text-[19rem] ${dark ? "text-white/[0.04]" : "text-[#0A0D0B]/[0.05]"}`}>{number}</motion.div>
       <motion.div style={{ opacity: contentOpacity }} className="relative z-[2] mx-auto w-full max-w-[1300px]">
         <motion.div style={{ y: headerY }} className="will-change-transform">
-          <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.85, ease }} className="mb-14 flex items-center gap-5">
+          <div className="mb-14 flex items-center gap-5">
             <span className="font-mono text-xs tracking-[0.35em] text-[#178A63]">{number}</span>
             <span className={`font-mono text-[11px] uppercase tracking-[0.35em] ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{eyebrow}</span>
-            <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.3, ease }} className="editorial-rule flex-1" />
+            <motion.span initial={{ scaleX: 0.35 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.3, ease }} className="editorial-rule flex-1" />
             <motion.span whileInView={{ rotate: 225 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} className="h-2 w-2 bg-[#34C08D]" />
-          </motion.div>
+          </div>
         </motion.div>
         {children}
       </motion.div>
@@ -211,7 +227,7 @@ export function ScrollProgress() {
 export const fadeUp = {
   initial: { opacity: 0, y: 40, rotateX: 5 },
   whileInView: { opacity: 1, y: 0, rotateX: 0 },
-  viewport: { once: true, margin: "-60px" },
+  viewport: { once: true, amount: 0.05 },
 } as const;
 
 /** Stagger container/child pair for grid reveals. */

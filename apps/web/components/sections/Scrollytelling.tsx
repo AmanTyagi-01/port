@@ -66,10 +66,11 @@ export function Scrollytelling() {
   const glowOpacity = useTransform(p, [0, 0.38, 1], [0.35, 0.8, 1]);
   const cap1 = useTransform(p, [0, 0.28, 0.38], [1, 1, 0]);
   const cap2 = useTransform(p, [0.34, 0.44, 0.62, 0.72], [0, 1, 1, 0]);
-  const cap3 = useTransform(p, [0.68, 0.78, 1], [0, 1, 1]);
+  const cap3 = useTransform(p, [0.66, 0.76, 0.88, 0.96], [0, 1, 1, 0]);
   const caps = [cap1, cap2, cap3];
-  const endOpacity = useTransform(p, [0.8, 0.92], [0, 1]);
-  const endY = useTransform(p, [0.8, 0.92], [24, 0]);
+  const endOpacity = useTransform(p, [0.7, 0.8], [0, 1]);
+  const endY = useTransform(p, [0.7, 0.8], [24, 0]);
+  const endScale = useTransform(p, [0.7, 0.8], [0.9, 1]);
 
   if (reduced) {
     return (
@@ -94,7 +95,7 @@ export function Scrollytelling() {
 
   let idx = -1;
   return (
-    <section ref={ref} aria-label="Scrollytelling statement" className="relative h-[260vh]">
+    <section ref={ref} aria-label="Scrollytelling statement" className="relative h-[230vh]">
       <motion.div style={{ backgroundColor: bg, color: fg }} className="sticky top-0 h-[100svh] overflow-hidden">
         {/* ground: grid + aurora glow so no phase is an empty void */}
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(75%_65%_at_50%_45%,black,transparent)]" />
@@ -144,7 +145,7 @@ export function Scrollytelling() {
             style={{
               y: textY,
               fontFamily: "var(--font-serif, Georgia, serif)",
-              fontSize: "clamp(2.75rem, 9.5vw, 7.25rem)",
+              fontSize: "clamp(2.75rem, 8.6vw, 6.75rem)",
             }}
             className="px-5 pt-[4vh] font-serif font-medium leading-[1.02] tracking-tight will-change-transform sm:px-10"
           >
@@ -160,7 +161,7 @@ export function Scrollytelling() {
         </div>
 
         {/* end pill: appears once the words have vanished under the line */}
-        <motion.div aria-hidden style={{ opacity: endOpacity, y: endY, x: "-50%" }}
+        <motion.div aria-hidden style={{ opacity: endOpacity, y: endY, scale: endScale, x: "-50%" }}
           className="absolute left-1/2 top-[40%] z-20">
           <span className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#34C08D] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#04120B] shadow-[0_16px_40px_-10px_rgba(52,192,141,0.8)]">
             Projects below — rendered live ↓
@@ -168,7 +169,7 @@ export function Scrollytelling() {
         </motion.div>
 
         {/* captions: dark-glass card, first one visible immediately */}
-        <div className="absolute bottom-[6%] left-5 z-20 h-[5.75rem] w-[min(21rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:left-10">
+        <div className="absolute bottom-[5%] right-5 z-20 h-[5.25rem] w-[min(18.5rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-10">
           {CAPTIONS.map((text, i) => (
             <motion.p key={text} style={{ opacity: caps[i] }}
               className="absolute inset-0 flex items-center px-5 text-sm leading-relaxed text-[#E4F0E8]">
