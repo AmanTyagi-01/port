@@ -60,7 +60,7 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
   const watermarkY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [90, -90]);
   const auroraY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [60, -60]);
   const headerY = useTransform(smooth, [0, 0.5, 1], reduced ? [0, 0, 0] : [26, 0, -18]);
-  const contentOpacity = useTransform(smooth, [0, 0.16, 0.84, 1], reduced ? [1, 1, 1, 1] : [0.25, 1, 1, 0.4]);
+  const contentOpacity = useTransform(smooth, [0, 0.16, 0.84, 1], reduced ? [1, 1, 1, 1] : [0.6, 1, 1, 0.75]);
   const prev = blendFrom ?? (dark ? "ivory" : "obsidian");
   return (
     <section ref={ref} id={id} data-section={id} className={`relative overflow-hidden px-5 py-24 sm:px-10 sm:py-32 lg:px-16 ${dark ? "editorial-obsidian" : "editorial-ivory"}`}>

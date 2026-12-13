@@ -71,12 +71,12 @@ export function SiteHeader() {
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-0 left-0 right-0 z-40 will-change-transform"
         style={{
-          background: scrolled ? "rgba(247,245,240,0.82)" : "transparent",
-          backdropFilter: scrolled ? "blur(16px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
+          background: scrolled ? "rgba(5,10,8,0.84)" : "rgba(5,10,8,0.35)",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
           transition: "background-color 0.7s ease, border-color 0.7s ease, backdrop-filter 0.7s ease",
           borderBottom: scrolled
-            ? "1px solid rgba(23,23,23,0.08)"
+            ? "1px solid rgba(52,192,141,0.22)"
             : "1px solid transparent",
         }}
       >
@@ -104,12 +104,12 @@ export function SiteHeader() {
             </span>
             <span className="leading-none">
               <span
-                className="block font-serif text-xl italic tracking-tight text-[#F2F5F1] mix-blend-difference transition-colors sm:text-2xl"
+                className="block font-serif text-xl italic tracking-tight text-[#F2F5F1] transition-colors sm:text-2xl"
                 style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}
               >
                 Aman Tyagi
               </span>
-              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#93A69B] mix-blend-difference sm:block">
+              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.22em] text-[#A7E8CC]/85 sm:block">
                 Jaipur · Open to Remote
               </span>
             </span>
@@ -129,8 +129,8 @@ export function SiteHeader() {
                   aria-current={activeSection === id ? "true" : undefined}
                   className={`hidden rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 md:inline-block ${
                     activeSection === id
-                      ? "border-[#34C08D] bg-[#34C08D]/25 text-[#A7E8CC]"
-                      : "border-white/15 bg-[#0A0D0B]/60 text-[#E4F0E8] hover:border-[#34C08D]/70 hover:text-[#A7E8CC]"
+                      ? "border-transparent bg-[#34C08D] font-bold text-[#04120B] shadow-[0_8px_24px_-8px_rgba(52,192,141,0.9)]"
+                      : "border-white/25 bg-black/55 text-[#F2F5F1] hover:border-[#34C08D] hover:text-[#A7E8CC]"
                   }`}
                 >
                   {label}
