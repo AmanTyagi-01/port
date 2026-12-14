@@ -46,7 +46,9 @@ export function GenerativeBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    // PERF: fixed full-screen canvas behind opaque sections — render
+    // at DPR 1 and ~30fps, pause when tab hidden. Was full DPR, 60fps, always.
+    const dpr = 1;
     let w = (canvas.width = canvas.offsetWidth * dpr);
     let h = (canvas.height = canvas.offsetHeight * dpr);
 
@@ -60,7 +62,7 @@ export function GenerativeBackground() {
     const colors = THEME_COLORS[themeId];
     const accentRGB = hexToRgb(colors.accent);
     const accent2RGB = hexToRgb(colors.accent2);
-    const count = mode === "minimal" ? 26 : mode === "matrix" ? 80 : 60;
+    const count = mode === "minimal" ? 16 : mode === "matrix" ? 40 : 30;
 
     type BinaryParticle = { x: number; y: number; speed: number; char: string; size: number; opacity: number; flipTimer: number };
     type MatrixCol = { x: number; y: number; speed: number; len: number; chars: string[] };
@@ -113,7 +115,7 @@ export function GenerativeBackground() {
       }));
       decodeStart = performance.now() + DECODE_DELAY_MS;
     } else if (mode === "matrix") {
-      const cols = Math.floor(w / 18);
+      const cols = Math.floor(w / 30);
       matrixCols = Array.from({ length: cols }, (_, i) => ({
         x: i * 18,
         y: Math.random() * h - h,
@@ -192,8 +194,6 @@ export function GenerativeBackground() {
             alpha = Math.max(0, Math.min(1, alpha));
 
             ctx.save();
-            ctx.shadowColor = colors.accent;
-            ctx.shadowBlur = 14 * alpha * dpr;
             decodeCells.forEach((c) => {
               c.flipTimer -= 1;
               if (c.flipTimer <= 0 && alpha < 0.98) {
@@ -234,12 +234,6 @@ export function GenerativeBackground() {
           ctx.fillStyle = rgba(t % 200 < 100 ? accentRGB : accent2RGB, p.opacity);
           ctx.fill();
         });
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, rgba(accentRGB, 0.05));
-        grad.addColorStop(0.5, rgba(accent2RGB, 0.04));
-        grad.addColorStop(1, rgba(accentRGB, 0.05));
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
       } else if (mode === "ocean") {
         oceanWaves.forEach((wave, i) => {
           ctx.beginPath();
@@ -276,12 +270,19 @@ export function GenerativeBackground() {
         });
       }
 
-      if (!reducedMotion) {
-        rafRef.current = requestAnimationFrame(draw);
-      }
     }
 
-    draw();
+    // ~30fps throttle + hidden-tab pause: this layer is ambient,
+    // half rate is invisible and halves its CPU/GPU cost.
+    let last = 0;
+    const loop = (now: number) => {
+      rafRef.current = requestAnimationFrame(loop);
+      if (document.hidden || now - last < 33) return;
+      last = now;
+      draw();
+    };
+    if (reducedMotion) draw();
+    else rafRef.current = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener("resize", onResize);

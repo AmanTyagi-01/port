@@ -20,8 +20,8 @@ function ProjectRow({ p, i, active, onActivate }: { p: ProjectItem; i: number; a
   const ref = useCenterActive<HTMLDivElement>(() => onActivate(i));
   return (
     <motion.div ref={ref}
-      initial={reduced ? false : { opacity: 0, x: -44, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+      initial={reduced ? false : { opacity: 0, x: -44 }}
+      whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: false, amount: 0.55 }}
       transition={{ duration: 0.75, delay: i * 0.07, ease }}>
       <motion.button type="button"
@@ -85,9 +85,9 @@ export function ProjectsSection({ projects: _apiProjects }: { projects?: Project
           </motion.a>
         </div>
         <div className="lg:col-span-5">
-          <Tilt max={5} className="sticky top-28"><div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:p-10">
+          <Tilt max={5} className="sticky top-28"><div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 sm:p-10">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div key={active} initial={{ opacity: 0, y: 36, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -24, rotateX: -6, filter: "blur(4px)" }} transition={{ duration: 0.5, ease }}>
+              <motion.div key={active} initial={{ opacity: 0, y: 36, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -24, rotateX: -6 }} transition={{ duration: 0.5, ease }}>
                 <span className="inline-block rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em]" style={{ borderColor: projects[active].accent, color: projects[active].accent }}>{projects[active].status}</span>
                 <h3 className="mt-6 font-serif text-4xl italic sm:text-5xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{projects[active].title}</h3>
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">{projects[active].stack}</p>

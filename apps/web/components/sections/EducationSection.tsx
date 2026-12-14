@@ -11,7 +11,7 @@ export function EducationSection({ items: _items }: { items?: Education[] }) {
       <FlowHeading text="The academic chapter" italicWord="chapter" className="text-5xl sm:text-7xl lg:text-8xl" />
       <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-12">
         <motion.article {...fadeUp} transition={{ duration: 0.9, ease }} className="editorial-card relative overflow-hidden rounded-[2rem] bg-[#0A0D0B] p-9 text-[#F2F5F1] sm:p-12 lg:col-span-8">
-          <div aria-hidden className="aurora absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#34C08D]/25 blur-3xl" />
+          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,192,141,0.25)_0%,transparent_65%)]" />
           <p className="relative font-mono text-[11px] uppercase tracking-[0.35em] text-[#34C08D]">2024 — 2028 · Jaipur</p>
           <h3 className="relative mt-6 font-serif text-4xl leading-tight sm:text-6xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
             B.Tech, Computer<br /><em className="text-[#A7E8CC]">Science &amp; Engineering</em>

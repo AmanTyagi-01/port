@@ -29,14 +29,14 @@ function JobCard({ job, i, active, onActivate }: { job: Job; i: number; active: 
         transition={{ type: "spring", stiffness: 200, damping: 16 }}
         className={`absolute top-3 h-[15px] w-[15px] border-2 transition-colors duration-500 ${active ? "border-[#A7E8CC] bg-[#34C08D] shadow-[0_0_22px_rgba(52,192,141,0.7)]" : "border-[#34C08D] bg-[#060807]"} ${i % 2 ? "left-0 sm:-left-[8px]" : "left-0 sm:left-auto sm:-right-[8px]"}`} />
       <motion.div className="ml-10 w-full sm:ml-0"
-        initial={reduced ? false : { opacity: 0, x: i % 2 ? 56 : -56, filter: "blur(6px)" }}
-        whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+        initial={reduced ? false : { opacity: 0, x: i % 2 ? 56 : -56 }}
+        whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: false, amount: 0.35 }}
         transition={{ duration: 0.9, ease }}
         onMouseEnter={() => onActivate(i)}>
         <Tilt max={4}>
           <motion.article whileTap={reduced ? undefined : { scale: 0.99 }}
-            className={`editorial-card w-full rounded-[1.75rem] border bg-white/[0.03] p-8 backdrop-blur-xl transition-all duration-500 sm:p-10 ${active ? "border-[#34C08D]/55 shadow-[0_30px_70px_-24px_rgba(52,192,141,0.4)]" : "border-white/10"}`}>
+            className={`editorial-card w-full rounded-[1.75rem] border bg-white/[0.03] p-8 transition-all duration-500 sm:p-10 ${active ? "border-[#34C08D]/55 shadow-[0_30px_70px_-24px_rgba(52,192,141,0.4)]" : "border-white/10"}`}>
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#34C08D]">{job.period}</p>
             <h3 className={`mt-4 origin-left font-serif text-3xl italic transition-all duration-500 sm:text-4xl ${active ? "scale-[1.03] text-[#A7E8CC]" : ""}`}
               style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{job.company}</h3>

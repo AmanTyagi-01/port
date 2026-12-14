@@ -32,16 +32,31 @@ const PROJECTS = [
 ] as const;
 type Pid = (typeof PROJECTS)[number]["id"];
 
+// PERF: static backdrop (gradient + ~600-dot grid) pre-rendered once
+// per resize to an offscreen canvas; each frame is one drawImage with
+// a small pointer-parallax offset instead of 600 arc fills.
+let backdrop: HTMLCanvasElement | null = null;
+function makeBackdrop(w: number, h: number, dpr: number) {
+  backdrop = document.createElement("canvas");
+  backdrop.width = Math.max(1, (w + 32) * dpr);
+  backdrop.height = Math.max(1, (h + 24) * dpr);
+  const b = backdrop.getContext("2d");
+  if (!b) return;
+  b.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bg = b.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#0B120D"); bg.addColorStop(1, "#050706");
+  b.fillStyle = bg; b.fillRect(0, 0, w + 32, h + 24);
+  b.fillStyle = "rgba(52,192,141,0.16)";
+  for (let x = 24; x < w + 32; x += 34) for (let y = 24; y < h + 24; y += 34) {
+    b.beginPath(); b.arc(x, y, 1.3, 0, Math.PI * 2); b.fill();
+  }
+}
+
 function draw(ctx: CanvasRenderingContext2D, id: Pid, w: number, h: number, t: number, mx: number, my: number, accent: string) {
   ctx.clearRect(0, 0, w, h);
-  const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "#0B120D"); bg.addColorStop(1, "#050706");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-  // dotted grid (parallax toward pointer)
-  ctx.fillStyle = "rgba(52,192,141,0.16)";
-  const ox = (mx - 0.5) * 14, oy = (my - 0.5) * 10;
-  for (let x = 24; x < w; x += 34) for (let y = 24; y < h; y += 34) {
-    ctx.beginPath(); ctx.arc(x + ox, y + oy, 1.3, 0, Math.PI * 2); ctx.fill();
+  if (backdrop) {
+    const ox = (mx - 0.5) * 14 - 16, oy = (my - 0.5) * 10 - 12;
+    ctx.drawImage(backdrop, ox, oy, w + 32, h + 24);
   }
   ctx.lineWidth = 1.6;
   if (id === "openintel") {
@@ -95,9 +110,7 @@ function draw(ctx: CanvasRenderingContext2D, id: Pid, w: number, h: number, t: n
     for (let i = 0; i < 8; i++) {
       const frac = 0.3 + 0.55 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 0.9)) * (0.55 + i / 14);
       const bh = frac * h * 0.58, x = left + 14 + i * bw;
-      const g = ctx.createLinearGradient(0, base - bh, 0, base);
-      g.addColorStop(0, accent); g.addColorStop(1, accent + "33");
-      ctx.fillStyle = g;
+      ctx.fillStyle = accent + "CC";
       ctx.beginPath(); ctx.roundRect(x, base - bh, bw * 0.58, bh, 6); ctx.fill();
       tops.push([x + bw * 0.29, base - bh - 8]);
     }
@@ -141,26 +154,35 @@ export function RealTimeProjects() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    let raf = 0; let w = 0; let h = 0;
+    let raf = 0; let w = 0; let h = 0; let inView = false; let running = false;
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.25, window.devicePixelRatio || 1);
       w = r.width; h = r.height;
       canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeBackdrop(w, h, dpr);
       if (!live) draw(ctx, project.id, w, h, 1.2, pointer.current.x, pointer.current.y, project.accent);
     };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(canvas);
-    if (live) {
-      const start = performance.now();
-      const loop = (now: number) => {
-        if (!document.hidden) draw(ctx, project.id, w, h, (now - start) / 1000, pointer.current.x, pointer.current.y, project.accent);
-        raf = requestAnimationFrame(loop);
-      };
+    // PERF: rAF runs ONLY while the canvas is on screen (was drawing
+    // 60fps forever, even sections away) and pauses on hidden tab.
+    const start = performance.now();
+    const loop = (now: number) => {
+      if (!running) return;
+      draw(ctx, project.id, w, h, (now - start) / 1000, pointer.current.x, pointer.current.y, project.accent);
       raf = requestAnimationFrame(loop);
-    }
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+    };
+    const sync = () => {
+      const should = live && inView && !document.hidden;
+      if (should && !running) { running = true; raf = requestAnimationFrame(loop); }
+      if (!should && running) { running = false; cancelAnimationFrame(raf); }
+    };
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.05 });
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", sync);
+    return () => { running = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [project, live]);
 
   function onPointer(e: React.PointerEvent<HTMLDivElement>) {
@@ -206,7 +228,7 @@ export function RealTimeProjects() {
           aria-label={`Live animated preview illustrating ${project.title}: ${project.desc}`}
           className="block aspect-[4/3] w-full sm:aspect-[16/8]" />
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-7">
-          <span className="rounded-full border border-white/20 bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#E4F0E8] backdrop-blur">
+          <span className="rounded-full border border-white/20 bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#E4F0E8]">
             {project.kind}
           </span>
           <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-[#A7E8CC]">
@@ -217,9 +239,9 @@ export function RealTimeProjects() {
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050706]/95 via-[#050706]/55 to-transparent p-5 pt-16 sm:p-7 sm:pt-20">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={project.id}
-              initial={reduced ? false : { opacity: 0, y: 26, filter: "blur(5px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={reduced ? undefined : { opacity: 0, y: -18, filter: "blur(5px)" }}
+              initial={reduced ? false : { opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: -18 }}
               transition={{ duration: 0.55, ease }}>
               <h3 className="font-serif text-4xl italic sm:text-5xl" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{project.title}</h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#CBE3D4] sm:text-base">{project.desc}</p>

@@ -88,7 +88,7 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
                     e.preventDefault();
                     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#34C08D]/40 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-[#34C08D]/40 hover:bg-white/[0.08]"
                 >
                   <span>Let&apos;s Talk</span>
                 </a>
@@ -121,7 +121,7 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
               <div className="relative group perspective-[1000px]">
                 {/* Outer Glow Halo */}
                 <div
-                  className="absolute -inset-4 rounded-3xl opacity-30 blur-2xl transition-opacity duration-500 group-hover:opacity-50"
+                  className="absolute -inset-4 rounded-3xl opacity-30 transition-opacity duration-500 group-hover:opacity-50"
                   style={{
                     background: "radial-gradient(circle, rgba(52, 192, 141, 0.4) 0%, transparent 70%)",
                   }}
@@ -130,7 +130,7 @@ export function HeroSection({ onExploreClick }: HeroSectionProps) {
 
                 {/* 3D Angled Laptop Chassis */}
                 <div
-                  className="relative rounded-2xl border border-[#34C08D]/30 bg-[#070b09]/95 p-5 shadow-2xl backdrop-blur-xl transition-transform duration-500 lg:rotate-y-[-10deg] lg:rotate-x-[6deg] group-hover:rotate-0"
+                  className="relative rounded-2xl border border-[#34C08D]/30 bg-[#070b09]/95 p-5 shadow-2xl transition-transform duration-500 lg:rotate-y-[-10deg] lg:rotate-x-[6deg] group-hover:rotate-0"
                   style={{
                     boxShadow:
                       "0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 35px rgba(52, 192, 141, 0.15)",

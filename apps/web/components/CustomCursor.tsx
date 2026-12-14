@@ -20,13 +20,17 @@ export function CustomCursor() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setEnabled(true);
+    // PERF: only setState when the state/label actually changes —
+    // was re-rendering on every pointermove event.
+    let curState = "idle"; let curLabel = "";
     const move = (e: PointerEvent) => {
       mx.set(e.clientX); my.set(e.clientY);
       const t = e.target as HTMLElement | null;
       const labelled = t?.closest?.("[data-cursor-label]") as HTMLElement | null;
-      if (labelled) { setState("label"); setLabel(labelled.dataset.cursorLabel ?? ""); }
-      else if (t?.closest?.("a, button, [role='tab']")) setState("hover");
-      else setState("idle");
+      const next = labelled ? "label" : t?.closest?.("a, button, [role='tab']") ? "hover" : "idle";
+      const nextLabel = labelled?.dataset.cursorLabel ?? "";
+      if (next !== curState) { curState = next; setState(next as typeof state); }
+      if (nextLabel !== curLabel) { curLabel = nextLabel; setLabel(nextLabel); }
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
@@ -41,7 +45,7 @@ export function CustomCursor() {
       <motion.div aria-hidden style={{ x: rx, y: ry }}
         animate={{ width: size, height: size, opacity: 1 }}
         transition={{ type: "spring", stiffness: 300, damping: 22 }}
-        className="pointer-events-none fixed left-0 top-0 z-[89] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34C08D]/80 bg-[#34C08D]/10 backdrop-blur-[1px]">
+        className="pointer-events-none fixed left-0 top-0 z-[89] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#34C08D]/80 bg-[#34C08D]/10">
         {state === "label" && (
           <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#A7E8CC]">{label}</span>
         )}

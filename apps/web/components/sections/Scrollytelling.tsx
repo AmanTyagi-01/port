@@ -36,7 +36,7 @@ function ScrubLetter({ ch, index, progress }: { ch: string; index: number; progr
   const opacity = useTransform(progress, [start, start + 0.1], [0.42, 1]);
   const y = useTransform(progress, [start, start + 0.1], ["0.1em", "0em"]);
   return (
-    <motion.span aria-hidden className="inline-block will-change-transform" style={{ opacity, y }}>
+    <motion.span aria-hidden className="inline-block" style={{ opacity, y }}>
       {ch === " " ? "\u00A0" : ch}
     </motion.span>
   );
@@ -54,7 +54,11 @@ export function Scrollytelling() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
 
-  const bg = useTransform(p, [0, 0.38, 1], ["#E9F4EC", "#08130D", "#08130D"]);
+  // PERF: background inversion as an opacity crossfade of a mint
+  // layer over the dark ground (compositor) instead of animating
+  // backgroundColor on a full-viewport element (paint every frame).
+  const mintOpacity = useTransform(p, [0, 0.38], [1, 0]);
+  const bg = "#08130D";
   const fg = useTransform(p, [0, 0.38], ["#0A0D0B", "#F2F5F1"]);
   // Text rises through the mask; top edge of mask = the line. %-based
   // travel guarantees: visible at pin, fully vanished by ~90% scroll.
@@ -80,7 +84,7 @@ export function Scrollytelling() {
     return (
       <section aria-label="Statement" className="relative overflow-hidden bg-[#08130D] px-5 py-24 text-[#F2F5F1] sm:px-10">
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-50" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-[#34C08D]/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-[#34C08D]/20" />
         <div className="relative">
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-[#34C08D]">Scrollytelling</p>
           <div aria-hidden className="relative mt-10 h-[2px] bg-gradient-to-r from-transparent via-[#34C08D] to-transparent">
@@ -101,13 +105,14 @@ export function Scrollytelling() {
   return (
     <section ref={ref} aria-label="Scrollytelling statement" className="relative h-[200vh]">
       <motion.div style={{ backgroundColor: bg, color: fg }} className="sticky top-0 h-[100svh] overflow-hidden">
+        <motion.div aria-hidden style={{ opacity: mintOpacity }} className="pointer-events-none absolute inset-0 bg-[#E9F4EC]" />
         {/* ground: grid + aurora glow so no phase is an empty void */}
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(75%_65%_at_50%_45%,black,transparent)]" />
         <motion.div aria-hidden style={{ scale: glowScale, opacity: glowOpacity, x: "-50%", y: "-50%" }}
           className="pointer-events-none absolute left-1/2 top-[58%] h-[62vmin] w-[62vmin] rounded-full will-change-transform"
           // emerald aurora core + ring
         >
-          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(52,192,141,0.28)_0%,rgba(52,192,141,0.08)_45%,transparent_70%)] blur-2xl" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(52,192,141,0.28)_0%,rgba(52,192,141,0.08)_45%,transparent_70%)]" />
           <div className="absolute inset-[12%] rounded-full border border-[#34C08D]/25" />
           <div className="absolute inset-[30%] rounded-full border border-[#34C08D]/15" />
         </motion.div>
@@ -120,13 +125,13 @@ export function Scrollytelling() {
 
         {/* chapter labels: dark-glass pills, readable on light + dark */}
         <div className="absolute left-5 top-24 z-20 sm:left-10">
-          <span className="flex items-center gap-2.5 rounded-full border border-[#34C08D]/40 bg-[#04120B]/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.3em] text-[#A7E8CC] backdrop-blur-md">
+          <span className="flex items-center gap-2.5 rounded-full border border-[#34C08D]/40 bg-[#04120B]/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.3em] text-[#A7E8CC]">
             <span className="h-2 w-2 rotate-45 bg-[#34C08D]" aria-hidden />
             Scrollytelling — text under the line
           </span>
         </div>
         <div className="absolute right-5 top-24 z-20 hidden sm:right-10 sm:block">
-          <span className="rounded-full border border-[#34C08D]/40 bg-[#04120B]/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.3em] text-[#A7E8CC] backdrop-blur-md">
+          <span className="rounded-full border border-[#34C08D]/40 bg-[#04120B]/85 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.3em] text-[#A7E8CC]">
             Scroll ↓
           </span>
         </div>
@@ -136,8 +141,8 @@ export function Scrollytelling() {
           className="absolute inset-x-0 top-[27%] z-10 h-[2px] bg-gradient-to-r from-[#34C08D]/10 via-[#34C08D] to-[#34C08D]/10 shadow-[0_0_18px_rgba(52,192,141,0.65)]" />
         <span aria-hidden className="absolute left-5 top-[27%] z-10 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-[#34C08D] sm:left-10" />
         <span aria-hidden className="absolute right-5 top-[27%] z-10 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-[#34C08D] sm:right-10" />
-        <motion.div aria-hidden style={{ backgroundColor: bg, scale: nodeScale, rotate: nodeRotate, x: "-50%", y: "-50%" }}
-          className="absolute left-1/2 top-[27%] z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#34C08D] shadow-[0_0_28px_rgba(52,192,141,0.55)]">
+        <motion.div aria-hidden style={{ scale: nodeScale, rotate: nodeRotate, x: "-50%", y: "-50%" }}
+          className="absolute left-1/2 top-[27%] z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#34C08D] bg-[#08130D] shadow-[0_0_28px_rgba(52,192,141,0.55)]">
           <span className="h-2.5 w-2.5 rounded-full bg-[#34C08D]" />
           <span className="absolute inset-2 rounded-full border border-[#34C08D]/40" />
         </motion.div>
@@ -174,7 +179,7 @@ export function Scrollytelling() {
 
         {/* captions: dark-glass card, first one visible immediately */}
         <motion.div style={{ opacity: capBoxOpacity, visibility: capBoxVisibility }}
-          className="absolute bottom-[5%] right-5 z-20 h-[5.25rem] w-[min(18.5rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md sm:right-10">
+          className="absolute bottom-[5%] right-5 z-20 h-[5.25rem] w-[min(18.5rem,calc(100vw-2.5rem))] rounded-2xl border border-[#34C08D]/35 bg-[#04120B]/85 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] sm:right-10">
           {CAPTIONS.map((text, i) => (
             <motion.p key={text} style={{ opacity: caps[i] }}
               className="absolute inset-0 flex items-center px-5 text-sm leading-relaxed text-[#E4F0E8]">

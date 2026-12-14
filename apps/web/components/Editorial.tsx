@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import {
-  motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion,
-  useScroll, useSpring, useTransform, useVelocity,
+  motion, useInView, useMotionValue, useReducedMotion,
+  useScroll, useSpring, useTransform,
 } from "framer-motion";
 
 export const ease = [0.16, 1, 0.3, 1] as const;
@@ -27,12 +27,11 @@ export function FlowHeading({ text, italicWord, className = "" }: { text: string
     return () => clearTimeout(t);
   }, []);
   const shown = reduced || inView || fallback;
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const skewRaw = useTransform(velocity, [-1600, 0, 1600], [2.2, 0, -2.2]);
-  const skewX = useSpring(skewRaw, { stiffness: 90, damping: 22, mass: 0.5 });
+  // PERF: no per-heading scroll-velocity listener/spring (11 headings
+  // each ran one) and letters are plain spans with a CSS hover wave —
+  // hundreds of motion components gone, same look.
   return (
-    <motion.h2 ref={ref} className={`font-serif font-medium leading-[0.95] tracking-tight ${className}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)", perspective: 800, skewX: reduced ? 0 : skewX }}>
+    <motion.h2 ref={ref} className={`font-serif font-medium leading-[0.95] tracking-tight ${className}`} style={{ fontFamily: "var(--font-serif, Georgia, serif)", perspective: 800 }}>
       {text.split(" ").map((word, i) => (
         <span key={i} className="inline-block pb-[0.12em] -mb-[0.12em] align-bottom">
           <motion.span
@@ -42,9 +41,7 @@ export function FlowHeading({ text, italicWord, className = "" }: { text: string
             transition={{ duration: 0.95, delay: i * 0.09, ease }}
           >
             {word.split("").map((ch, ci) => (
-              <motion.span key={ci} className="inline-block will-change-transform"
-                whileHover={reduced ? undefined : { y: "-0.16em", rotate: ci % 2 ? 5 : -5, scale: 1.12, color: "#34C08D" }}
-                transition={{ type: "spring", stiffness: 380, damping: 14 }}>{ch}</motion.span>
+              <span key={ci} className="flow-letter" style={{ ["--tilt" as string]: ci % 2 ? "5deg" : "-5deg" }}>{ch}</span>
             ))}&nbsp;
           </motion.span>
         </span>
@@ -74,9 +71,10 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 24, mass: 0.6 });
   const watermarkY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [90, -90]);
-  const auroraY = useTransform(smooth, [0, 1], reduced ? [0, 0] : [60, -60]);
-  const headerY = useTransform(smooth, [0, 0.5, 1], reduced ? [0, 0, 0] : [26, 0, -18]);
-  const contentOpacity = useTransform(smooth, [0, 0.16, 0.84, 1], reduced ? [1, 1, 1, 1] : [0.6, 1, 1, 0.75]);
+  // PERF: dropped auroraY/headerY/contentOpacity — animating opacity
+  // on the whole section content repainted a viewport-sized layer on
+  // every scroll frame, the single biggest jank source. Watermark
+  // parallax (transform-only, tiny layer) stays.
   const prev = blendFrom ?? (dark ? "ivory" : "obsidian");
   return (
     <section ref={ref} id={id} data-section={id} className={`relative overflow-x-clip px-5 py-24 sm:px-10 sm:py-32 lg:px-16 ${dark ? "editorial-obsidian" : "editorial-ivory"}`}>
@@ -85,25 +83,27 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
           style={{ background: `linear-gradient(180deg, ${TONE_BG[prev]} 0%, ${TONE_BG[prev]}00 100%)` }} />
       )}
       {dark ? (<>
-        <motion.div aria-hidden style={{ y: auroraY }} className="aurora pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#34C08D]/14 blur-3xl will-change-transform" />
-        <motion.div aria-hidden style={{ y: auroraY }} className="aurora aurora-late pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[#1B4D3E]/22 blur-3xl will-change-transform" />
+        {/* PERF: pre-soft radial gradients instead of blur-3xl filters
+            (64px blur on 28rem layers, re-rasterised while scrolling) */}
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(52,192,141,0.16)_0%,transparent_65%)]" />
+        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,rgba(27,77,62,0.30)_0%,transparent_65%)]" />
         <div aria-hidden className="editorial-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(60%_50%_at_50%_40%,black,transparent)]" />
       </>) : (
         <div aria-hidden className="editorial-dots-light pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(55%_45%_at_80%_20%,black,transparent)]" />
       )}
       <motion.div aria-hidden style={{ y: watermarkY, fontFamily: "var(--font-serif, Georgia, serif)" }}
         className={`pointer-events-none absolute -right-6 top-8 select-none font-serif text-[26vw] leading-none will-change-transform lg:text-[19rem] ${dark ? "text-white/[0.04]" : "text-[#0A0D0B]/[0.05]"}`}>{number}</motion.div>
-      <motion.div style={{ opacity: contentOpacity }} className="relative z-[2] mx-auto w-full max-w-[1300px]">
-        <motion.div style={{ y: headerY }} className="will-change-transform">
+      <div className="relative z-[2] mx-auto w-full max-w-[1300px]">
+        <div>
           <div className="mb-14 flex items-center gap-5">
             <span className="font-mono text-xs tracking-[0.35em] text-[#178A63]">{number}</span>
             <span className={`font-mono text-[11px] uppercase tracking-[0.35em] ${dark ? "text-neutral-400" : "text-neutral-500"}`}>{eyebrow}</span>
             <motion.span initial={{ scaleX: 0.35 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.3, ease }} className="editorial-rule flex-1" />
             <motion.span whileInView={{ rotate: 225 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} className="h-2 w-2 bg-[#34C08D]" />
           </div>
-        </motion.div>
+        </div>
         {children}
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -115,24 +115,13 @@ export function EditorialSection({ id, number, eyebrow, tone, blendFrom, childre
  */
 export function MarqueeStrip({ items, dark = true }: { items: string[]; dark?: boolean }) {
   const reduced = useReducedMotion();
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { stiffness: 60, damping: 28, mass: 0.6 });
-  const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 4], { clamp: false });
-  const direction = useRef(1);
-  const x = useTransform(baseX, (v) => `${-(((v % 50) + 50) % 50)}%`);
-  useAnimationFrame((_, delta) => {
-    if (reduced) return;
-    const vf = velocityFactor.get();
-    if (vf < 0) direction.current = -1;
-    else if (vf > 0) direction.current = 1;
-    baseX.set(baseX.get() + direction.current * 1.15 * (delta / 1000) + vf * (delta / 1000));
-  });
   const row = [...items, ...items];
+  // PERF: pure CSS transform animation (compositor thread) instead of
+  // a JS useAnimationFrame loop per marquee (3 ran forever, even
+  // off-screen). Two identical halves + translateX(-50%) = seamless.
   return (
     <div className={`overflow-hidden border-y py-5 ${dark ? "border-white/10 bg-[#050706] text-[#E4F0E8]" : "border-[#0A0D0B]/10 bg-[#E4F0E8] text-[#0A0D0B]"}`} aria-hidden>
-      <motion.div style={{ x }} className="flex w-max items-center gap-10 pr-10 will-change-transform">
+      <div className={`flex w-max items-center gap-10 pr-10 ${reduced ? "" : "editorial-marquee"}`}>
         {[0, 1].map((half) => (
           <div key={half} className="flex items-center gap-10">
             {row.map((item, i) => (
@@ -143,7 +132,7 @@ export function MarqueeStrip({ items, dark = true }: { items: string[]; dark?: b
             ))}
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

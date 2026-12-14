@@ -27,9 +27,9 @@ function CycloneCanvas() {
     if (!ctx) return;
 
     let w = 0, h = 0, raf = 0, running = false, inView = false;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25); // PERF cap
     const pointer = { x: 0.5, y: 0.42, tx: 0.5, ty: 0.42 };
-    const particles = Array.from({ length: 90 }, () => ({
+    const particles = Array.from({ length: 44 }, () => ({
       s: Math.random() * 2 - 1,
       angle: Math.random() * Math.PI * 2,
       speed: 0.25 + Math.random() * 0.9,
@@ -55,7 +55,7 @@ function CycloneCanvas() {
       const phase = time * 0.00016;
 
       // Funnel rings: s=-1 (wide top) -> 0 (throat) -> +1 (wide base)
-      const RINGS = 110;
+      const RINGS = 64; // PERF: was 110 ellipse strokes/frame
       for (let i = 0; i <= RINGS; i++) {
         const s = (i / RINGS) * 2 - 1;
         const spread = Math.pow(Math.abs(s), 1.65);
@@ -77,8 +77,8 @@ function CycloneCanvas() {
       // Spiral arms winding into the throat
       for (let arm = 0; arm < 3; arm++) {
         ctx.beginPath();
-        for (let i = 0; i <= 140; i++) {
-          const t = i / 140;
+        for (let i = 0; i <= 80; i++) {
+          const t = i / 80;
           const s = t * 2 - 1;
           const r = 14 + (maxR - 14) * Math.pow(Math.abs(s), 1.65);
           const a = phase * 2.4 + arm * ((Math.PI * 2) / 3) + s * 2.6;
@@ -99,11 +99,12 @@ function CycloneCanvas() {
         const y = cy + pt.s * h * 0.46 + Math.sin(pt.angle) * r * 0.3;
         ctx.beginPath();
         ctx.arc(x, y, pt.size, 0, Math.PI * 2);
+        // PERF: shadowBlur per particle is notoriously slow; a
+        // larger soft-alpha halo circle reads as the same glow.
+        ctx.fillStyle = "rgba(52,192,141,0.18)";
+        ctx.beginPath(); ctx.arc(x, y, pt.size * 3, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = pt.mint ? "rgba(167,232,204,0.95)" : "rgba(52,192,141,0.8)";
-        ctx.shadowColor = "rgba(52,192,141,0.9)";
-        ctx.shadowBlur = 9;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.arc(x, y, pt.size, 0, Math.PI * 2); ctx.fill();
       }
 
       // Throat glow
@@ -139,9 +140,12 @@ function CycloneCanvas() {
       if (inView && !document.hidden) start(); else stop();
     }, { threshold: 0.04 });
     io.observe(canvas);
+    let cachedRect: DOMRect | null = null;
     const onPointer = (e: PointerEvent) => {
       if (!inView) return;
-      const rect = canvas.getBoundingClientRect();
+      // PERF: cache rect (refresh 2x/sec max) instead of layout read per move
+      if (!cachedRect) { cachedRect = canvas.getBoundingClientRect(); setTimeout(() => { cachedRect = null; }, 500); }
+      const rect = cachedRect;
       pointer.tx = Math.min(0.82, Math.max(0.18, (e.clientX - rect.left) / rect.width));
       pointer.ty = Math.min(0.68, Math.max(0.2, (e.clientY - rect.top) / rect.height));
     };
@@ -175,7 +179,7 @@ export function CertificatesSection({ items }: { items?: Certificate[] }) {
         <div className="relative z-10 px-2 py-10 sm:px-6">
           <FlowHeading text="Proof of learning" italicWord="learning" className="text-5xl sm:text-7xl lg:text-8xl" />
           {list.length === 0 ? (
-            <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-[#34C08D]/30 bg-[#04120B]/85 p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10">
+            <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-[#34C08D]/30 bg-[#04120B]/85 p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] sm:p-10">
               <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#34C08D]/45 bg-[#34C08D]/10">
                 <Award className="h-7 w-7 text-[#34C08D]" />
               </span>
@@ -198,7 +202,7 @@ export function CertificatesSection({ items }: { items?: Certificate[] }) {
           ) : (
             <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((cert, i) => (
-                <motion.article key={cert._id} {...fadeUp} transition={{ duration: 0.85, delay: (i % 3) * 0.1, ease }} className="editorial-card rounded-[1.75rem] border border-[#34C08D]/25 bg-[#04120B]/82 p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+                <motion.article key={cert._id} {...fadeUp} transition={{ duration: 0.85, delay: (i % 3) * 0.1, ease }} className="editorial-card rounded-[1.75rem] border border-[#34C08D]/25 bg-[#04120B]/82 p-8 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)]">
                   <Award className="h-8 w-8 text-[#34C08D]" />
                   <h3 className="mt-6 font-serif text-2xl italic text-[#F2F5F1]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>{cert.title}</h3>
                   <p className="mt-2 text-[#C9DCD0]">{cert.organization}</p>

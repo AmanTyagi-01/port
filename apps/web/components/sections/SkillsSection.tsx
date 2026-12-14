@@ -24,8 +24,8 @@ function SkillGroup({ g, gi, lit, setLit }: {
   const ref = useCenterActive<HTMLDivElement>(() => setActive(true));
   return (
     <motion.div ref={ref}
-      initial={reduced ? false : { opacity: 0, y: 36, filter: "blur(5px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduced ? false : { opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.35 }}
       transition={{ duration: 0.8, ease }}
       onMouseEnter={() => setActive(true)} onMouseLeave={() => setActive(false)}

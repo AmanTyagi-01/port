@@ -12,7 +12,7 @@ export function BlogSection({ posts }: { posts?: BlogPost[] }) {
     <EditorialSection id="blog" number="08" eyebrow="Writing" tone="obsidian">
       <FlowHeading text="Notes from building" italicWord="building" className="text-5xl sm:text-7xl lg:text-8xl" />
       {list.length === 0 ? (
-        <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl sm:p-10">
+        <motion.div {...fadeUp} transition={{ duration: 0.9, ease }} className="mt-12 max-w-xl rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-8 sm:p-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#34C08D]">In draft</p>
           <h3 className="mt-4 font-serif text-3xl italic text-[#F2F5F1]" style={{ fontFamily: "var(--font-serif, Georgia, serif)" }}>
             First essays are being written.

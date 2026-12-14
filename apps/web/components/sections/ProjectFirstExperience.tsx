@@ -166,7 +166,7 @@ function ProjectArt({ project }: { project: (typeof projects)[number] }) {
         src={project.image}
         alt={project.alt}
         draggable={false}
-        className="premium-kenburns absolute inset-0 h-full w-full select-none object-cover"
+        decoding="async" className="premium-kenburns absolute inset-0 h-full w-full select-none object-cover"
         style={{ objectPosition: project.position }}
       />
     );
@@ -255,9 +255,11 @@ export function ProjectFirstExperience() {
   const rotateX = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 120, damping: 18 });
   const glow = useTransform([px, py], ([gx, gy]: number[]) =>
     `radial-gradient(420px circle at ${gx * 100}% ${gy * 100}%, ${project.accent}2E, transparent 65%)`);
+  const tiltRect = useRef<DOMRect | null>(null);
   function onTilt(e: MouseEvent<HTMLDivElement>) {
     if (reduced) return;
-    const r = e.currentTarget.getBoundingClientRect();
+    if (!tiltRect.current) { tiltRect.current = e.currentTarget.getBoundingClientRect(); setTimeout(() => { tiltRect.current = null; }, 400); }
+    const r = tiltRect.current;
     px.set((e.clientX - r.left) / r.width);
     py.set((e.clientY - r.top) / r.height);
   }
@@ -269,7 +271,6 @@ export function ProjectFirstExperience() {
   const heroSmooth = useSpring(heroProgress, { stiffness: 70, damping: 26, mass: 0.6 });
   const heroY = useTransform(heroSmooth, [0, 1], reduced ? [0, 0] : [0, 110]);
   const heroScale = useTransform(heroSmooth, [0, 1], reduced ? [1, 1] : [1, 0.96]);
-  const heroOpacity = useTransform(heroSmooth, [0, 0.75, 1], reduced ? [1, 1, 1] : [1, 0.55, 0.15]);
   const bgY = useTransform(heroSmooth, [0, 1], reduced ? [0, 0] : [0, 160]);
 
   const fadeUp = (delay: number) => ({
@@ -293,12 +294,11 @@ export function ProjectFirstExperience() {
     >
       {/* ---- Background animation: aurora, particles, grain, watermark ---- */}
       <motion.div aria-hidden style={{ y: bgY }} className="pointer-events-none absolute inset-0 will-change-transform">
-        <motion.div
-          className="aurora absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full blur-3xl"
-          animate={{ background: `radial-gradient(circle, ${project.accent}38, transparent 65%)` }}
-          transition={{ duration: 1.4, ease: "easeOut" }}
-        />
-        <div className="aurora aurora-late absolute bottom-[-20%] left-[-8%] h-[30rem] w-[30rem] rounded-full blur-3xl"
+        {/* PERF: static radial gradients — was blur-3xl layers with a
+            drift animation + animated background repaint per slide */}
+        <div aria-hidden className="absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full"
+          style={{ background: `radial-gradient(circle, ${project.accent}38, transparent 65%)` }} />
+        <div aria-hidden className="absolute bottom-[-20%] left-[-8%] h-[30rem] w-[30rem] rounded-full"
           style={{ background: "radial-gradient(circle, rgba(112,86,102,0.30), transparent 65%)" }} />
         {PARTICLES.map(([left, top, size, delay], i) => (
           <span key={i} className="particle absolute rounded-full bg-[#A7E8CC]"
@@ -324,7 +324,7 @@ export function ProjectFirstExperience() {
           Main grid below carries top padding to clear it. */}
 
       {/* ---- Main grid ---- */}
-      <motion.div style={{ y: heroY, scale: heroScale, opacity: heroOpacity }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-5 pb-10 pt-24 will-change-transform sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-12 lg:pt-20">
+      <motion.div style={{ y: heroY, scale: heroScale }} className="relative z-10 mx-auto grid w-full max-w-[1400px] flex-1 items-center gap-12 px-5 pb-10 pt-24 will-change-transform sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8 lg:px-12 lg:pt-20">
         {/* Left: editorial copy */}
         <div>
           <motion.p {...fadeUp(0.2)} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[#34C08D]">
@@ -406,7 +406,7 @@ export function ProjectFirstExperience() {
               >
                 {p.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" draggable={false} className="h-full w-full object-cover opacity-70" style={{ objectPosition: p.position }} />
+                  <img src={p.image} alt="" draggable={false} loading="lazy" decoding="async" className="h-full w-full object-cover opacity-70" style={{ objectPosition: p.position }} />
                 ) : null}
               </motion.div>
             );
@@ -442,7 +442,7 @@ export function ProjectFirstExperience() {
                 <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: glow }} />
 
                 <div className="absolute inset-x-0 top-0 flex items-start justify-between p-6" style={{ transform: "translateZ(45px)" }}>
-                  <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E4F0E8] backdrop-blur">
+                  <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-[#E4F0E8]">
                     {project.category}
                   </span>
                   <span className="font-serif text-lg italic" style={{ color: project.accent }}>{project.number}</span>
@@ -479,7 +479,7 @@ export function ProjectFirstExperience() {
                         initial={reduced ? false : { opacity: 0, y: 10, scale: 0.92 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ duration: 0.5, delay: 0.34 + i * 0.07, ease: EASE }}
-                        className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs text-[#E4F0E8] backdrop-blur">
+                        className="rounded-full border border-white/20 bg-white/[0.06] px-3 py-1 text-xs text-[#E4F0E8]">
                         {s}
                       </motion.span>
                     ))}
@@ -532,7 +532,7 @@ export function ProjectFirstExperience() {
                 title={autoplay ? "Pause" : "Play"}
                 whileHover={reduced ? undefined : { scale: 1.08 }} whileTap={{ scale: 0.92 }}
                 transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#34C08D]/60 bg-[#34C08D]/15 text-[#A7E8CC] backdrop-blur transition-colors duration-300 hover:bg-[#34C08D] hover:text-[#060807]">
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#34C08D]/60 bg-[#34C08D]/15 text-[#A7E8CC] transition-colors duration-300 hover:bg-[#34C08D] hover:text-[#060807]">
                 {autoplay ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </motion.button>
             </div>

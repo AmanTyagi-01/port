@@ -30,6 +30,15 @@ export function SiteHeader() {
   useEffect(() => {
     if (pathname !== "/") return;
     let raf = 0;
+    // PERF: cache section tops — was querySelectorAll +
+    // getBoundingClientRect on every scroll frame (layout thrash).
+    let tops: Array<{ top: number; id: string }> = [];
+    const measure = () => {
+      tops = Array.from(document.querySelectorAll<HTMLElement>("section[data-section]")).map((el) => ({
+        top: el.getBoundingClientRect().top + window.scrollY,
+        id: el.getAttribute("data-section") || "",
+      }));
+    };
     const update = () => {
       raf = 0;
       const probe = window.scrollY + window.innerHeight * 0.4;
@@ -41,7 +50,7 @@ export function SiteHeader() {
         about: "about",
         projects: "projects",
         "live-render": "projects",
-        skills: "about",
+        skills: "experience",
         experience: "experience",
         education: "experience",
         certificates: "experience",
@@ -50,22 +59,23 @@ export function SiteHeader() {
         github: "experience",
         contact: "contact",
       };
-      document.querySelectorAll<HTMLElement>("section[data-section]").forEach((el) => {
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        if (top <= probe) {
-          const id = el.getAttribute("data-section") || "";
-          current = SECTION_TO_PILL[id] ?? current;
-        }
-      });
+      for (const { top, id } of tops) {
+        if (top <= probe) current = SECTION_TO_PILL[id] ?? current;
+      }
       setActiveSection((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onResize = () => { measure(); onScroll(); };
+    measure();
     update();
+    // Sections settle after fonts/images load — re-measure a few times.
+    const timers = [600, 1800, 4000].map((ms) => setTimeout(onResize, ms));
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
+      timers.forEach(clearTimeout);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);
@@ -83,9 +93,9 @@ export function SiteHeader() {
       <motion.header
         className="fixed top-0 left-0 right-0 z-40"
         style={{
-          background: scrolled ? "rgba(5,10,8,0.84)" : "rgba(5,10,8,0.35)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
+          background: scrolled ? "rgba(5,10,8,0.92)" : "rgba(5,10,8,0.55)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
           transition: "background-color 0.7s ease, border-color 0.7s ease, backdrop-filter 0.7s ease",
           borderBottom: scrolled
             ? "1px solid rgba(52,192,141,0.22)"
